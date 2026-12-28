@@ -130,3 +130,13 @@ Pravidla pro AI asistenty jsou v `AGENTS.md` a stejná v `.github/copilot-instru
 
 Postup a poznámky se ukládají do `kurzy/playwright/postup.json`. Git tenhle soubor ignoruje, takže se
 na GitHub nedostane. Před přechodem na jiný počítač si ho zkopíruj ručně.
+
+## Licence
+
+| Co | Licence | Co smíš |
+|---|---|---|
+| **Kód**: učebnice, e-shop, cvičení, ukázky, řešení a ukázky kódu v lekcích | [MIT](LICENSE) | používat, upravovat a šířit, i komerčně, když zachováš text licence se jménem autora |
+| **Texty**: lekce, kvízy, slovníček, stránky, zadání a jejich obrázky | [CC BY-NC-SA 4.0](LICENSE-TEXTY) | sdílet a upravovat nekomerčně, když uvedeš autora a úpravy zveřejníš pod stejnou licencí |
+
+Testy a poznámky, které si napíšeš, jsou tvoje. Stručné shrnutí licence textů je na
+[creativecommons.org](https://creativecommons.org/licenses/by-nc-sa/4.0/). Balíčky instalované přes npm mají vlastní licence.
