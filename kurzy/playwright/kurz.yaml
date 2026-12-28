@@ -1,0 +1,29 @@
+# Metadata kurzu - učebnice je ukazuje v přehledu, v titulku stránky a v hlavičce.
+nazev: Playwright od základů
+podtitul: Automatizace testů s Playwrightem a TypeScriptem
+pro_koho: Pro manuální testery, kteří chtějí začít automatizovat
+ikona: flask-conical
+zkratka: PW
+klavesa: broskev
+stav: rozpracovany
+# Příklady v poli hledání slovníčku; musí to být pojmy kurzu (hlídá test).
+priklady_hledani: [Lokátor, Fixture, Trace]
+# Velmi obecné pojmy: od uvedeného modulu se v lekcích nepodtrhávají (ve slovníčku zůstávají)
+obecne_pojmy:
+  od_modulu: m02
+  pojmy: [Playwright, Kód, Prohlížeč, Příkaz, Proměnná, Objekt]
+odkazy:
+  - { nazev: Tahák příkazů, stranka: tahak, ikona: keyboard }
+bloky:
+  povolene: [proc, shrnuti, tip, pozor, zkus, tester, omyly, kapota, odpoved, zdroje]
+  titulky:
+    tester: Z manuálního testování už znáš
+    odpoved: Ukázat řešení
+doplnky:
+  eshop: { soubor: eshop/server.js, port: 3000 }
+  server: doplnek/server.mjs
+  klient: doplnek/klient.js
+  # Trasy klienta doplňku (Lhub.doplnek). Statický web klient nenačítá a u těchto tras ukáže hlášku o lokální verzi.
+  trasy: [bugy, hon]
+validace:
+  prisne: [m00, m01, m02, m03, m04, m05, m06, m07, m08, m09, m10, m11, m12, m13, m14]

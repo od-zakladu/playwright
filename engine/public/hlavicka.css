@@ -1,0 +1,72 @@
+/* Hlavička a patička společné pro portfolio (web/) i kurzy. Barvy a písma z vzhled.css, mezery ze stupnice v DESIGN.md. */
+
+:root { --hlavicka-h: 64px; --hlavicka-okraj: var(--s-4); }
+@media (min-width: 640px) { :root { --hlavicka-okraj: var(--s-6); } }
+@media (min-width: 1400px) { :root { --hlavicka-okraj: var(--s-7); } }
+
+/* Skok na kotvu a scrollIntoView nesmí skončit pod přilepenou hlavičkou. */
+html { scroll-padding-top: var(--hlavicka-h); }
+#obsah:focus { outline: none; }
+
+.hlavicka {
+  position: sticky; top: 0; z-index: 45;
+  background: var(--bg); border-bottom: 1px solid var(--line);
+  font: 400 var(--t-2)/1.3 var(--f-body);
+}
+.hlavicka__obal { display: flex; align-items: center; gap: var(--s-2); height: calc(var(--hlavicka-h) - 1px); padding-inline: var(--hlavicka-okraj); }
+.hlavicka svg { width: 20px; height: 20px; flex: none; }
+
+.znacka { display: inline-flex; align-items: center; gap: var(--s-3); min-width: 44px; min-height: 44px; flex: none; font: 770 var(--t-4)/1.1 var(--f-display); color: var(--text); text-decoration: none; }
+.hlavicka .znacka svg { width: 44px; height: 41px; }
+
+.navigace { margin-inline: auto var(--s-4); }
+.navigace ul { display: flex; gap: var(--s-5); margin: 0; padding: 0; list-style: none; }
+.navigace a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; font-weight: 560; color: var(--body); text-decoration: none; }
+.navigace a:hover { color: var(--text); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.navigace a[aria-current] { color: var(--accent); font-weight: 730; }
+
+.hlavicka__btn { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; flex: none; background: transparent; color: var(--text); border: 1px solid var(--line-ovladani); border-radius: var(--r-s); cursor: pointer; }
+.hlavicka__btn:hover { background: var(--tint); }
+.tema-prepinac { background: var(--surface); }
+.menu-btn { display: none; }
+[data-tema="svetle"] .ikona--slunce, [data-tema="tmave"] .ikona--mesic,
+.menu-btn[aria-expanded="false"] .ikona--zavrit, .menu-btn[aria-expanded="true"] .ikona--menu { display: none; }
+
+/* Kde v kurzu čtenář je: Kurzy / kurz / modul. Když není místo, zkrátí se názvy, ne tlačítka. */
+.drobecky { flex: 1 1 0; min-width: 0; margin-left: var(--s-2); }
+.drobecky ol { display: flex; align-items: center; margin: 0; padding: 0; list-style: none; color: var(--muted); }
+.drobecky li { display: flex; align-items: center; min-width: 0; }
+.drobecky li:has(> a:empty) { display: none; }
+.drobecky li:first-child { flex: none; text-align: center; }
+.drobecky li + li::before { content: "/"; margin-inline: var(--s-2); }
+.drobecky a, .drobecky li > span { display: block; min-width: 44px; line-height: 44px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.drobecky a { color: var(--muted); text-decoration: none; }
+.drobecky a:hover { color: var(--text); text-decoration: underline; text-underline-offset: 4px; }
+.drobecky li:last-child > span, .drobecky [aria-current] { color: var(--text); }
+.drobecky li:last-child > .drobek-cislo { flex: none; min-width: 0; margin-right: var(--s-2); font: 550 var(--t-1)/44px var(--f-mono); color: var(--accent); }
+
+.paticka { border-top: 1px solid var(--line); background: var(--bg); color: var(--muted); font: 400 var(--t-2)/1.5 var(--f-body); }
+.paticka__obal { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-2) var(--s-5); padding: var(--s-4) var(--hlavicka-okraj); }
+.paticka p { margin: 0; }
+
+@media (max-width: 639px) {
+  /* Portfolio a katalog: odkazy se otevřou pod hlavičkou. V kurzu je má menu s obsahem kurzu (styles.css). */
+  .hlavicka .menu-btn { display: grid; }
+  .navigace--menu { margin: 0; position: absolute; inset: 100% 0 auto; display: none; padding: var(--s-2) var(--hlavicka-okraj) var(--s-4); background: var(--surface); border-block: 1px solid var(--line); }
+  .navigace--menu.otevreno { display: block; }
+  .navigace--menu ul { flex-direction: column; gap: 0; }
+  .navigace--menu a { display: flex; justify-content: flex-start; }
+  .znacka:not(:has(+ .drobecky)) { margin-right: auto; }
+
+  /* Kurz: místo jen na kurz a číslo modulu, celá cesta je v menu a v záhlaví lekce. */
+  .drobecky { margin-left: 0; }
+  .drobecky li:first-child { display: none; }
+  .drobecky li:nth-child(2)::before { content: none; }
+  .drobecky .drobek-cislo + span { position: absolute; width: 1px; height: 1px; min-width: 0; clip-path: inset(50%); }
+  .drobecky li:last-child > .drobek-cislo { margin-right: 0; }
+  .drobecky li:nth-child(3) { flex-shrink: 0; max-width: 80%; }
+}
+
+@media (max-width: 351px) { .hlavicka .znacka { font-size: var(--t-2); } } /* větší jméno by přepínač tématu vytlačilo z displeje */
+
+@media print { .hlavicka, .paticka { display: none; } }

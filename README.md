@@ -1,0 +1,109 @@
+# Playwright od základů
+
+Interaktivní kurz automatizace testů s Playwrightem a TypeScriptem. Celý běží na tvém počítači:
+
+- **učebnice** na <http://localhost:4000>: lekce, kvízy, cvičení s tlačítkem **Ověřit**, Bug mód a Hon na bugy,
+- **cvičný e-shop** na <http://localhost:3000>: aplikace, kterou budeš testovat.
+
+Programovat umět nemusíš. Návod je pro Windows 11 a PowerShell.
+
+Autor: Tomáš Rambousek
+
+## 1. Nainstaluj Node.js a Git
+
+1. **Node.js**: z <https://nodejs.org/en/download> stáhni instalátor verze označené **LTS**
+   a nech výchozí volby. Nainstaluje se s ním i npm.
+2. **Git**: z <https://git-scm.com/downloads/win> stáhni instalátor a nech výchozí volby.
+3. **Visual Studio Code**: z <https://code.visualstudio.com/>. V něm budeš psát testy a pouštět příkazy.
+
+Otevři nové okno PowerShellu a ověř, že oba programy odpoví číslem verze:
+
+```powershell
+node --version
+git --version
+```
+
+## 2. Vytvoř si vlastní repozitář
+
+Potřebuješ účet na [GitHubu](https://github.com/signup).
+
+1. Na stránce šablony kurzu na GitHubu klikni na **Use this template** a **Create a new repository**.
+2. Vyplň název, třeba `playwright-kurz`, a zvol viditelnost **Private**.
+3. Potvrď tlačítkem **Create repository**.
+
+Vznikne repozitář pod tvým účtem. Šablonu tím nijak neměníš.
+
+## 3. Stáhni ho k sobě
+
+Na stránce **svého** repozitáře klikni na **Code** a zkopíruj adresu HTTPS. V PowerShellu přejdi do
+složky, kde chceš projekt mít, a naklonuj ho (`<uzivatel>` a `<repozitar>` nahraď svými):
+
+```powershell
+cd ~
+git clone https://github.com/<uzivatel>/<repozitar>.git
+cd <repozitar>
+```
+
+U privátního repozitáře Git napoprvé otevře okno pro přihlášení ke GitHubu.
+
+## 4. Nainstaluj balíčky a prohlížeč
+
+```powershell
+npm install
+npx playwright install chromium
+```
+
+První příkaz stáhne balíčky do složky `node_modules`, druhý prohlížeč, ve kterém poběží testy.
+
+## 5. Spusť kurz
+
+```powershell
+npm run kurz
+```
+
+Otevře se rozcestník na <http://localhost:4000>. Vyber **Playwright** a začni první lekcí. E-shop se
+spustí sám. Terminál nech otevřený: kurz ukončíš klávesami `Ctrl+C`, příště stačí jen tento příkaz.
+
+Složku projektu pak otevři ve VS Code přes **File → Open Folder**. S nastavením editoru pomůže modul M1.
+
+## Když něco nejde
+
+Nejdřív spusť kontrolu. Projde Node.js, balíčky, port učebnice a ukládání postupu a ke každé chybě
+napíše opravu:
+
+```powershell
+npm run kontrola
+```
+
+| Co vidíš | Co s tím |
+|---|---|
+| `running scripts is disabled on this system` | PowerShell zakazuje skripty. Spusť `Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser`. Na firemním počítači to může řídit správce. |
+| `The term 'node' is not recognized` (nebo `git`) | Program chybí, nebo je terminál otevřený od doby před instalací. Zavři ho a otevři nový. |
+| `Cannot find package 'express'` | Chybí balíčky: `npm install`. |
+| `Executable doesn't exist at …\ms-playwright\…` | Chybí prohlížeč: `npx playwright install chromium`. |
+| `Port 4000 je obsazený` | Učebnice už nejspíš běží, otevři <http://localhost:4000>. Na jiném portu ji spustíš takto: `$env:KURZ_PORT=4001; npm run kurz`. |
+| Na <http://localhost:3000> je jiná aplikace než QA E-Shop | Ukonči ji a spusť kurz znovu. E-shop potřebuje právě port 3000. |
+
+## Co je v projektu
+
+| Složka | Obsah |
+|---|---|
+| `kurzy/playwright/cviceni/` | tvoje práce, začni souborem [README](kurzy/playwright/cviceni/README.md) |
+| `kurzy/playwright/projekt/` | závěrečný projekt |
+| `kurzy/playwright/ukazky/` | hotové ukázkové testy |
+| `kurzy/playwright/reseni/` | vzorová řešení; učebnice je ukáže, až když o ně požádáš |
+| `kurzy/playwright/eshop/` | cvičný e-shop, needituj ho |
+| `engine/` | server učebnice |
+
+Pravidla pro AI asistenty jsou v `AGENTS.md` a stejná v `.github/copilot-instructions.md`.
+
+| Příkaz | Co dělá |
+|---|---|
+| `npm run kurz` | učebnice i e-shop |
+| `npm run eshop` | jen e-shop |
+| `npm run test:ukazky` | ukázkové testy |
+| `npm run test:cviceni` | všechna cvičení; nedodělaná jsou červená |
+| `npm run report` | HTML report posledního běhu |
+
+Postup a poznámky se ukládají do `kurzy/playwright/postup.json`. Git tenhle soubor ignoruje, takže se
+na GitHub nedostane. Před přechodem na jiný počítač si ho zkopíruj ručně.

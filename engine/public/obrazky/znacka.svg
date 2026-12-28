@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <!-- Klávesa TR. Barvy a písmo bere ze stránky, která ji vloží přes <use> (vzhled.css). -->
+  <symbol id="tr" viewBox="0 0 80 74" fill="none">
+    <g transform="rotate(-9 40 37)" stroke="var(--klavesa-obrys)" stroke-width="2.6" stroke-linejoin="round">
+      <path fill="var(--klavesa-obrys)" d="M6 22Q6 10 18 10H58Q67 10 69 21L74 50Q75 66 62 66H22Q10 66 9 56Z"/>
+      <path fill="var(--klavesa-bok)" d="M6 22Q6 10 18 10H58Q67 10 69 21L73 46Q75 62 62 62H22Q10 62 9 53Z"/>
+      <path fill="var(--klavesa)" d="M6 21Q4 7 17 7H56Q67 7 69 18L73 37Q75 50 62 50H23Q12 50 10 39Z"/>
+      <path d="M13 21Q11 13 20 13H53" stroke="var(--kresba-papir)" opacity=".45" stroke-linecap="round"/>
+      <text x="39" y="37" fill="var(--klavesa-pismo)" stroke="none" text-anchor="middle" font-family="var(--f-display)" font-weight="800" font-size="24" letter-spacing="-1">TR</text>
+    </g>
+  </symbol>
+  <!-- Klávesa bez písma: zkratku kurzu do ní napíše stránka. -->
+  <symbol id="klavesa" viewBox="0 0 80 74" fill="none">
+    <g transform="rotate(-9 40 37)" stroke="var(--klavesa-obrys)" stroke-width="2.6" stroke-linejoin="round">
+      <path fill="var(--klavesa-obrys)" d="M6 22Q6 10 18 10H58Q67 10 69 21L74 50Q75 66 62 66H22Q10 66 9 56Z"/>
+      <path fill="var(--klavesa-bok)" d="M6 22Q6 10 18 10H58Q67 10 69 21L73 46Q75 62 62 62H22Q10 62 9 53Z"/>
+      <path fill="var(--klavesa)" d="M6 21Q4 7 17 7H56Q67 7 69 18L73 37Q75 50 62 50H23Q12 50 10 39Z"/>
+      <path d="M13 21Q11 13 20 13H53" stroke="var(--kresba-papir)" opacity=".45" stroke-linecap="round"/>
+    </g>
+  </symbol>
+</svg>

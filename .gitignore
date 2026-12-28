@@ -1,0 +1,17 @@
+node_modules/
+
+# Postup čtenáře (obsahuje i jeho poznámky) a dočasné soubory při ukládání
+kurzy/*/postup.json
+kurzy/*/postup.json.tmp
+kurzy/*/postup.json.poskozeny
+
+# Kurz Playwright: výstupy testů, stav bug módu a uložené přihlášení z testů
+playwright-report/
+test-results/
+kurzy/playwright/.bugmode.json
+kurzy/playwright/ukazky/.auth/
+
+# OS a logy
+.DS_Store
+Thumbs.db
+*.log

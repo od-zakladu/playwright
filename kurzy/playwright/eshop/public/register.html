@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registrace | QA E-Shop</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- NAVIGACE -->
+    <nav class="navbar" role="navigation">
+        <div class="nav-brand">
+            <a href="/">
+                <span class="logo">QA</span>
+                <span class="brand-name">QA E-Shop</span>
+            </a>
+        </div>
+        <div class="nav-actions">
+            <a href="/login.html" class="btn btn-secondary btn-small">Přihlásit</a>
+        </div>
+    </nav>
+
+    <!-- HLAVNÍ OBSAH -->
+    <main class="main-content" role="main">
+        <div class="form-container">
+            <h1>Registrace</h1>
+            
+            <!-- Alert pro úspěch -->
+            <div id="success-alert" class="alert alert-success" style="display: none;" role="alert">
+                <span>Registrace úspěšná! Nyní se můžete <a href="/login.html">přihlásit</a>.</span>
+            </div>
+
+            <form id="register-form" novalidate>
+                <div class="form-group">
+                    <label for="username">Uživatelské jméno *</label>
+                    <input 
+                        type="text" 
+                        id="username" 
+                        name="username" 
+                        autocomplete="username"
+                        required
+                        minlength="3"
+                        aria-required="true"
+                        aria-describedby="username-help"
+                        placeholder="Minimálně 3 znaky"
+                    >
+                    <small id="username-help" style="color: var(--color-text-light);">
+                        Bude použito pro přihlášení
+                    </small>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email *</label>
+                    <input 
+                        type="email" 
+                        id="email" 
+                        name="email" 
+                        autocomplete="email"
+                        required
+                        aria-required="true"
+                        placeholder="vas@email.cz"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Heslo *</label>
+                    <input 
+                        type="password" 
+                        id="password" 
+                        name="password" 
+                        autocomplete="new-password"
+                        required
+                        minlength="6"
+                        aria-required="true"
+                        aria-describedby="password-help"
+                        placeholder="Minimálně 6 znaků"
+                    >
+                    <small id="password-help" style="color: var(--color-text-light);">
+                        Použijte alespoň 6 znaků
+                    </small>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmPassword">Potvrzení hesla *</label>
+                    <input 
+                        type="password" 
+                        id="confirmPassword" 
+                        name="confirmPassword" 
+                        autocomplete="new-password"
+                        required
+                        aria-required="true"
+                        placeholder="Zopakujte heslo"
+                    >
+                </div>
+
+                <div class="form-group form-check">
+                    <input 
+                        type="checkbox" 
+                        id="acceptTerms" 
+                        name="acceptTerms" 
+                        required
+                        aria-required="true"
+                    >
+                    <label for="acceptTerms">
+                        Souhlasím s <a href="/terms.html" target="_blank">obchodními podmínkami</a> *
+                    </label>
+                </div>
+
+                <div class="form-group form-check">
+                    <input type="checkbox" id="newsletter" name="newsletter">
+                    <label for="newsletter">
+                        Přihlásit k odběru novinek (volitelné)
+                    </label>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%;">
+                    Zaregistrovat se
+                </button>
+            </form>
+
+            <p style="text-align: center; margin-top: 1.5rem;">
+                Máte účet? <a href="/login.html">Přihlaste se</a>
+            </p>
+        </div>
+    </main>
+
+    <!-- Toast container -->
+    <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+    <script src="js/app.js"></script>
+    <script>
+        const form = document.getElementById('register-form');
+        const successAlert = document.getElementById('success-alert');
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            clearAllErrors(form);
+            successAlert.style.display = 'none';
+
+            const formData = {
+                username: document.getElementById('username').value.trim(),
+                email: document.getElementById('email').value.trim(),
+                password: document.getElementById('password').value,
+                confirmPassword: document.getElementById('confirmPassword').value,
+                acceptTerms: document.getElementById('acceptTerms').checked
+            };
+
+            // Klientská validace
+            let hasError = false;
+
+            if (!formData.username || formData.username.length < 3) {
+                showFieldError('username', 'Uživatelské jméno musí mít alespoň 3 znaky');
+                hasError = true;
+            }
+
+            if (!formData.email || !isValidEmail(formData.email)) {
+                showFieldError('email', 'Zadejte platný email');
+                hasError = true;
+            }
+
+            if (!formData.password || formData.password.length < 6) {
+                showFieldError('password', 'Heslo musí mít alespoň 6 znaků');
+                hasError = true;
+            }
+
+            if (formData.password !== formData.confirmPassword) {
+                showFieldError('confirmPassword', 'Hesla se neshodují');
+                hasError = true;
+            }
+
+            if (!formData.acceptTerms) {
+                showFieldError('acceptTerms', 'Musíte souhlasit s podmínkami');
+                hasError = true;
+            }
+
+            if (hasError) return;
+
+            // Odeslání
+            const submitBtn = form.querySelector('button[type="submit"]');
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Registrace...';
+
+            try {
+                const response = await fetch('/api/register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(formData)
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    form.style.display = 'none';
+                    successAlert.style.display = 'flex';
+                    showToast('Registrace úspěšná!', 'success');
+                } else {
+                    // Zobrazit chyby ze serveru
+                    if (data.errors && Array.isArray(data.errors)) {
+                        data.errors.forEach(err => {
+                            showFieldError(err.field, err.message);
+                        });
+                    }
+                    showToast('Opravte chyby ve formuláři', 'error');
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = 'Zaregistrovat se';
+                }
+            } catch (error) {
+                showToast('Chyba při komunikaci se serverem', 'error');
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Zaregistrovat se';
+            }
+        });
+
+        // Odstranění chyby při psaní
+        document.querySelectorAll('input').forEach(input => {
+            input.addEventListener('input', () => clearFieldError(input.name));
+        });
+
+        // Realtime validace hesla
+        document.getElementById('confirmPassword').addEventListener('input', function() {
+            const password = document.getElementById('password').value;
+            if (this.value && this.value !== password) {
+                showFieldError('confirmPassword', 'Hesla se neshodují');
+            }
+        });
+    </script>
+</body>
+</html>

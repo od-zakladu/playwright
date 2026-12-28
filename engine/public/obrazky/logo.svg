@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -3 80 80" fill="none">
+  <!-- Ikona v záložce: klávesa TR ze znacka.svg. Stránku nevidí, proto má barvy napevno (světlé téma, tokeny klavesa z vzhled.css)
+       a písmena jako křivky (Bricolage Grotesque 800), větší než v hlavičce, aby se daly přečíst i na 16 px. -->
+  <g transform="rotate(-9 40 37)" stroke="#222326" stroke-width="2.6" stroke-linejoin="round">
+    <path fill="#222326" d="M6 22Q6 10 18 10H58Q67 10 69 21L74 50Q75 66 62 66H22Q10 66 9 56Z"/>
+    <path fill="#c4551a" d="M6 22Q6 10 18 10H58Q67 10 69 21L73 46Q75 62 62 62H22Q10 62 9 53Z"/>
+    <path fill="#ff8a3d" d="M6 21Q4 7 17 7H56Q67 7 69 18L73 37Q75 50 62 50H23Q12 50 10 39Z"/>
+    <path fill="#222326" stroke="none" transform="translate(17.5 41.7)" d="M7.08 0V-26.4H13.56V0ZM0.56 -20.88V-26.4H20.08V-20.88ZM20.84 0V-26.4H31.8Q33.56 -26.4 35.14 -26.1Q36.72 -25.8 38.02 -25.2Q39.32 -24.6 40.28 -23.68Q41.24 -22.76 41.76 -21.5Q42.28 -20.24 42.28 -18.64Q42.28 -17.4 41.86 -16.3Q41.44 -15.2 40.54 -14.32Q39.64 -13.44 38.22 -12.86Q36.8 -12.28 34.84 -12.04V-11.72Q37.4 -11.6 38.8 -10.72Q40.2 -9.84 40.9 -8.5Q41.6 -7.16 41.96 -5.6L43.36 0H36.2L35.2 -5.24Q34.96 -6.6 34.46 -7.44Q33.96 -8.28 33.04 -8.68Q32.12 -9.08 30.6 -9.08H27.32V0ZM27.32 -14.08H31.08Q33.28 -14.08 34.44 -14.92Q35.6 -15.76 35.6 -17.48Q35.6 -19.36 34.52 -20.28Q33.44 -21.2 31.24 -21.2H27.32Z"/>
+  </g>
+</svg>

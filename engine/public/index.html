@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="cs" data-tema="tmave">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IT od základů</title>
+  <link rel="icon" type="image/svg+xml" href="/obrazky/logo.svg">
+  <!-- Písma: Bricolage Grotesque (nadpisy), Onest (text), Martian Mono (kód a čísla modulů), lokálně -->
+  <link rel="stylesheet" href="/vzhled.css">
+  <link rel="stylesheet" href="/hlavicka.css">
+  <link rel="stylesheet" id="hljs-theme" href="/vendor/hljs/github-dark.min.css">
+  <link rel="stylesheet" href="/styles.css">
+  <script>
+    // Téma nastavíme dřív, než se stránka vykreslí (bez probliknutí). Výchozí je tmavé.
+    (function () {
+      var t = 'tmave';
+      try { if (localStorage.getItem('tema') === 'svetle') t = 'svetle'; } catch (e) { /* úložiště nedostupné */ }
+      document.documentElement.dataset.tema = t;
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#obsah">Přeskočit na obsah</a>
+  <header class="hlavicka">
+    <div class="hlavicka__obal">
+      <a class="znacka" href="/" aria-label="Úvod"><svg aria-hidden="true"><use href="/obrazky/znacka.svg#tr"/></svg></a>
+      <nav class="drobecky" aria-label="Kde v kurzu jsi">
+        <ol>
+          <li><a href="/" data-rozcestnik aria-label="Všechny kurzy">Kurzy</a></li>
+          <li><a href="#/" id="drobek-kurz"></a></li>
+          <li id="drobek-misto" hidden></li>
+        </ol>
+      </nav>
+      <nav class="navigace" aria-label="Hlavní navigace">
+        <ul>
+          <li><a href="/" data-rozcestnik aria-current="true">Kurzy</a></li>
+        </ul>
+      </nav>
+      <button class="hlavicka__btn" id="hledat-btn" type="button" aria-label="Hledat lekci" aria-keyshortcuts="Control+K" title="Hledat lekci (Ctrl K)"><svg aria-hidden="true"><use href="/ikony.svg#search"/></svg></button>
+      <button class="hlavicka__btn menu-btn" id="menu-btn" type="button" aria-label="Menu a obsah kurzu" aria-expanded="false" aria-controls="sidebar">
+        <svg class="ikona--menu" aria-hidden="true"><use href="/ikony.svg#menu"/></svg>
+        <svg class="ikona--zavrit" aria-hidden="true"><use href="/ikony.svg#x"/></svg>
+      </button>
+      <button class="hlavicka__btn tema-prepinac" id="tema-btn" type="button" aria-label="Přepnout světlý / tmavý režim">
+        <svg class="ikona--slunce" aria-hidden="true"><use href="/ikony.svg#sun"/></svg>
+        <svg class="ikona--mesic" aria-hidden="true"><use href="/ikony.svg#moon"/></svg>
+      </button>
+    </div>
+  </header>
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Obsah kurzu">
+      <nav class="navigace navigace--panel" aria-label="Hlavní navigace">
+        <ul>
+          <li><a href="/" data-rozcestnik aria-current="true">Kurzy</a></li>
+        </ul>
+      </nav>
+      <label class="hledat-box" id="hledat-pole" hidden>
+        <svg class="i" aria-hidden="true"><use href="/ikony.svg#search"/></svg>
+        <input type="search" id="hledat-lekci" placeholder="Hledat lekci" autocomplete="off" aria-label="Hledat lekci">
+        <kbd>Ctrl K</kbd>
+      </label>
+      <nav class="odkazy-kurzu" aria-label="Stránky kurzu">
+        <a href="#/" class="side-link" data-route="home"><svg class="i" aria-hidden="true"><use href="/ikony.svg#house"/></svg><span>Přehled kurzu</span></a>
+        <a href="#/slovnicek" class="side-link" data-route="slovnicek"><svg class="i" aria-hidden="true"><use href="/ikony.svg#book-open"/></svg><span>Slovníček</span></a>
+        <span id="odkazy-doplnku" class="odkazy-doplnku"></span>
+      </nav>
+      <div class="slovnik-prazdno" id="hledat-nic" role="status"></div>
+      <div class="osnova" id="osnova"></div>
+    </aside>
+    <main class="main" id="obsah" tabindex="-1">
+      <div class="nacitani">Načítám…</div>
+    </main>
+  </div>
+  <footer class="paticka">
+    <div class="paticka__obal">
+      <p>&copy; 2026 Tomáš Rambousek</p>
+    </div>
+  </footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/vendor/mermaid/mermaid.min.js"></script>
+  <script src="/lhub.js"></script>
+  <script src="/diagramy.js"></script>
+  <script src="/ai-logika.js"></script>
+  <script src="/widgety.js"></script>
+  <script src="/grafiky.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

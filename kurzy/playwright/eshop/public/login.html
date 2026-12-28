@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Přihlášení | QA E-Shop</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- NAVIGACE -->
+    <nav class="navbar" role="navigation">
+        <div class="nav-brand">
+            <a href="/">
+                <span class="logo">QA</span>
+                <span class="brand-name">QA E-Shop</span>
+            </a>
+        </div>
+        <div class="nav-actions">
+            <a href="/register.html" class="btn btn-secondary btn-small">Registrace</a>
+        </div>
+    </nav>
+
+    <!-- HLAVNÍ OBSAH -->
+    <main class="main-content" role="main">
+        <div class="form-container">
+            <h1>Přihlášení</h1>
+            
+            <!-- Alert pro chybové zprávy -->
+            <div id="login-alert" class="alert alert-error" style="display: none;" role="alert">
+                <span id="login-error-message"></span>
+            </div>
+
+            <form id="login-form" novalidate>
+                <div class="form-group">
+                    <label for="username">Uživatelské jméno</label>
+                    <input 
+                        type="text" 
+                        id="username" 
+                        name="username" 
+                        autocomplete="username"
+                        required
+                        aria-required="true"
+                        placeholder="Zadejte uživatelské jméno"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Heslo</label>
+                    <input 
+                        type="password" 
+                        id="password" 
+                        name="password" 
+                        autocomplete="current-password"
+                        required
+                        aria-required="true"
+                        placeholder="Zadejte heslo"
+                    >
+                </div>
+
+                <div class="form-group form-check">
+                    <input type="checkbox" id="remember" name="remember">
+                    <label for="remember">Zapamatovat přihlášení</label>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%;">
+                    Přihlásit se
+                </button>
+            </form>
+
+            <p style="text-align: center; margin-top: 1.5rem;">
+                Nemáte účet? <a href="/register.html">Zaregistrujte se</a>
+            </p>
+
+            <!-- Testovací účty -->
+            <div style="margin-top: 2rem; padding: 1rem; background: var(--color-bg); border-radius: var(--border-radius);">
+                <h3 style="font-size: 0.875rem; margin-bottom: 0.5rem;">Testovaci ucty:</h3>
+                <ul style="font-size: 0.875rem; color: var(--color-text-light); list-style: none;">
+                    <li><strong>admin</strong> / admin123 (administrátor)</li>
+                    <li><strong>tester</strong> / test123 (uživatel)</li>
+                    <li><strong>student</strong> / student (uživatel)</li>
+                </ul>
+            </div>
+        </div>
+    </main>
+
+    <!-- Toast container -->
+    <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+    <script src="js/app.js"></script>
+    <script>
+        const form = document.getElementById('login-form');
+        const alert = document.getElementById('login-alert');
+        const errorMessage = document.getElementById('login-error-message');
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            // Skrýt předchozí chyby
+            alert.style.display = 'none';
+            clearAllErrors(form);
+
+            const username = document.getElementById('username').value.trim();
+            const password = document.getElementById('password').value;
+
+            // Validace
+            let hasError = false;
+            
+            if (!username) {
+                showFieldError('username', 'Vyplňte uživatelské jméno');
+                hasError = true;
+            }
+            
+            if (!password) {
+                showFieldError('password', 'Vyplňte heslo');
+                hasError = true;
+            }
+
+            if (hasError) {
+                const firstErrorField = form.querySelector('.error');
+                if (firstErrorField) firstErrorField.focus();
+                return;
+            }
+
+            // Odeslání
+            const submitBtn = form.querySelector('button[type="submit"]');
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Přihlašování...';
+
+            try {
+                const response = await fetch('/api/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username, password })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    showToast('Přihlášení úspěšné!', 'success');
+                    
+                    // Přesměrování
+                    const redirect = getUrlParam('redirect') || '/';
+                    setTimeout(() => {
+                        window.location.href = redirect;
+                    }, 1000);
+                } else {
+                    alert.style.display = 'flex';
+                    errorMessage.textContent = data.message || 'Přihlášení se nezdařilo';
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = 'Přihlásit se';
+                }
+            } catch (error) {
+                alert.style.display = 'flex';
+                errorMessage.textContent = 'Chyba při komunikaci se serverem';
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Přihlásit se';
+            }
+        });
+
+        // Odstranění chyby při psaní
+        document.querySelectorAll('input').forEach(input => {
+            input.addEventListener('input', () => {
+                clearFieldError(input.name);
+                alert.style.display = 'none';
+            });
+        });
+    </script>
+</body>
+</html>

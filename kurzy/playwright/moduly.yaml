@@ -1,0 +1,77 @@
+# Moduly kurzu – pořadí a metadata.
+# Lekce každého modulu leží ve složce `slozka` a řadí se podle názvu souboru.
+- id: m00
+  cislo: 0
+  nazev: Vítej v kurzu
+  slozka: m00-vitej
+  popis: Jak kurz funguje, proč automatizovat (a co raději ne) a jak se mění role testera.
+- id: m01
+  cislo: 1
+  nazev: Pracovní prostředí
+  slozka: m01-prostredi
+  popis: VS Code, Node.js, terminál a Git – nástroje, bez kterých se automatizér neobejde.
+- id: m02
+  cislo: 2
+  nazev: Web pod kapotou
+  slozka: m02-web
+  popis: HTML a DOM, DevTools, accessibility tree, HTTP a cookies – co „vidí“ Playwright.
+- id: m03
+  cislo: 3
+  nazev: První výhra
+  slozka: m03-prvni-vyhra
+  popis: Nahraješ první test v Codegenu, prozkoumáš ho v UI Mode a rozebereš do posledního řádku.
+- id: m04
+  cislo: 4
+  nazev: TypeScript pro testery
+  slozka: m04-typescript
+  popis: Přesně tolik programování, kolik potřebuješ – ale pořádně vysvětlené, včetně async/await.
+- id: m05
+  cislo: 5
+  nazev: Lokátory
+  slozka: m05-lokatory
+  popis: Jak spolehlivě najít prvek na stránce a proč na tom stojí stabilita celé sady.
+- id: m06
+  cislo: 6
+  nazev: Akce, aserce a čekání
+  slozka: m06-akce-aserce
+  popis: Klikání a vyplňování, web-first aserce, auto-waiting a jak vznikají flaky testy.
+- id: m07
+  cislo: 7
+  nazev: Návrh testů
+  slozka: m07-navrh-testu
+  popis: Od test casu k automatizovanému testu – izolace, testovací data, hooky a anti-patterny.
+- id: m08
+  cislo: 8
+  nazev: Debugging
+  slozka: m08-debugging
+  popis: Když test spadne – čtení chyb, HTML report, Trace Viewer a krokování.
+- id: m09
+  cislo: 9
+  nazev: Page Object Model a fixtures
+  slozka: m09-pom
+  popis: Architektura, díky které sada testů přežije změny aplikace i růst.
+- id: m10
+  cislo: 10
+  nazev: API a hybridní testy
+  slozka: m10-api
+  popis: Testování API, přihlášení bez klikání, sdílený stav a mockování odpovědí.
+- id: m11
+  cislo: 11
+  nazev: Konfigurace a vizuální testy
+  slozka: m11-konfigurace
+  popis: playwright.config.ts do detailu, více prohlížečů a porovnávání screenshotů.
+- id: m12
+  cislo: 12
+  nazev: CI a týmová praxe
+  slozka: m12-ci-tym
+  popis: GitHub Actions, reporty pro tým a code review testů.
+- id: m13
+  cislo: 13
+  nazev: Důvěra v testy a AI
+  slozka: m13-duvera-ai
+  popis: Kdy test lže, jak ověřit, že hlídá, jak zkontrolovat test od AI a jaká pravidla si tým nastaví.
+- id: m14
+  cislo: 14
+  nazev: Závěrečný projekt
+  slozka: m14-projekt
+  popis: Kompletní testovací sada podle reálného zadání – a co dál po kurzu.

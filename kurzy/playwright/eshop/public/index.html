@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QA E-Shop | Playwright Learning</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- ============================================ -->
+    <!-- NAVIGACE -->
+    <!-- ============================================ -->
+    <nav class="navbar" role="navigation" aria-label="Hlavní navigace">
+        <div class="nav-brand">
+            <a href="/" aria-label="Domovská stránka">
+                <span class="logo">QA</span>
+                <span class="brand-name">QA E-Shop</span>
+            </a>
+        </div>
+        
+        <ul class="nav-menu">
+            <li><a href="/" class="nav-link active">Domů</a></li>
+            <li><a href="/products.html" class="nav-link">Produkty</a></li>
+            <li><a href="/contact.html" class="nav-link">Kontakt</a></li>
+            <li><a href="/about.html" class="nav-link">O nás</a></li>
+        </ul>
+        
+        <div class="nav-actions">
+            <a href="/cart.html" class="cart-link" aria-label="Košík">
+                <svg class="cart-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6"/></svg> <span id="cart-count" class="cart-badge" data-testid="cart-count">0</span>
+            </a>
+            <div id="auth-section">
+                <!-- Dynamicky naplněno JS -->
+            </div>
+        </div>
+    </nav>
+
+    <!-- ============================================ -->
+    <!-- HERO SEKCE -->
+    <!-- ============================================ -->
+    <header class="hero" role="banner">
+        <div class="hero-content">
+            <h1>Vítejte v QA E-Shopu</h1>
+            <p class="hero-subtitle">Testovací aplikace pro kurz Playwright automatizace</p>
+            <div class="hero-buttons">
+                <a href="/products.html" class="btn btn-primary" role="button">
+                    Prohlédnout produkty
+                </a>
+                <a href="/register.html" class="btn btn-secondary" role="button">
+                    Registrace
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ============================================ -->
+    <!-- HLAVNÍ OBSAH -->
+    <!-- ============================================ -->
+    <main class="main-content" role="main">
+        <!-- Kategorie -->
+        <section class="categories" aria-labelledby="categories-heading">
+            <h2 id="categories-heading">Kategorie produktů</h2>
+            <div class="category-grid">
+                <a href="/products.html?category=knihy" class="category-card" data-testid="category-books">
+                    <span class="category-icon"><svg class="category-svg" width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><path d="M6 2h12a2 2 0 012 2v16a2 2 0 01-2 2H6a2 2 0 01-2-2V4a2 2 0 012-2z"/></svg></span>
+                    <span class="category-name">Knihy</span>
+                </a>
+                <a href="/products.html?category=elektronika" class="category-card" data-testid="category-electronics">
+                    <span class="category-icon"><svg class="category-svg" width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><path d="M3 6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V6zm2 0v8h14V6H5zm-1 12h16v2H4v-2z"/></svg></span>
+                    <span class="category-name">Elektronika</span>
+                </a>
+                <a href="/products.html?category=oblečení" class="category-card" data-testid="category-clothing">
+                    <span class="category-icon"><svg class="category-svg" width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L8 6H4v4l-2 2 2 2v4h4l4 4 4-4h4v-4l2-2-2-2V6h-4l-4-4z"/></svg></span>
+                    <span class="category-name">Oblečení</span>
+                </a>
+                <a href="/products.html?category=doplňky" class="category-card" data-testid="category-accessories">
+                    <span class="category-icon"><svg class="category-svg" width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><path d="M3 8h18v12a2 2 0 01-2 2H5a2 2 0 01-2-2V8zm0 0V6a2 2 0 012-2h14a2 2 0 012 2v2M12 4v18M3 12h18"/></svg></span>
+                    <span class="category-name">Doplňky</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- Doporučené produkty -->
+        <section class="featured-products" aria-labelledby="featured-heading">
+            <h2 id="featured-heading">Doporučené produkty</h2>
+            <div id="featured-grid" class="product-grid">
+                <!-- Dynamicky naplněno JS -->
+                <div class="loading-spinner" aria-label="Načítání...">
+                    <div class="spinner"></div>
+                    <p>Načítání produktů...</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Informační bannery -->
+        <section class="info-banners" aria-labelledby="info-heading">
+            <h2 id="info-heading" class="visually-hidden">Výhody nákupu</h2>
+            <div class="banner-grid">
+                <div class="info-banner">
+                    <span class="banner-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></span>
+                    <h3>Doprava zdarma</h3>
+                    <p>Nad 1000 Kč</p>
+                </div>
+                <div class="info-banner">
+                    <span class="banner-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 14l-4-4 4-4"/><path d="M5 10h11a4 4 0 010 8h-1"/></svg></span>
+                    <h3>Vrácení do 30 dnů</h3>
+                    <p>Bez udání důvodu</p>
+                </div>
+                <div class="info-banner">
+                    <span class="banner-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg></span>
+                    <h3>Bezpečná platba</h3>
+                    <p>SSL šifrování</p>
+                </div>
+                <div class="info-banner">
+                    <span class="banner-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></span>
+                    <h3>Podpora 24/7</h3>
+                    <p>Jsme tu pro vás</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Newsletter -->
+        <section class="newsletter" aria-labelledby="newsletter-heading">
+            <h2 id="newsletter-heading">Přihlaste se k odběru novinek</h2>
+            <form id="newsletter-form" class="newsletter-form" aria-describedby="newsletter-desc">
+                <p id="newsletter-desc">Získejte 10% slevu na první nákup!</p>
+                <div class="form-group inline">
+                    <label for="newsletter-email" class="visually-hidden">Email</label>
+                    <input 
+                        type="email" 
+                        id="newsletter-email" 
+                        name="email" 
+                        placeholder="Váš email" 
+                        required
+                        aria-required="true"
+                    >
+                    <button type="submit" class="btn btn-primary">
+                        Odebírat
+                    </button>
+                </div>
+                <div id="newsletter-message" class="form-message" role="status" aria-live="polite"></div>
+            </form>
+        </section>
+    </main>
+
+    <!-- ============================================ -->
+    <!-- PATIČKA -->
+    <!-- ============================================ -->
+    <footer class="footer" role="contentinfo">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>QA E-Shop</h3>
+                <p>Testovací aplikace pro výuku Playwright automatizace.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Rychlé odkazy</h3>
+                <ul>
+                    <li><a href="/products.html">Produkty</a></li>
+                    <li><a href="/contact.html">Kontakt</a></li>
+                    <li><a href="/about.html">O nás</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Kontakt</h3>
+                <p>Email: info@qa-eshop.cz</p>
+                <p>Tel: +420 123 456 789</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 QA E-Shop | Vytvořeno pro Playwright kurz</p>
+        </div>
+    </footer>
+
+    <!-- Toast notifikace -->
+    <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+    <!-- JavaScript -->
+    <script src="js/app.js"></script>
+    <script>
+        // Načtení doporučených produktů na homepage
+        document.addEventListener('DOMContentLoaded', async () => {
+            await updateAuthSection();
+            await updateCartCount();
+            await loadFeaturedProducts();
+        });
+
+        async function loadFeaturedProducts() {
+            const grid = document.getElementById('featured-grid');
+            
+            try {
+                const response = await fetch('/api/products');
+                const data = await response.json();
+                
+                if (data.success) {
+                    // Zobrazit první 4 produkty
+                    const featured = data.products.slice(0, 4);
+                    grid.innerHTML = featured.map(product => `
+                        <article class="product-card" data-testid="product-card">
+                            <div class="product-image"><img src="${product.image}" alt="${product.name}" loading="lazy"></div>
+                            <h3 class="product-name">${product.name}</h3>
+                            <p class="product-description">${product.description}</p>
+                            <p class="product-price">${product.price} Kč</p>
+                            <div class="product-actions">
+                                <a href="/product.html?id=${product.id}" class="btn btn-secondary">
+                                    Detail
+                                </a>
+                                <button 
+                                    class="btn btn-primary add-to-cart-btn"
+                                    data-product-id="${product.id}"
+                                    aria-label="Přidat ${product.name} do košíku"
+                                >
+                                    Do košíku
+                                </button>
+                            </div>
+                        </article>
+                    `).join('');
+
+                    // Přidat event listenery pro tlačítka
+                    grid.querySelectorAll('.add-to-cart-btn').forEach(btn => {
+                        btn.addEventListener('click', () => addToCart(btn.dataset.productId));
+                    });
+                }
+            } catch (error) {
+                grid.innerHTML = '<p class="error">Nepodařilo se načíst produkty.</p>';
+            }
+        }
+
+        // Newsletter form
+        document.getElementById('newsletter-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = document.getElementById('newsletter-email').value;
+            const message = document.getElementById('newsletter-message');
+            
+            message.textContent = 'Dekujeme za prihlaseni!';
+            message.classList.add('success');
+            document.getElementById('newsletter-email').value = '';
+            
+            setTimeout(() => {
+                message.textContent = '';
+                message.classList.remove('success');
+            }, 3000);
+        });
+    </script>
+</body>
+</html>

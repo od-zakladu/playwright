@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Objednávka přijata | QA E-Shop</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- NAVIGACE -->
+    <nav class="navbar" role="navigation">
+        <div class="nav-brand">
+            <a href="/">
+                <span class="logo">QA</span>
+                <span class="brand-name">QA E-Shop</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- HLAVNÍ OBSAH -->
+    <main class="main-content" role="main">
+        <div class="form-container" style="max-width: 600px; text-align: center;">
+            <div style="font-size: 3rem; margin-bottom: 1rem; color: var(--color-secondary);"><svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9 12l2 2 4-4"/></svg></div>
+            <h1>Děkujeme za objednávku!</h1>
+            
+            <p style="font-size: 1.125rem; color: var(--color-text-light); margin: 1rem 0;">
+                Vaše objednávka byla úspěšně přijata a bude zpracována.
+            </p>
+            
+            <div id="order-details" class="alert alert-info" style="text-align: left; margin: 2rem 0;">
+                <p><strong>Číslo objednávky:</strong> <span id="order-id" data-testid="order-id">načítání...</span></p>
+                <p><strong>Stav:</strong> <span class="badge badge-warning">Čeká na zpracování</span></p>
+            </div>
+            
+            <p style="margin-bottom: 2rem;">
+                Potvrzení jsme vám odeslali na váš email. 
+                Stav objednávky můžete sledovat v sekci <a href="/orders.html">Moje objednávky</a>.
+            </p>
+            
+            <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                <a href="/orders.html" class="btn btn-secondary">Moje objednávky</a>
+                <a href="/products.html" class="btn btn-primary">Pokračovat v nákupu</a>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const orderId = getUrlParam('id');
+            if (orderId) {
+                document.getElementById('order-id').textContent = orderId;
+            }
+        });
+    </script>
+</body>
+</html>

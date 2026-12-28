@@ -1,0 +1,8 @@
+# Konfigurace učebnice: rozcestník na adrese /.
+nazev: Playwright od základů
+podtitul: "Interaktivní kurz automatizace testů s cvičným e-shopem."
+uvod: >-
+  Učebnice běží na tvém počítači. V lekcích najdeš text, diagramy, kvízy a cvičení, která
+  ověříš jedním kliknutím. Postup se ukládá jen u tebe.
+vychozi_kurz: playwright
+poradi: [playwright]

@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Produkty | QA E-Shop</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- NAVIGACE -->
+    <nav class="navbar" role="navigation" aria-label="Hlavní navigace">
+        <div class="nav-brand">
+            <a href="/">
+                <span class="logo">QA</span>
+                <span class="brand-name">QA E-Shop</span>
+            </a>
+        </div>
+        
+        <ul class="nav-menu">
+            <li><a href="/" class="nav-link">Domů</a></li>
+            <li><a href="/products.html" class="nav-link active">Produkty</a></li>
+            <li><a href="/contact.html" class="nav-link">Kontakt</a></li>
+            <li><a href="/about.html" class="nav-link">O nás</a></li>
+        </ul>
+        
+        <div class="nav-actions">
+            <a href="/cart.html" class="cart-link" aria-label="Košík">
+                <svg class="cart-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6"/></svg> <span id="cart-count" class="cart-badge" data-testid="cart-count">0</span>
+            </a>
+            <div id="auth-section"></div>
+        </div>
+    </nav>
+
+    <!-- HLAVNÍ OBSAH -->
+    <main class="main-content" role="main">
+        <div id="back-nav" class="back-nav" style="display: none;">
+            <a href="/" class="back-link">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+                Zpět na hlavní stránku
+            </a>
+        </div>
+        <h1>Produkty</h1>
+
+        <!-- Filtry -->
+        <section class="filters" aria-labelledby="filter-heading">
+            <h2 id="filter-heading" class="visually-hidden">Filtry produktů</h2>
+            
+            <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 2rem; align-items: flex-end;">
+                <div class="form-group" style="margin-bottom: 0; flex: 1; min-width: 200px;">
+                    <label for="search">Hledat</label>
+                    <input 
+                        type="search" 
+                        id="search" 
+                        name="search" 
+                        placeholder="Název produktu..."
+                        aria-label="Vyhledat produkt"
+                    >
+                </div>
+
+                <div class="form-group" style="margin-bottom: 0;">
+                    <label for="category">Kategorie</label>
+                    <select id="category" name="category">
+                        <option value="">Všechny kategorie</option>
+                        <option value="knihy">Knihy</option>
+                        <option value="elektronika">Elektronika</option>
+                        <option value="oblečení">Oblečení</option>
+                        <option value="doplňky">Doplňky</option>
+                    </select>
+                </div>
+
+                <div class="form-group" style="margin-bottom: 0;">
+                    <label for="sort">Řadit podle</label>
+                    <select id="sort" name="sort">
+                        <option value="">Výchozí</option>
+                        <option value="name">Název A-Z</option>
+                        <option value="price-asc">Cena: nejnižší</option>
+                        <option value="price-desc">Cena: nejvyšší</option>
+                    </select>
+                </div>
+
+                <div class="form-group" style="margin-bottom: 0;">
+                    <label for="minPrice">Cena od</label>
+                    <input 
+                        type="number" 
+                        id="minPrice" 
+                        name="minPrice" 
+                        placeholder="0"
+                        min="0"
+                        style="width: 100px;"
+                    >
+                </div>
+
+                <div class="form-group" style="margin-bottom: 0;">
+                    <label for="maxPrice">Cena do</label>
+                    <input 
+                        type="number" 
+                        id="maxPrice" 
+                        name="maxPrice" 
+                        placeholder="∞"
+                        min="0"
+                        style="width: 100px;"
+                    >
+                </div>
+
+                <button id="reset-filters" class="btn btn-secondary btn-small">
+                    Resetovat
+                </button>
+            </div>
+        </section>
+
+        <!-- Výsledky -->
+        <section aria-labelledby="results-heading">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                <h2 id="results-heading">
+                    <span id="results-count">0</span> produktů
+                </h2>
+            </div>
+
+            <div id="products-grid" class="product-grid">
+                <div class="loading-spinner" aria-label="Načítání...">
+                    <div class="spinner"></div>
+                    <p>Načítání produktů...</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- PATIČKA -->
+    <footer class="footer" role="contentinfo">
+        <div class="footer-bottom">
+            <p>&copy; 2024 QA E-Shop | Vytvořeno pro Playwright kurz</p>
+        </div>
+    </footer>
+
+    <!-- Toast container -->
+    <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+    <script src="js/app.js"></script>
+    <script>
+        // Inicializace
+        document.addEventListener('DOMContentLoaded', async () => {
+            await updateAuthSection();
+            await updateCartCount();
+            
+            // Načíst kategorie z URL
+            const category = getUrlParam('category');
+            if (category) {
+                document.getElementById('category').value = category;
+                const backNav = document.getElementById('back-nav');
+                const labels = { 'knihy': 'Knihy', 'elektronika': 'Elektronika', 'oblečení': 'Oblečení', 'doplňky': 'Doplňky' };
+                backNav.style.display = 'block';
+                document.querySelector('h1').textContent = labels[category] || category;
+            }
+            
+            await loadProducts();
+        });
+
+        // Načtení produktů
+        async function loadProducts() {
+            const grid = document.getElementById('products-grid');
+            const countEl = document.getElementById('results-count');
+            
+            // Parametry filtru
+            const params = new URLSearchParams();
+            
+            const search = document.getElementById('search').value;
+            const category = document.getElementById('category').value;
+            const sort = document.getElementById('sort').value;
+            const minPrice = document.getElementById('minPrice').value;
+            const maxPrice = document.getElementById('maxPrice').value;
+            
+            if (search) params.append('search', search);
+            if (category) params.append('category', category);
+            if (sort) params.append('sort', sort);
+            if (minPrice) params.append('minPrice', minPrice);
+            if (maxPrice) params.append('maxPrice', maxPrice);
+            
+            try {
+                const response = await fetch('/api/products?' + params.toString());
+                const data = await response.json();
+                
+                if (data.success) {
+                    countEl.textContent = data.total;
+                    
+                    if (data.products.length === 0) {
+                        grid.innerHTML = `
+                            <div class="cart-empty" style="grid-column: 1 / -1;">
+                                <div class="cart-empty-icon"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg></div>
+                                <h3>Žádné produkty nenalezeny</h3>
+                                <p>Zkuste změnit filtry nebo vyhledávání</p>
+                            </div>
+                        `;
+                        return;
+                    }
+                    
+                    grid.innerHTML = data.products.map(product => `
+                        <article class="product-card" data-testid="product-card" data-product-id="${product.id}">
+                            <div class="product-image"><img src="${product.image}" alt="${product.name}" loading="lazy"></div>
+                            <span class="product-stock ${getStockClass(product.stock)}">
+                                ${getStockText(product.stock)}
+                            </span>
+                            <h3 class="product-name">${product.name}</h3>
+                            <p class="product-description">${product.description}</p>
+                            <p class="product-price" data-testid="product-price">${formatPrice(product.price)}</p>
+                            <p style="font-size: 0.75rem; color: var(--color-text-light); margin-bottom: 0.5rem;">
+                                Kategorie: ${product.category}
+                            </p>
+                            <div class="product-actions">
+                                <a href="/product.html?id=${product.id}" class="btn btn-secondary btn-small">
+                                    Detail
+                                </a>
+                                <button 
+                                    class="btn btn-primary btn-small add-to-cart-btn"
+                                    data-product-id="${product.id}"
+                                    ${product.stock === 0 ? 'disabled' : ''}
+                                    aria-label="Přidat ${product.name} do košíku"
+                                >
+                                    ${product.stock === 0 ? 'Vyprodáno' : 'Do košíku'}
+                                </button>
+                            </div>
+                        </article>
+                    `).join('');
+
+                    // Event listenery
+                    grid.querySelectorAll('.add-to-cart-btn').forEach(btn => {
+                        btn.addEventListener('click', () => addToCart(btn.dataset.productId));
+                    });
+                }
+            } catch (error) {
+                grid.innerHTML = '<p class="error">Nepodařilo se načíst produkty.</p>';
+            }
+        }
+
+        function getStockClass(stock) {
+            if (stock === 0) return 'stock-out';
+            if (stock <= 5) return 'stock-low';
+            return 'stock-available';
+        }
+
+        function getStockText(stock) {
+            if (stock === 0) return 'Vyprodáno';
+            if (stock <= 5) return `Posledních ${stock} ks`;
+            return 'Skladem';
+        }
+
+        // Event listenery pro filtry
+        const debouncedLoad = debounce(loadProducts, 300);
+        
+        document.getElementById('search').addEventListener('input', debouncedLoad);
+        document.getElementById('category').addEventListener('change', loadProducts);
+        document.getElementById('sort').addEventListener('change', loadProducts);
+        document.getElementById('minPrice').addEventListener('input', debouncedLoad);
+        document.getElementById('maxPrice').addEventListener('input', debouncedLoad);
+
+        document.getElementById('reset-filters').addEventListener('click', () => {
+            document.getElementById('search').value = '';
+            document.getElementById('category').value = '';
+            document.getElementById('sort').value = '';
+            document.getElementById('minPrice').value = '';
+            document.getElementById('maxPrice').value = '';
+            loadProducts();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,180 @@
+/* Vzhled společný pro učebnici i portfolio: barvy obou témat, zaoblení a písma. Pravidla jsou v DESIGN.md.
+   Styly stránek (styles.css, web/uvod/portfolio.css) berou hodnoty odsud, samy žádnou barvu nezapisují.
+   Význam barev: oranžová vede dál, zelená potvrzuje, červená je chyba, modrá fokus, zbytek jsou šedé. */
+
+:root {
+  color-scheme: light;
+
+  --bg: #f6f5f3;
+  --surface: #ffffff;
+  --tint: #ffe9da;
+  --line: #d6d3ce;
+  /* Okraj ovládacích prvků (pole, volby, vedlejší tlačítka): proti pozadí aspoň 3:1; --line jen dělí */
+  --line-ovladani: #85827d;
+  --text: #222326;
+  --body: #3f4146;
+  --muted: #5f6167;
+  --accent: #b34700;
+  --on-accent: #ffffff;
+  /* Hlavní tlačítko je v obou tématech stejné: jasná oranžová s tmavým textem. Jako text je na světlém pozadí nečitelná. */
+  --cta-bg: #ff8a3d;
+  --cta-bg-hover: #ffa766;
+  --cta-text: #1c1d20;
+  --good: #09634e;
+  --good-bg: #d5f3e7;
+  --error: #a81e2b;
+  --warning: #fde3e1;
+  --focus: #1f5fbf;
+  --stin: rgb(80 74 66 / .25);
+
+  /* Stupnice mezer a písma pro portfolio a společnou hlavičku */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+  --s-8: 64px;
+  --s-9: 96px;
+  --s-10: 128px;
+  --t-1: .8125rem;
+  --t-2: .9375rem;
+  --t-3: 1.0625rem;
+  --t-4: 1.1875rem;
+  --t-5: clamp(1.375rem, 2vw, 1.625rem);
+  --t-6: clamp(1.75rem, 3vw, 2.25rem);
+  --t-7: clamp(2.375rem, 4.2vw, 3.75rem);
+
+  /* Klávesa TR (značka v hlavičce) */
+  --klavesa: #ff8a3d;
+  --klavesa-bok: #c4551a;
+  --klavesa-obrys: #222326;
+  --klavesa-pismo: #222326;
+
+  /* Kresba na úvodu portfolia */
+  --kresba-voditko: #8b8984;
+  --kresba-tecky: #cfccc6;
+  --kresba-stin: #a5a29c;
+  --kresba-papir: #fbfaf8;
+  --kresba-oranzova: #ff8755;
+  --kresba-jiskra: #fffaf5;
+  --kresba-hrana: #ffb27f;
+  --kresba-lesk: #ffd0ae;
+
+  /* Klávesy kurzů AI a Playwright, stejné v obou tématech */
+  --kresba-ledova: #dedcd8;
+  --kresba-ledova-bok: #9b9994;
+  --kresba-broskev: #ffd3b3;
+  --kresba-broskev-bok: #d08a5c;
+
+  /* Stejné v obou tématech: tmavá plocha (kód, bublina s vysvětlením) a závoj pod otevřeným panelem */
+  --tmava: #1c1d20;
+  --na-tmave: #dcdad6;
+  --na-tmave-silny: #f7f5f2;
+  --na-tmave-tlumeny: #b0aeaa;
+  --na-tmave-linka: #45484e;
+  --na-tmave-ovladani: #757880;
+  --na-tmave-good: #8fe0bd;
+  --na-tmave-error: #ff9d94;
+  --zavoj: rgb(12 12 14 / .6);
+
+  --r-s: 9px;
+  --r-m: 16px;
+  --r-l: 24px;
+
+  --f-display: "Bricolage Grotesque Variable", system-ui, sans-serif;
+  --f-body: "Onest Variable", system-ui, sans-serif;
+  --f-mono: "Martian Mono Variable", ui-monospace, Consolas, monospace;
+}
+
+/* Jen na obrazovce: vytiskne se vždycky světlá verze. */
+@media screen {
+  [data-tema="tmave"] {
+    color-scheme: dark;
+
+    --bg: #1c1d20;
+    --surface: #27292d;
+    --tint: #3a2c22;
+    --line: #45484e;
+    --line-ovladani: #757880;
+    --text: #f7f5f2;
+    --body: #dcdad6;
+    --muted: #b0aeaa;
+    --accent: #ff8a3d;
+    --on-accent: #1c1d20;
+    --good: #8fe0bd;
+    --good-bg: #1d4236;
+    --error: #ff9d94;
+    --warning: #4a2628;
+    --focus: #8ec5ff;
+    --stin: rgb(0 0 0 / .5);
+
+    --klavesa-obrys: #0f1012;
+
+    --kresba-tecky: #45484e;
+    --kresba-oranzova: #ff9d67;
+
+    --tmava: #131416;
+  }
+}
+
+/* Písma lokálně z balíčků @fontsource-variable (licence SIL OFL 1.1, použití na webu dovoluje). Jen podmnožiny latin
+   a latin-ext: čeština je v nich celá a prohlížeč stáhne jen to, co stránka potřebuje. Martian Mono je zúžené na 75 %,
+   znak má šířku 0,6 em. */
+
+@font-face {
+  font-family: 'Bricolage Grotesque Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url(/vendor/fonts/bricolage-grotesque/bricolage-grotesque-latin-ext-wght-normal.woff2) format('woff2-variations');
+  unicode-range: U+20, U+A0, U+100-107, U+10A-113, U+116-11B, U+11E-123, U+126-12B, U+12E-130, U+132-133, U+136-137, U+139-13E, U+141-148, U+14A-14D, U+150-151, U+154-15B, U+15E-161, U+164-165, U+168-17E, U+1A0-1A1, U+1AF-1B0, U+1CD-1CE, U+218-21B, U+237, U+2C7, U+2DD, U+300-301, U+303-304, U+308-309, U+323, U+1E80-1E85, U+1E9E, U+1EF2-1EF9, U+2020, U+20A1, U+20A4, U+20A6, U+20A8-20A9, U+20AB, U+20AD-20AE, U+20B1-20B2, U+20B4-20B5, U+20B8-20BA, U+20BC-20BF, U+2113;
+}
+
+@font-face {
+  font-family: 'Bricolage Grotesque Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url(/vendor/fonts/bricolage-grotesque/bricolage-grotesque-latin-wght-normal.woff2) format('woff2-variations');
+  unicode-range: U+20-7E, U+A0-A3, U+A5-AC, U+AE-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+300-304, U+308-309, U+323, U+1EA0-1EA1, U+1EA4-1EAD, U+1EB8-1EB9, U+1EBE-1EC7, U+1ECC-1ECD, U+1ED0-1ED9, U+2002, U+2009, U+200B, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212;
+}
+
+@font-face {
+  font-family: 'Onest Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url(/vendor/fonts/onest/onest-latin-ext-wght-normal.woff2) format('woff2-variations');
+  unicode-range: U+D, U+20, U+A0, U+100-130, U+132-151, U+154-17F, U+181, U+186-18A, U+18E-194, U+196-199, U+19D, U+1A0-1A1, U+1A4-1A5, U+1AC-1AD, U+1AF-1B0, U+1B2-1B4, U+1B7, U+1CD-1DD, U+1E6-1E7, U+1F0, U+1F8-1F9, U+218-21B, U+237, U+244-245, U+24C-24D, U+253-254, U+256-257, U+259, U+25B, U+260, U+263, U+268-269, U+272, U+289, U+28B-28C, U+292, U+294, U+2B7, U+2BC, U+2C7, U+2DD, U+300-301, U+303-304, U+308-309, U+323, U+329, U+1E04-1E05, U+1E0C-1E0D, U+1E24-1E25, U+1E32-1E3B, U+1E3E-1E3F, U+1E42-1E47, U+1E56-1E57, U+1E5A-1E5D, U+1E62-1E63, U+1E6C-1E6D, U+1E80-1E85, U+1E90-1E93, U+1E9E, U+1EF2-1EF9, U+20B4, U+20B8, U+20BA, U+20BC-20BD, U+A78B-A78C;
+}
+
+@font-face {
+  font-family: 'Onest Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url(/vendor/fonts/onest/onest-latin-wght-normal.woff2) format('woff2-variations');
+  unicode-range: U+D, U+20-7E, U+A0-A3, U+A5, U+A7-AB, U+AE-B4, U+B6-FF, U+131, U+152-153, U+1D5-1D8, U+1DB-1DC, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+300-304, U+308-309, U+323, U+329, U+1EA0-1EA1, U+1EA4-1EAD, U+1EB8-1EB9, U+1EBE-1EC7, U+1ECC-1ECD, U+1ED0-1ED9, U+2009, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212;
+}
+
+@font-face {
+  font-family: 'Martian Mono Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 800;
+  font-stretch: 75%;
+  src: url(/vendor/fonts/martian-mono/martian-mono-latin-ext-wdth-normal.woff2) format('woff2-variations');
+  unicode-range: U+20, U+A0, U+100-107, U+10A-113, U+116-11B, U+11E-123, U+126-12B, U+12E-130, U+132-133, U+136-148, U+14A-14D, U+150-151, U+154-15B, U+15E-17E, U+18F, U+192, U+19D, U+1CD-1CE, U+1E6-1E7, U+1FA-1FF, U+218-21B, U+232-233, U+237, U+259, U+272, U+2BC, U+2C7, U+2DD, U+300-301, U+303-304, U+308, U+323, U+1E0C-1E0D, U+1E24-1E25, U+1E62-1E63, U+1E6C-1E6D, U+1E80-1E85, U+1E92-1E93, U+1E9E, U+1EF2-1EF3, U+1EF8-1EF9, U+2020, U+20B4, U+20BD, U+A78B-A78C;
+}
+
+@font-face {
+  font-family: 'Martian Mono Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 800;
+  font-stretch: 75%;
+  src: url(/vendor/fonts/martian-mono/martian-mono-latin-wdth-normal.woff2) format('woff2-variations');
+  unicode-range: U+20-7E, U+A0-FF, U+131, U+152-153, U+1FA-1FB, U+2BC, U+2C6, U+2DA, U+2DC, U+300-301, U+303-304, U+308, U+30A, U+323, U+2002, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212;
+}

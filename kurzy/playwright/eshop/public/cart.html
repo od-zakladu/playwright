@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Košík | QA E-Shop</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- NAVIGACE -->
+    <nav class="navbar" role="navigation" aria-label="Hlavní navigace">
+        <div class="nav-brand">
+            <a href="/">
+                <span class="logo">QA</span>
+                <span class="brand-name">QA E-Shop</span>
+            </a>
+        </div>
+        
+        <ul class="nav-menu">
+            <li><a href="/" class="nav-link">Domů</a></li>
+            <li><a href="/products.html" class="nav-link">Produkty</a></li>
+            <li><a href="/contact.html" class="nav-link">Kontakt</a></li>
+        </ul>
+        
+        <div class="nav-actions">
+            <a href="/cart.html" class="cart-link active" aria-label="Košík">
+                <svg class="cart-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6"/></svg> <span id="cart-count" class="cart-badge" data-testid="cart-count">0</span>
+            </a>
+            <div id="auth-section"></div>
+        </div>
+    </nav>
+
+    <!-- HLAVNÍ OBSAH -->
+    <main class="main-content" role="main">
+        <h1>Nákupní košík</h1>
+
+        <div id="cart-content">
+            <div class="loading-spinner">
+                <div class="spinner"></div>
+                <p>Načítání košíku...</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- PATIČKA -->
+    <footer class="footer" role="contentinfo">
+        <div class="footer-bottom">
+            <p>&copy; 2024 QA E-Shop | Vytvořeno pro Playwright kurz</p>
+        </div>
+    </footer>
+
+    <!-- Toast container -->
+    <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+    <script src="js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            await updateAuthSection();
+            await loadCart();
+        });
+
+        async function loadCart() {
+            const content = document.getElementById('cart-content');
+            
+            try {
+                const response = await fetch('/api/cart');
+                const data = await response.json();
+                
+                if (!data.success) {
+                    content.innerHTML = `
+                        <div class="alert alert-warning">
+                            <p>Pro zobrazení košíku se prosím <a href="/login.html?redirect=/cart.html">přihlaste</a>.</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                if (data.cart.length === 0) {
+                    content.innerHTML = `
+                        <div class="cart-container">
+                            <div class="cart-empty">
+                                <div class="cart-empty-icon"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6"/></svg></div>
+                                <h2>Váš košík je prázdný</h2>
+                                <p>Přidejte nějaké produkty z naší nabídky.</p>
+                                <a href="/products.html" class="btn btn-primary" style="margin-top: 1rem;">
+                                    Prohlédnout produkty
+                                </a>
+                            </div>
+                        </div>
+                    `;
+                    updateCartCount();
+                    return;
+                }
+
+                content.innerHTML = `
+                    <div style="display: grid; grid-template-columns: 1fr 300px; gap: 2rem; align-items: start;">
+                        <div class="cart-container">
+                            <div id="cart-items">
+                                ${data.cart.map(item => `
+                                    <div class="cart-item" data-product-id="${item.productId}">
+                                        <div class="cart-item-image"><img src="${item.image}" alt="${item.name}" width="60" height="45"></div>
+                                        <div class="cart-item-info">
+                                            <h3>${item.name}</h3>
+                                            <p class="cart-item-price">${formatPrice(item.price)} / ks</p>
+                                        </div>
+                                        <div class="cart-quantity">
+                                            <button 
+                                                class="btn btn-secondary btn-small quantity-btn"
+                                                data-action="decrease"
+                                                data-product-id="${item.productId}"
+                                                aria-label="Snížit množství"
+                                            >−</button>
+                                            <input 
+                                                type="number" 
+                                                value="${item.quantity}" 
+                                                min="1" 
+                                                max="99"
+                                                data-product-id="${item.productId}"
+                                                aria-label="Množství"
+                                                class="quantity-input"
+                                            >
+                                            <button 
+                                                class="btn btn-secondary btn-small quantity-btn"
+                                                data-action="increase"
+                                                data-product-id="${item.productId}"
+                                                aria-label="Zvýšit množství"
+                                            >+</button>
+                                        </div>
+                                        <div>
+                                            <p style="font-weight: 700; font-size: 1.125rem;">
+                                                ${formatPrice(item.price * item.quantity)}
+                                            </p>
+                                            <button 
+                                                class="btn btn-danger btn-small remove-btn"
+                                                data-product-id="${item.productId}"
+                                                aria-label="Odebrat ${item.name}"
+                                            >
+                                                Odebrat
+                                            </button>
+                                        </div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+
+                        <div class="cart-container">
+                            <h2 style="margin-bottom: 1rem;">Souhrn objednávky</h2>
+                            
+                            <div style="margin-bottom: 1rem;">
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                                    <span>Položky (${data.itemCount})</span>
+                                    <span>${formatPrice(data.total)}</span>
+                                </div>
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                                    <span>Doprava</span>
+                                    <span>${data.total >= 1000 ? 'Zdarma' : formatPrice(99)}</span>
+                                </div>
+                            </div>
+                            
+                            <hr style="margin: 1rem 0; border: none; border-top: 1px solid var(--color-border);">
+                            
+                            <div class="cart-total">
+                                <span>Celkem</span>
+                                <span data-testid="cart-total">${formatPrice(data.total >= 1000 ? data.total : data.total + 99)}</span>
+                            </div>
+                            
+                            ${data.total < 1000 ? `
+                                <p style="font-size: 0.875rem; color: var(--color-text-light); margin-bottom: 1rem;">
+                                    Do dopravy zdarma zbývá ${formatPrice(1000 - data.total)}
+                                </p>
+                            ` : ''}
+                            
+                            <a href="/checkout.html" class="btn btn-primary" style="width: 100%;">
+                                Pokračovat k objednávce
+                            </a>
+                            
+                            <a href="/products.html" class="btn btn-secondary" style="width: 100%; margin-top: 0.5rem;">
+                                Pokračovat v nákupu
+                            </a>
+                        </div>
+                    </div>
+                `;
+
+                // Event listenery pro tlačítka množství
+                document.querySelectorAll('.quantity-btn').forEach(btn => {
+                    btn.addEventListener('click', async () => {
+                        const productId = btn.dataset.productId;
+                        const action = btn.dataset.action;
+                        const input = document.querySelector(`.quantity-input[data-product-id="${productId}"]`);
+                        let newQuantity = parseInt(input.value);
+                        
+                        if (action === 'increase') {
+                            newQuantity++;
+                        } else {
+                            newQuantity--;
+                        }
+                        
+                        if (newQuantity > 0) {
+                            await updateCartQuantity(productId, newQuantity);
+                            loadCart();
+                        } else {
+                            await removeFromCart(productId);
+                            loadCart();
+                        }
+                    });
+                });
+
+                // Event listenery pro input množství
+                document.querySelectorAll('.quantity-input').forEach(input => {
+                    input.addEventListener('change', async () => {
+                        const productId = input.dataset.productId;
+                        const quantity = parseInt(input.value);
+                        
+                        if (quantity > 0) {
+                            await updateCartQuantity(productId, quantity);
+                            loadCart();
+                        }
+                    });
+                });
+
+                // Event listenery pro odebrání
+                document.querySelectorAll('.remove-btn').forEach(btn => {
+                    btn.addEventListener('click', async () => {
+                        const productId = btn.dataset.productId;
+                        await removeFromCart(productId);
+                        loadCart();
+                    });
+                });
+
+                updateCartCount();
+            } catch (error) {
+                content.innerHTML = '<p class="error">Chyba při načítání košíku.</p>';
+            }
+        }
+    </script>
+</body>
+</html>

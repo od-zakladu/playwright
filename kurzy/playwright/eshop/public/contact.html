@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kontakt | QA E-Shop</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- NAVIGACE -->
+    <nav class="navbar" role="navigation" aria-label="Hlavní navigace">
+        <div class="nav-brand">
+            <a href="/">
+                <span class="logo">QA</span>
+                <span class="brand-name">QA E-Shop</span>
+            </a>
+        </div>
+        
+        <ul class="nav-menu">
+            <li><a href="/" class="nav-link">Domů</a></li>
+            <li><a href="/products.html" class="nav-link">Produkty</a></li>
+            <li><a href="/contact.html" class="nav-link active">Kontakt</a></li>
+            <li><a href="/about.html" class="nav-link">O nás</a></li>
+        </ul>
+        
+        <div class="nav-actions">
+            <a href="/cart.html" class="cart-link" aria-label="Košík">
+                <svg class="cart-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6"/></svg> <span id="cart-count" class="cart-badge" data-testid="cart-count">0</span>
+            </a>
+            <div id="auth-section"></div>
+        </div>
+    </nav>
+
+    <!-- HLAVNÍ OBSAH -->
+    <main class="main-content" role="main">
+        <h1>Kontaktujte nás</h1>
+        
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 2rem;">
+            <!-- Kontaktní formulář -->
+            <div class="form-container" style="max-width: none;">
+                <h2>Napište nám</h2>
+                
+                <!-- Úspěšná zpráva -->
+                <div id="success-message" class="alert alert-success" style="display: none;" role="alert">
+                    <div>
+                        <strong>Zpráva odeslána!</strong>
+                        <p id="ticket-id"></p>
+                    </div>
+                </div>
+                
+                <form id="contact-form" novalidate>
+                    <div class="form-group">
+                        <label for="name">Jméno *</label>
+                        <input 
+                            type="text" 
+                            id="name" 
+                            name="name" 
+                            required 
+                            aria-required="true"
+                            minlength="2"
+                            placeholder="Vaše jméno"
+                        >
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email *</label>
+                        <input 
+                            type="email" 
+                            id="email" 
+                            name="email" 
+                            required 
+                            aria-required="true"
+                            placeholder="vas@email.cz"
+                        >
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="subject">Předmět *</label>
+                        <select id="subject" name="subject" required aria-required="true">
+                            <option value="">-- Vyberte předmět --</option>
+                            <option value="order">Dotaz k objednávce</option>
+                            <option value="product">Dotaz k produktu</option>
+                            <option value="complaint">Reklamace</option>
+                            <option value="cooperation">Spolupráce</option>
+                            <option value="other">Jiné</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="message">Zpráva *</label>
+                        <textarea 
+                            id="message" 
+                            name="message" 
+                            required 
+                            aria-required="true"
+                            minlength="10"
+                            placeholder="Napište vaši zprávu (min. 10 znaků)"
+                            rows="5"
+                        ></textarea>
+                        <small id="char-count" style="color: var(--color-text-light);">0 / 10 min. znaků</small>
+                    </div>
+                    
+                    <div class="form-group form-check">
+                        <input type="checkbox" id="privacy" name="privacy" required aria-required="true">
+                        <label for="privacy">
+                            Souhlasím se zpracováním osobních údajů *
+                        </label>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">
+                        Odeslat zprávu
+                    </button>
+                </form>
+            </div>
+            
+            <!-- Kontaktní informace -->
+            <div>
+                <div class="form-container" style="max-width: none; margin-bottom: 1.5rem;">
+                    <h2>Kontaktni udaje</h2>
+                    
+                    <div style="margin-top: 1rem;">
+                        <p style="margin-bottom: 1rem;">
+                            <strong>Email:</strong><br>
+                            <a href="mailto:info@qa-eshop.cz">info@qa-eshop.cz</a>
+                        </p>
+                        
+                        <p style="margin-bottom: 1rem;">
+                            <strong>Telefon:</strong><br>
+                            <a href="tel:+420123456789">+420 123 456 789</a>
+                        </p>
+                        
+                        <p style="margin-bottom: 1rem;">
+                            <strong>Adresa:</strong><br>
+                            QA E-Shop s.r.o.<br>
+                            Testovací 123<br>
+                            110 00 Praha 1
+                        </p>
+                        
+                        <p>
+                            <strong>Provozni doba:</strong><br>
+                            Po-Pá: 9:00 - 17:00<br>
+                            So-Ne: Zavřeno
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="form-container" style="max-width: none;">
+                    <h2>Caste dotazy</h2>
+                    
+                    <details style="margin-top: 1rem; cursor: pointer;">
+                        <summary style="font-weight: 500; padding: 0.5rem 0;">
+                            Jak mohu sledovat svou objednávku?
+                        </summary>
+                        <p style="padding: 0.5rem 0; color: var(--color-text-light);">
+                            Po přihlášení najdete své objednávky v sekci "Moje objednávky".
+                        </p>
+                    </details>
+                    
+                    <details style="cursor: pointer;">
+                        <summary style="font-weight: 500; padding: 0.5rem 0;">
+                            Jaké jsou podmínky vrácení zboží?
+                        </summary>
+                        <p style="padding: 0.5rem 0; color: var(--color-text-light);">
+                            Zboží lze vrátit do 30 dnů od doručení bez udání důvodu.
+                        </p>
+                    </details>
+                    
+                    <details style="cursor: pointer;">
+                        <summary style="font-weight: 500; padding: 0.5rem 0;">
+                            Jak dlouho trvá doručení?
+                        </summary>
+                        <p style="padding: 0.5rem 0; color: var(--color-text-light);">
+                            Standardní doručení trvá 2-3 pracovní dny.
+                        </p>
+                    </details>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- PATIČKA -->
+    <footer class="footer" role="contentinfo">
+        <div class="footer-bottom">
+            <p>&copy; 2024 QA E-Shop | Vytvořeno pro Playwright kurz</p>
+        </div>
+    </footer>
+
+    <!-- Toast container -->
+    <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+    <script src="js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            await updateAuthSection();
+            await updateCartCount();
+        });
+
+        const form = document.getElementById('contact-form');
+        const messageInput = document.getElementById('message');
+        const charCount = document.getElementById('char-count');
+        const successMessage = document.getElementById('success-message');
+
+        // Počítadlo znaků
+        messageInput.addEventListener('input', () => {
+            const len = messageInput.value.length;
+            charCount.textContent = `${len} / 10 min. znaků`;
+            charCount.style.color = len >= 10 ? 'var(--color-secondary)' : 'var(--color-text-light)';
+        });
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            clearAllErrors(form);
+
+            const formData = {
+                name: document.getElementById('name').value.trim(),
+                email: document.getElementById('email').value.trim(),
+                subject: document.getElementById('subject').value,
+                message: document.getElementById('message').value.trim()
+            };
+
+            // Validace
+            let hasError = false;
+
+            if (!formData.name || formData.name.length < 2) {
+                showFieldError('name', 'Jméno musí mít alespoň 2 znaky');
+                hasError = true;
+            }
+
+            if (!formData.email || !isValidEmail(formData.email)) {
+                showFieldError('email', 'Zadejte platný email');
+                hasError = true;
+            }
+
+            if (!formData.subject) {
+                showFieldError('subject', 'Vyberte předmět');
+                hasError = true;
+            }
+
+            if (!formData.message || formData.message.length < 10) {
+                showFieldError('message', 'Zpráva musí mít alespoň 10 znaků');
+                hasError = true;
+            }
+
+            if (!document.getElementById('privacy').checked) {
+                showFieldError('privacy', 'Musíte souhlasit se zpracováním údajů');
+                hasError = true;
+            }
+
+            if (hasError) return;
+
+            const submitBtn = form.querySelector('button[type="submit"]');
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Odesílání...';
+
+            try {
+                const response = await fetch('/api/contact', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(formData)
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    form.style.display = 'none';
+                    successMessage.style.display = 'block';
+                    document.getElementById('ticket-id').textContent = 
+                        `Číslo tiketu: ${data.ticketId}`;
+                    showToast('Zpráva byla odeslána!', 'success');
+                } else {
+                    if (data.errors) {
+                        data.errors.forEach(err => showToast(err, 'error'));
+                    }
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = 'Odeslat zprávu';
+                }
+            } catch (error) {
+                showToast('Chyba při odesílání', 'error');
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Odeslat zprávu';
+            }
+        });
+
+        // Odstranění chyb při psaní
+        document.querySelectorAll('input, textarea, select').forEach(el => {
+            el.addEventListener('input', () => clearFieldError(el.name));
+            el.addEventListener('change', () => clearFieldError(el.name));
+        });
+    </script>
+</body>
+</html>

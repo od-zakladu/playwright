@@ -1,0 +1,1311 @@
+# Obecný IT slovník pro tooltipy v učebnici.
+#
+# Učebnice v textu lekcí tečkovaně podtrhne první výskyt každého termínu v každé sekci (##)
+# a po najetí myší ukáže vysvětlení. Termíny se berou ze dvou zdrojů:
+#   1. `pojmy` ve frontmatter lekcí (tvary se odvodí automaticky),
+#   2. tento soubor.
+#
+# Formát záznamu:
+#   - pojem: Server
+#     anglicky: server            # nepovinné
+#     vysvetleni: |               # 1–3 věty, markdown
+#       ...
+#     lekce: m02-l03              # nepovinné – kde se pojem podrobně probírá
+#     tvary: ['server\p{L}{0,3}'] # nepovinné – zdroj JS regexu (příznaky iu), vždy v '…'
+#
+# Pravidla pro `tvary`:
+#   - Bez capturing skupin – používej jen (?:…), lookahead (?=…)/(?!…) a lookbehind (?<=…)/(?<!…).
+#   - Hranice slov doplní učebnice sama; delší zdrojový text vzoru má přednost.
+#   - Záznam se stejným `pojem` jako pojem z lekce NAHRADÍ jeho automaticky odvozené tvary
+#     (vysvětlení zůstane z lekce). `tvary: []` = pojem automaticky neoznačovat.
+
+# =====================================================================
+# Přepis tvarů u pojmů z lekcí (opravy falešných shod a doplnění tvarů)
+# =====================================================================
+
+# „rep…“ chytalo „report“
+- pojem: Repozitář
+  tvary: ['repozitář\p{L}{0,3}', 'repositor\p{L}{0,3}', 'repo(?:a|u|em)?']
+
+# Jen testová anotace; „anotace typu“ z M4 je jiná věc. Samotné „Anotace“ s velkým A jen na konci
+# uzlu (tučný termín), jinak s upřesněním.
+- pojem: Anotace
+  tvary:
+    - '(?-i:Anotace)(?=$)'
+    - 'anotac\p{L}{0,3}(?=\s+(?:testu|s\s+ID)(?![\p{L}]))'
+    - 'testov\p{L}{0,3}\s+anotac\p{L}{0,3}'
+    - 'annotation(?:s)?'
+
+- pojem: Status kód
+  tvary:
+    - 'status\p{L}{0,3}\s+kód\p{L}{0,3}'
+    - 'status\p{L}{0,3}\s+cod\p{L}{0,3}'
+    - '(?-i:status)(?:u|em|y)?(?!\s+(?:Bar|report|kód|cod))'
+
+# „role testera“, „hraje roli“… nejsou ARIA role – označujeme jen jednoznačné kontexty
+- pojem: Role (ARIA)
+  tvary:
+    - 'ARIA\s+rol\p{L}{0,3}'
+    - 'rol(?:e|i|í|ím|emi|ích)(?=\s*(?:,|\+|a|i|nebo|ani)\s+(?:přístupn|jmén|text|popisk|stav|label))'
+    - '(?<=(?<![\p{L}])(?:podle|s|určit|určíš|zjistit|zjistím|ověř|ověřit|špatná|skutečnou|správnou|takovou|žádnou|má|nemá|seznam|strom)\s+)rol(?:e|i|í|ím|emi|ích)'
+    - 'rol(?:e|i|í)(?=\s+[„"]?(?:button|link|heading|textbox|checkbox|alert|img|combobox|listitem|list|navigation|dialog|row|cell|region|option|radio|spinbutton|status|banner|main|generic|searchbox|article|tab)(?![\p{L}]))'
+    - 'rol(?:e|i|í|ím)(?=\s+(?:prvk|tlačítk|odkaz|nadpis|lokátor|v\s+accessibility))'
+
+# „pole“ je v kurzu většinou formulářové pole – jako datovou strukturu označujeme jen jednoznačné kontexty
+- pojem: Pole
+  tvary:
+    - 'array(?:s)?'
+    - 'pol(?:e|i|í)(?=\s+(?:objektů|hodnot|produktů|názvů|prvků|dat|textů|čísel|řetězců|stringů|Promise)(?![\p{L}]))'
+    - '(?<=objekt\p{L}{0,3}\s+(?:a|nebo|i)\s+)pol(?:e|í|i|ím|em)'
+    - 'pol(?:e|í|i)(?=\s+(?:a|i|nebo)\s+objekt)'
+    - '(?<=(?<![\p{L}])(?:metod\p{L}{0,3}|prvk\p{L}{0,2}|index\p{L}{0,2}|nové|vrací)\s+)pol(?:e|í|i)'
+    - '(?<=(?<![\p{L}(]\s*)prázdné\s+)pole(?!\s*\))'
+    - '(?<=(?<![\p{L}])s\s+)polem'
+
+# „modul“ je v kurzu hlavně modul kurzu – JS modul jen v jednoznačných kontextech
+- pojem: Modul
+  tvary:
+    - 'ES\s+modul\p{L}{0,3}'
+    - 'module(?:s)?'
+    - 'systém\p{L}{0,3}\s+modul\p{L}{0,3}'
+    - 'modul\p{L}{0,3}(?=\s*(?:=|s\s+vlastním|exportuje|neexportuje|má\s+vlastní|dal\s+Playwright|a\s+importy|ji\s+odstraní|drží))'
+    - '(?<=(?<![\p{L}])(?:vlastního|druh)\s+)modul\p{L}{0,3}'
+    - '(?<=Na\s+)modulech(?=\s+stojí)'
+    - '(?<=\(\s*)moduly(?=\s*\))'
+
+# běžné „vlastnost testu / Playwrightu“ není vlastnost objektu
+- pojem: Vlastnost
+  tvary:
+    - '(?<!(?:základní|Která|důležité|vypočtené|vizuální|testovaná|tři|vybraných)\s)vlastnost\p{L}{0,3}'
+    - '(?<!Computed\s)propert(?:y|ies)'
+
+# „třídy“ v kurzu jsou většinou CSS třídy nebo třídy ekvivalence – TS třídu jen v jednoznačných kontextech
+- pojem: Třída
+  tvary:
+    - 'tříd\p{L}{0,3}(?=\s+v\s+TypeScript)'
+    - '(?<=(?<![\p{L}])(?:Napíšeš|Napíšu|obyčejná|exportují|vlastní|poznala|u|Ve|těle)\s+)tříd(?:a|y|u|ou|ě|ám|ách|ami)?(?!\s+ekvivalence)'
+    - 'tříd\p{L}{0,3}(?=\s+(?:a|s)\s+(?:instanc|konstruktor))'
+    - 'tříd(?:a|y)(?=\s+(?:je\s+šablona|jsou\s+stavební))'
+    - '(?<!\.)class(?:es)?'
+
+# HTTP metoda (GET/POST) má vlastní záznam níže; samotné slovo v buňce tabulky / tučně (celý textový uzel)
+# se neoznačuje, protože nejde poznat, o kterou metodu jde
+- pojem: Metoda
+  tvary: ['(?<!HTTP\s)(?!(?<=^)metod\p{L}{0,3}$)metod(?!ik)\p{L}{0,3}', 'method\p{L}{0,3}']
+
+# samostatné „runner“ v M0 je test runner – GitHub runner jen v kontextu CI
+- pojem: Runner
+  vysvetleni: |
+    Stroj, na kterém běží kroky workflow. Runner hostovaný GitHubem je pro každý job nový a čistý.
+  lekce: m12-l01
+  tvary:
+    - 'GitHub\s+runner\p{L}{0,3}'
+    - '(?<=(?<![\p{L}])(?:na|do|čistý|shellu|job\p{L}{0,2},|s\s*:)\s+)runner\p{L}{0,3}'
+    - 'runner\p{L}{0,3}(?=\s+(?:stroj|ještě|je\s+čistý|nemá|se\s+po))'
+
+# HTML tag má vlastní záznam níže
+- pojem: Tag testu
+  tvary:
+    - 'tag\s+test\p{L}{0,3}'
+    - 'test\p{L}{0,3}\s+tag(?:y|em|u)?'
+    - '(?<!(?:(?<![\p{L}])(?:HTML|podle|z|ne)\s+|elementů\s*\(\s*))(?!tag\s*,)tag(?:y|em|u|ů|ům|ech|ovat|ovaný|ované|uj)?(?!\s*\(značka)'
+
+# „when“ / „then“ se objevovalo v anglických chybových hláškách
+- pojem: Arrange–Act–Assert
+  tvary: ['Arrange[–-]Act[–-]Assert', 'AAA', 'Given[–-]When[–-]Then']
+
+# „POM\p{Ll}{0,2}“ chytalo „poměr“, „pomoc“
+- pojem: Page Object Model
+  tvary: ['Page\s+Object\s+Model\p{L}{0,3}', 'POM(?:u|em)?']
+
+# „Delete this repository“ je popisek tlačítka na GitHubu
+- pojem: this
+  tvary: ['(?<!Delete\s)(?-i:this)']
+
+# anglické „use“ v chybové hlášce není funkce use()
+- pojem: use()
+  vysvetleni: |
+    Funkce, kterou fixture dostane jako druhý parametr. `await use(hodnota)` předá hodnotu testu
+    a počká, až test skončí.
+  lekce: m09-l03
+  tvary: ['use(?=\s*\()']
+
+# „fulfilled“ je stav Promise, ne route.fulfill
+- pojem: fulfill
+  tvary: ['fulfill']
+
+# „package.json“ se nesmí rozpadnout na „package“ + „.json“
+- pojem: Balíček
+  tvary: ['balíč(?:ek|ku|kem|ky|ků|kům|cích)', 'packag(?:e|es)(?!\.json|-lock)']
+
+# „snapshot“ v trace / ARIA snapshot není baseline vizuálního testu
+- pojem: Baseline (referenční snímek)
+  tvary: ['baselin\p{L}{0,3}', 'referenční\w*\s+sním\p{L}{1,3}']
+
+# „HAR exportem“ a import dat nejsou JS import/export
+- pojem: Import / export
+  tvary:
+    - 'import(?:y|u|ů|ech|uj|uje|ují|uješ|ovat|ovaná|ované|ovaný)?'
+    - '(?<!HAR\s)export(?:y|u|ů|uj|uje|ují|uješ|uji|ovat|ovaná|ované|ovaný)?'
+
+- pojem: Knihovna vs. framework
+  tvary: ['knihovn\p{L}{1,3}', 'framework\p{L}{0,3}', 'librar(?:y|ies)']
+
+- pojem: CI/CD
+  tvary: ['CI/CD', 'continuous\s+integration', 'continuous\s+deliver\p{L}{0,3}', 'CI']
+
+- pojem: Linter
+  anglicky: linter
+  vysvetleni: |
+    Nástroj, který čte kód a hlásí porušení pravidel, aniž by ho spouštěl. Pro JavaScript a
+    TypeScript se používá ESLint.
+  lekce: m12-l02
+  tvary: ['linter\p{L}{0,3}', 'lintr\p{L}{0,3}', 'ESLint\p{L}{0,2}']
+
+# „požadavek“ ve významu „requirement“ neoznačujeme
+- pojem: HTTP request / response
+  tvary:
+    - 'HTTP\s+request\p{L}{0,3}'
+    - 'HTTP\s+požadav\p{L}{1,4}'
+    - 'request(?:y|u|ů|em)?(?!\s+(?:Method|Headers|URL))'
+    - 'respons(?:e|u|y|em)'
+    - '(?<!(?:odkaz\s+na|kterému|UI\s+a|“)\s*)požadav(?:ek|ku|kem|ky|ků|kům|cích)(?!\s*→)'
+
+# AI prompt; prompt terminálu má vlastní záznam
+- pojem: Prompt
+  tvary:
+    - 'Copy\s+prompt'
+    - '(?<=(?:napíšeš|napsat|napiš|dostala|pošli\s+mu|stručnější|Svůj|Který|Část)\s+)prompt\p{L}{0,2}'
+    - 'Prompt(?=\s*=)'
+
+- pojem: Projekt (v configu)
+  tvary:
+    - 'project(?:s)?'
+    - 'projekt\p{L}{0,3}(?=\s+(?:v\s+configu|může\s+nastavit|je\s+pojmenovaná))'
+    - '(?<=(?:vybraný|každém|jednoho|zapnutí|Dva|→)\s+)projekt\p{L}{0,3}'
+
+- pojem: Browser context
+  tvary:
+    - 'browser\s+context\p{L}{0,3}'
+    - 'prohlížečov\p{L}{1,3}\s+kontext\p{L}{0,2}'
+    - 'kontext\p{L}{0,2}\s+prohlížeče'
+    - '(?<=(?:nový|nového|novém|čistý|prázdný|prázdném|izolované|izolaci|Dva|tomhle|jiného)\s+)kontext\p{L}{0,2}'
+    - 'Kontext(?=\s+je\s+jako)'
+
+- pojem: Asynchronní operace
+  tvary: ['asynchronn\p{L}{0,3}\s+operac\p{L}{0,3}', 'asynchronous\s+operation\p{L}{0,3}', 'asynchronn\p{L}{1,3}']
+
+- pojem: Git
+  tvary: ['Git(?:u|em)?']
+
+- pojem: Call log
+  tvary: ['call\s+log(?:u|em|y)?']
+
+- pojem: Playwright Inspector
+  tvary: ['Playwright\s+Inspector\p{L}{0,3}', 'Inspector\p{L}{0,3}']
+
+- pojem: E2E test
+  tvary: ['E2E\s+test\p{L}{0,3}', 'end-to-end(?:\s+test\p{L}{0,3})?', 'E2E']
+
+- pojem: ROI automatizace
+  tvary: ['ROI\s+automatizac\p{L}{0,3}', 'return\s+on\s+investment', 'ROI']
+
+- pojem: Flaky test
+  tvary: ['flak\p{L}{0,3}\s+test\p{L}{0,3}', 'flaky']
+
+- pojem: User-facing lokátor
+  tvary: ['user-facing\s+lokátor\p{L}{0,3}', 'user-facing\s+locator\p{L}{0,3}', 'user-facing']
+
+- pojem: Web-first aserce
+  tvary: ['web-first\s+aserc\p{L}{0,3}', 'web-first\s+assertion\p{L}{0,3}', 'web-first']
+
+- pojem: Playwright MCP
+  tvary: ['Playwright\s+MCP', 'Model\s+Context\s+Protocol(?:\s+server\p{L}{0,3})?', 'MCP']
+
+- pojem: CSS selektor
+  tvary: ['CSS\s+selektor\p{L}{0,3}', 'CSS\s+selector(?:s)?', 'selektor\p{L}{0,3}', 'selector(?:s)?']
+
+- pojem: HTML element
+  tvary: ['HTML\s+element\p{L}{0,3}', 'element(?:y|u|ů|em|ech|ům|ový|ová|ové)?']
+
+- pojem: data-testid
+  tvary: ['data-testid\p{L}{0,3}', 'test\s?id(?:y|u|em|ů)?']
+
+- pojem: package-lock.json
+  vysvetleni: |
+    Soubor, který vytváří npm: přesný strom nainstalovaných balíčků (i nepřímých) v konkrétních
+    verzích. Díky němu se na jiném počítači i na CI nainstaluje totéž.
+  lekce: m01-l01
+  tvary: ['package-lock\.json', 'lock(?:u|em)?']
+
+- pojem: Izolace testů
+  tvary: ['izolac\p{L}{0,3}\s+test\p{L}{0,3}', 'test\s+isolation', 'izolac(?:e|i|í)']
+
+- pojem: Řetězení lokátorů
+  tvary: ['řetězen\p{L}{0,3}\s+lokátor\p{L}{0,3}', 'locator\s+chaining', 'řetězen(?:í|ím)']
+
+- pojem: Typová chyba vs. běhová chyba
+  tvary:
+    - 'typov\p{L}{1,3}\s+chyb\p{L}{1,3}(?:\s+vs\.\s+běhov\p{L}{1,3}\s+chyb\p{L}{1,3})?'
+    - 'běhov\p{L}{1,3}\s+chyb\p{L}{1,3}'
+    - 'type\s+error'
+    - 'runtime\s+error'
+
+# =====================================================================
+# Web, síť a HTTP
+# =====================================================================
+
+- pojem: Server
+  anglicky: server
+  vysvetleni: |
+    Program (nebo počítač), který čeká na požadavky a odpovídá na ně. V kurzu je serverem cvičný
+    e-shop na `localhost:3000` a také učebnice na `localhost:4000`.
+  lekce: m02-l03
+  tvary: ['server\p{L}{0,3}']
+
+- pojem: Klient
+  anglicky: client
+  vysvetleni: |
+    Strana, která posílá požadavky serveru a zpracovává jeho odpovědi – typicky prohlížeč.
+    V API testech je klientem přímo Playwright (fixture `request`).
+  lekce: m02-l03
+  tvary: ['klient\p{L}{0,3}', 'client']
+
+- pojem: Prohlížeč
+  anglicky: browser
+  vysvetleni: |
+    Program pro zobrazování webových stránek (Chrome, Edge, Firefox, Safari). Stáhne ze serveru
+    HTML, CSS a JavaScript a vykreslí z nich stránku. Playwright ho ovládá místo tebe.
+  lekce: m01-l01
+  tvary: ['prohlížeč\p{L}{0,3}', 'browser(?:s|u)?']
+
+- pojem: URL
+  anglicky: Uniform Resource Locator
+  vysvetleni: |
+    Adresa stránky nebo jiného zdroje na webu, např. `http://localhost:3000/produkty?kategorie=knihy`.
+    Skládá se z protokolu, serveru (a portu), cesty a případně parametrů za `?`.
+  lekce: m02-l03
+  tvary: ['URL\s+adres\p{L}{1,2}', 'URL\p{Ll}{0,2}']
+
+- pojem: localhost
+  vysvetleni: |
+    Jméno, které vždy znamená „tento počítač“. Adresa `localhost:3000` tedy míří na server běžící
+    u tebe – cvičný e-shop –, ne někam na internet.
+  lekce: m01-l02
+  tvary: ['localhost']
+
+- pojem: Port
+  anglicky: port
+  vysvetleni: |
+    Číslo, které na jednom počítači rozliší jednotlivé běžící servery. E-shop poslouchá na portu
+    3000, učebnice na 4000; dva programy nemohou používat stejný port najednou.
+  lekce: m01-l02
+  tvary: ['port(?:u|em|y|ů)?']
+
+- pojem: HTTP
+  anglicky: Hypertext Transfer Protocol
+  vysvetleni: |
+    Protokol, kterým si prohlížeč (nebo test) a server vyměňují požadavky a odpovědi. Každý požadavek
+    má metodu, adresu a hlavičky, odpověď má status kód, hlavičky a tělo.
+  lekce: m02-l03
+  tvary: ['HTTP']
+
+- pojem: HTTPS
+  vysvetleni: |
+    HTTP se šifrovaným spojením (S = secure). Obsah komunikace, třeba hesla, cestou nikdo nepřečte.
+    Lokální e-shop běží na obyčejném HTTP, skutečné weby na HTTPS.
+  lekce: m02-l03
+  tvary: ['HTTPS']
+
+- pojem: HTTP metoda
+  anglicky: HTTP method
+  vysvetleni: |
+    Slovo na začátku HTTP požadavku, které říká, co se má stát: `GET` načte data, `POST` něco
+    vytvoří nebo odešle, `PUT`/`PATCH` mění, `DELETE` maže.
+  lekce: m02-l03
+  tvary:
+    - 'HTTP\s+metod\p{L}{0,3}'
+    - 'Request\s+Method'
+    - 'metod\p{L}{0,3}(?=\s*[,+]?\s*(?:(?:a|nebo)\s+)?(?:cesta|cestu|URL|status|tělem)(?![\p{L}]))'
+    # krátké kontexty spojené do jednoho dlouhého vzoru, aby měly přednost před obecnou „Metodou“
+    - '(?:(?<=(?:hlavičkami|parametry)\s*,\s*)metod\p{L}{0,3}|Metod\p{L}{0,3}(?=\s+Význam)|(?<=jakoukoli\s+)metodu|Metodu(?=\s+můžeš\s+v\s+handleru)|(?<=tělo\)\.\s+)Metody|(?<=^)(?-i:metoda)(?=$))'
+
+- pojem: HTTP hlavička
+  anglicky: HTTP header
+  vysvetleni: |
+    Doplňující informace u HTTP požadavku nebo odpovědi ve tvaru `název: hodnota`, např. typ obsahu
+    nebo cookie. V kurzu tak config posílá e-shopu, který bug má předvést.
+  lekce: m02-l03
+  tvary:
+    - 'HTTP\s+hlavič\p{L}{1,3}'
+    - 'hlavič\p{L}{1,3}(?=\s+(?:požadavku|odpovědi|HTTP|Set-Cookie|Cookie)(?![\p{L}]))'
+    - 'hlavič\p{L}{1,3}(?=\s*,\s*(?:JSON|tělo))'
+    - '(?:Response|Request)\s+Headers'
+    - 'headers?'
+
+- pojem: Tělo požadavku / odpovědi
+  anglicky: request / response body
+  vysvetleni: |
+    Vlastní obsah HTTP zprávy za hlavičkami – třeba data odeslaného formuláře nebo JSON se seznamem
+    produktů. V DevTools je najdeš v záložkách Payload a Response.
+  lekce: m02-l03
+  tvary: ['těl\p{L}{0,2}\s+(?:požadavk\p{L}{1,2}|odpověd\p{L}{1,2})', '(?<=hlavičky,\s+)tělo']
+
+- pojem: Payload
+  vysvetleni: |
+    Data, která požadavek nese v těle – u přihlášení třeba jméno a heslo. V DevTools je to záložka
+    Payload u vybraného požadavku v panelu Network.
+  lekce: m02-l03
+  tvary: ['payload\p{L}{0,2}']
+
+- pojem: Query parametr
+  anglicky: query parameter
+  vysvetleni: |
+    Hodnota zapsaná v URL za otazníkem, např. `?kategorie=knihy&razeni=cena`. Server podle ní třeba
+    filtruje nebo řadí výsledky.
+  lekce: m02-l03
+  tvary: ['parametr\p{L}{0,3}\s+v\s+URL', 'query\s+parametr\p{L}{0,3}', 'query\s+string', 'URL\s+parametr\p{L}{0,3}']
+
+- pojem: Frontend
+  anglicky: frontend
+  vysvetleni: |
+    Část aplikace, která běží v prohlížeči a kterou uživatel vidí: HTML, CSS a JavaScript stránky.
+    Frontend e-shopu načítá data z backendu přes API.
+  lekce: m02-l03
+  tvary: ['frontend\p{L}{0,3}']
+
+- pojem: Backend
+  anglicky: backend
+  vysvetleni: |
+    Serverová část aplikace: drží data, ověřuje přihlášení, počítá ceny a odpovídá na požadavky API.
+    Uživatel ho přímo nevidí, pozná ho jen podle odpovědí.
+  lekce: m02-l03
+  tvary: ['backend\p{L}{0,3}']
+
+- pojem: Cache
+  anglicky: cache
+  vysvetleni: |
+    Dočasně uložená kopie dat, aby se nemusela znovu stahovat nebo počítat. Prohlížeč si takhle pamatuje
+    soubory stránky; proto občas vidíš starou verzi nebo status 304.
+  lekce: m02-l03
+  tvary: ['cache', 'keš\p{L}{0,2}']
+
+- pojem: Protokol
+  anglicky: protocol
+  vysvetleni: |
+    Dohodnutá pravidla, jak spolu dva programy komunikují (jaké zprávy si posílají a v jakém tvaru).
+    Prohlížeč a server mluví protokolem HTTP, Playwright s prohlížečem protokolem pro jeho ovládání.
+  lekce: m00-l03
+  tvary: ['protokol\p{L}{0,3}']
+
+- pojem: Úložiště prohlížeče
+  anglicky: browser storage, localStorage
+  vysvetleni: |
+    Místo, kam si web ukládá data přímo v prohlížeči – cookies a `localStorage`. Každý browser context
+    má vlastní, proto testy o datech ostatních nevědí.
+  lekce: m02-l03
+  tvary: ['úložišt\p{L}{1,2}', 'localStorage']
+
+- pojem: HttpOnly
+  vysvetleni: |
+    Příznak cookie, který zakazuje JavaScriptu stránky ji číst. Chrání session před krádeží skriptem;
+    v DevTools ji proto neuvidíš v konzoli, jen v panelech Network a Application.
+  lekce: m02-l03
+  tvary: ['HttpOnly']
+
+- pojem: Token
+  anglicky: token
+  vysvetleni: |
+    Tajný řetězec, kterým se program prokazuje místo jména a hesla, např. přístupový token ke GitHubu
+    nebo k API. Patří mezi tajné údaje a nesmí skončit v repozitáři.
+  tvary: ['token\p{L}{0,3}']
+
+- pojem: Debounce
+  vysvetleni: |
+    Technika, kdy aplikace s reakcí počká, až uživatel na chvíli přestane psát. Vyhledávání v e-shopu
+    tak pošle jeden požadavek až po dopsání, ne po každém písmenu.
+  lekce: m02-l03
+  tvary: ['debounce']
+
+# =====================================================================
+# DevTools a nástroje prohlížeče
+# =====================================================================
+
+- pojem: Network (panel DevTools)
+  anglicky: Network tab
+  vysvetleni: |
+    Panel v DevTools (a záložka v Trace Vieweru) se seznamem všech HTTP požadavků stránky – metoda,
+    adresa, status, hlavičky, tělo i odpověď. Hlavní nástroj, když hledáš, co si stránka se serverem poslala.
+  lekce: m02-l03
+  tvary: ['Network\s+tab\p{L}{0,2}', 'Network(?:u)?']
+
+- pojem: Konzole (Console)
+  anglicky: console
+  vysvetleni: |
+    Panel v DevTools, kde stránka vypisuje chyby a hlášky JavaScriptu a kde můžeš spouštět
+    JavaScript. Červené řádky bývají první stopa pro bug report.
+  lekce: m02-l01
+  tvary: ['konzol(?:e|i|í)', 'Console']
+
+- pojem: Elements (panel DevTools)
+  anglicky: Elements panel
+  vysvetleni: |
+    Panel v DevTools, který ukazuje aktuální DOM stránky jako strom elementů. Můžeš v něm prvky
+    vybírat, prohlížet jejich atributy a hledat podle textu nebo selektoru.
+  lekce: m02-l01
+  tvary: ['(?<!resolved\s+to\s+\d+\s+)Elements']
+
+- pojem: Application (panel DevTools)
+  anglicky: Application panel
+  vysvetleni: |
+    Panel v DevTools s daty, která si web uložil v prohlížeči: cookies, `localStorage` a další úložiště.
+    Tady najdeš i cookie se session, kterou konzole neukáže.
+  lekce: m02-l03
+  tvary: ['Application']
+
+- pojem: Preserve log
+  vysvetleni: |
+    Volba v panelu Network, která při přechodu na jinou stránku nesmaže seznam požadavků. Bez ní
+    zmizí třeba požadavek přihlášení hned po přesměrování.
+  lekce: m02-l03
+  tvary: ['Preserve\s+log']
+
+- pojem: Fetch/XHR
+  vysvetleni: |
+    Filtr v panelu Network, který ukáže jen požadavky, které posílá JavaScript stránky na API
+    (data, ne obrázky a styly). Fetch a XHR jsou dva způsoby, jak takový požadavek odeslat.
+  lekce: m02-l03
+  tvary: ['Fetch/XHR', 'XHR']
+
+- pojem: HAR
+  anglicky: HTTP Archive
+  vysvetleni: |
+    Soubor s nahranou síťovou komunikací stránky (všechny požadavky a odpovědi včetně hlaviček a těl).
+    Může obsahovat hesla a cookies, proto ho nesdílej veřejně – stejně jako trace.
+  tvary: ['HAR(?:u|em)?']
+
+- pojem: Pick locator
+  vysvetleni: |
+    Nástroj Playwrightu (v Codegenu, UI Mode, Trace Vieweru i ve VS Code): klikneš na prvek a ukáže se
+    lokátor, kterým ho test najde. Lokátor můžeš rovnou upravit a vyzkoušet.
+  lekce: m03-l01
+  tvary: ['Pick\s+locator\p{L}{0,2}']
+
+- pojem: Snapshot
+  anglicky: snapshot
+  vysvetleni: |
+    Zachycený stav stránky v jednom okamžiku. V UI Mode a Trace Vieweru je to živý DOM před a po akci,
+    u ARIA snapshotu textový otisk accessibility tree; u vizuálních testů se uložený obrázek jmenuje baseline.
+  lekce: m03-l02
+  tvary: ['snapshot\p{L}{0,3}']
+
+- pojem: ARIA snapshot
+  vysvetleni: |
+    Textový zápis accessibility tree části stránky (role, jména, stavy). Playwright ho umí porovnat
+    s uloženou verzí a Codegen ho zapíše tlačítkem Assert snapshot.
+  lekce: m02-l02
+  tvary: ['ARIA\s+snapshot\p{L}{0,3}', 'accessibility\s+snapshot\p{L}{0,3}']
+
+# =====================================================================
+# HTML, CSS, JavaScript a přístupnost
+# =====================================================================
+
+- pojem: HTML
+  anglicky: HyperText Markup Language
+  vysvetleni: |
+    Jazyk, ve kterém je zapsaná struktura stránky: nadpisy, odstavce, formuláře, tlačítka. Prohlížeč
+    z HTML postaví DOM, se kterým pak pracuje Playwright.
+  lekce: m02-l01
+  tvary: ['HTML\p{Ll}{0,2}']
+
+- pojem: HTML tag
+  anglicky: tag
+  vysvetleni: |
+    Značka v ostrých závorkách, která v HTML určuje druh elementu, např. `<button>` nebo `<input>`.
+    Roli prvku pro Playwright většinou odvodí právě z tagu.
+  lekce: m02-l01
+  tvary:
+    - 'HTML\s+tag\p{L}{0,2}'
+    - 'tag(?=\s*\(značka)'
+    - '(?<=(?:(?<![\p{L}])(?:podle|z|ne)\s+|elementů\s*\(\s*))tag(?:u|y|ů)?'
+    - '(?<=\(\s*)tag(?=\s*,)'
+
+- pojem: CSS
+  anglicky: Cascading Style Sheets
+  vysvetleni: |
+    Jazyk pro vzhled stránky: barvy, písma, rozložení, viditelnost. CSS určuje, jak prvky vypadají,
+    ne co jsou – proto se na něj testy nemají vázat.
+  lekce: m02-l01
+  tvary: ['CSS']
+
+- pojem: CSS třída
+  anglicky: CSS class
+  vysvetleni: |
+    Jméno v atributu `class`, podle kterého CSS prvku přiřadí vzhled, např. `btn btn-primary`.
+    Vývojáři je mění při každém redesignu, proto jsou pro lokátory nestabilní.
+  lekce: m02-l01
+  tvary:
+    - 'CSS\s+tříd\p{L}{0,3}'
+    - 'tříd\p{L}{0,3}(?=\s+(?:pro\s+CSS|v\s+HTML|roli|do\s+accessibility|na\s+ni))'
+    - '(?<=(?:přejmenování|přejmenovaných|dotčené|Původní|Nová|řetězce|řetězců)\s+)tříd\p{L}{0,3}'
+    - '(?<=„\s*)tříd(?=\s*“)'
+    - 'Třída(?=\s+není\s+identita)'
+
+- pojem: JavaScript
+  vysvetleni: |
+    Programovací jazyk, který běží v prohlížeči (dělá stránky interaktivní) i mimo něj v Node.js.
+    TypeScript, ve kterém píšeš testy, se před spuštěním převádí právě na JavaScript.
+  lekce: m01-l01
+  tvary: ['JavaScript\p{L}{0,3}']
+
+- pojem: ARIA
+  anglicky: Accessible Rich Internet Applications
+  vysvetleni: |
+    Standard atributů (`role`, `aria-label`, `aria-expanded`…), kterými vývojáři doplňují informace
+    pro čtečky obrazovky. Čtečka je dostává přes accessibility tree, Playwright si role a jména počítá
+    z DOM sám, podle stejných specifikací.
+  lekce: m02-l02
+  tvary: ['ARIA']
+
+- pojem: Přístupnost
+  anglicky: accessibility (a11y)
+  vysvetleni: |
+    Vlastnost webu, že ho zvládnou používat i lidé se zdravotním omezením – třeba se čtečkou obrazovky
+    nebo jen klávesnicí. V DevTools ji zkoumáš v záložce Accessibility.
+  lekce: m02-l02
+  tvary: ['přístupnost\p{L}{0,2}', 'accessibility(?!\s+tree)']
+
+- pojem: Čtečka obrazovky
+  anglicky: screen reader
+  vysvetleni: |
+    Program, který nevidomým předčítá obsah stránky a ovládá se klávesnicí. Vychází z accessibility
+    tree. Lokátory `getByRole` ho nepřebírají: Playwright si role a jména počítá z DOM sám, podle
+    stejných specifikací.
+  lekce: m02-l02
+  tvary: ['čteč\p{L}{1,3}(?:\s+obrazovk\p{L}{1,2})?', 'screen\s+reader\p{L}{0,2}']
+
+# „stat…“ chytalo „status“, proto jen spojení „stav prvku“
+- pojem: Stav prvku
+  anglicky: state
+  vysvetleni: |
+    Proměnlivá vlastnost prvku v accessibility tree, například zaškrtnuto (`checked`), neaktivní
+    (`disabled`) nebo rozbaleno (`expanded`).
+  lekce: m02-l02
+  tvary: ['stav\p{L}{0,3}\s+prvk\p{L}{0,3}']
+
+- pojem: Toast
+  anglicky: toast notification
+  vysvetleni: |
+    Krátké oznámení, které se objeví v rohu stránky a po pár sekundách samo zmizí (např. „Přidáno do
+    košíku“). Kvůli tomu je jako důkaz v testu méně spolehlivé než trvalý stav stránky.
+  lekce: m06-l03
+  tvary: ['toast\p{L}{0,2}']
+
+- pojem: Spinner
+  vysvetleni: |
+    Točící se ikona, která ukazuje, že se něco načítá. Když odpověď nikdy nepřijde, uživatel na spinner
+    kouká donekonečna – přesně to v M10 nasimuluješ mockem.
+  lekce: m10-l03
+  tvary: ['spinner\p{L}{0,2}']
+
+- pojem: Placeholder
+  vysvetleni: |
+    Šedý pomocný text uvnitř prázdného pole („Název produktu...“), který zmizí, když začneš psát.
+    Nenahrazuje popisek (label) a jako přístupné jméno je až nouzové řešení.
+  lekce: m05-l01
+  tvary: ['placeholder\p{L}{0,2}']
+
+- pojem: Hover
+  anglicky: hover
+  vysvetleni: |
+    Najetí myší nad prvek bez kliknutí. Některé prvky (nápověda, rozbalovací menu) se ukážou jen tehdy;
+    Playwright to umí akcí `hover()`.
+  lekce: m06-l01
+  tvary: ['hover\p{L}{0,2}']
+
+- pojem: Fokus
+  anglicky: focus
+  vysvetleni: |
+    Označení prvku, který právě přijímá vstup z klávesnice (bliká v něm kurzor). Psaní vždy míří do
+    prvku s fokusem, proto souběžné akce můžou text poslat do špatného pole.
+  lekce: m06-l01
+  tvary: ['fokus\p{L}{0,2}', 'focus']
+
+- pojem: Vykreslení
+  anglicky: rendering
+  vysvetleni: |
+    Převod HTML, CSS a dat na to, co vidíš na obrazovce. Probíhá postupně a v různých prohlížečích
+    a systémech se může v detailech lišit (písmo, vyhlazení) – důležité hlavně u vizuálních testů.
+  lekce: m11-l02
+  tvary: ['vykresl\p{L}{1,5}', 'render\p{L}{0,4}']
+
+- pojem: Engine (jádro prohlížeče)
+  anglicky: engine
+  vysvetleni: |
+    Část prohlížeče, která dělá vlastní práci. Vykreslovací jádro (Blink v Chromiu, Gecko ve Firefoxu,
+    WebKit v Safari) kreslí stránky, JavaScriptový engine (např. V8 v Chromu a Node.js) vykonává JavaScript.
+  lekce: m11-l01
+  tvary:
+    - 'vykreslovací\s+jádr\p{L}{1,2}'
+    - '(?<=prohlížečov\p{L}{1,2}\s+)jádr\p{L}{1,2}'
+    - 'jádr\p{L}{1,2}(?=\s+Safari)'
+    - 'engine(?:s)?'
+
+- pojem: Viewport
+  anglicky: viewport
+  vysvetleni: |
+    Viditelná plocha okna prohlížeče v pixelech (šířka × výška). Na velikosti viewportu záleží rozložení
+    stránky, proto ho config a emulace zařízení nastavují pevně.
+  lekce: m11-l01
+  tvary: ['viewport\p{L}{0,2}']
+
+- pojem: Vynucená akce
+  anglicky: force
+  vysvetleni: |
+    Akce s volbou `{ force: true }`, která přeskočí část kontrol actionability. Může projít bez
+    chyby, a přitom ve stránce nic neudělat.
+  lekce: m06-l01
+  tvary: ['vynucen\p{L}{1,3}\s+akc\p{L}{0,3}']
+
+# =====================================================================
+# Prohlížeče a automatizační nástroje
+# =====================================================================
+
+- pojem: Chrome
+  vysvetleni: |
+    Prohlížeč od Googlu postavený na jádru Chromium. Playwright nespouští tvůj nainstalovaný Chrome,
+    ale vlastní stažené Chromium.
+  lekce: m11-l01
+  tvary: ['Chrom(?:e|u|em)']
+
+- pojem: Chromium
+  vysvetleni: |
+    Open source základ prohlížečů Chrome a Edge. Playwright si stahuje vlastní verzi a v kurzu na ní
+    testy běží ve výchozím nastavení.
+  lekce: m11-l01
+  tvary: ['Chromi(?:um|a|em|u)']
+
+- pojem: Firefox
+  vysvetleni: |
+    Prohlížeč od Mozilly s vlastním jádrem (Gecko). Playwright ho umí spustit jako druhý ze tří
+    podporovaných prohlížečů.
+  lekce: m11-l01
+  tvary: ['Firefox\p{L}{0,2}']
+
+- pojem: WebKit
+  vysvetleni: |
+    Vykreslovací jádro prohlížeče Safari. Playwright přes něj testuje „safari“ chování i na Windows,
+    kde samotné Safari není.
+  lekce: m11-l01
+  tvary: ['WebKit\p{L}{0,2}']
+
+- pojem: Safari
+  vysvetleni: |
+    Prohlížeč od Applu (macOS, iPhone) postavený na jádru WebKit. Na Windows ho nahrazuje WebKit
+    stažený Playwrightem.
+  lekce: m11-l01
+  tvary: ['Safari']
+
+- pojem: Edge
+  vysvetleni: |
+    Prohlížeč od Microsoftu, předinstalovaný ve Windows. Stojí na stejném jádru Chromium jako Chrome.
+  tvary: ['Edge']
+
+- pojem: CDP
+  anglicky: Chrome DevTools Protocol
+  vysvetleni: |
+    Protokol, kterým s prohlížeči na jádru Chromium komunikují DevTools – a přes který je ovládá
+    i Playwright. Umožňuje posílat příkazy přímo do běžícího prohlížeče.
+  tvary: ['CDP', 'Chrome\s+DevTools\s+Protocol']
+
+- pojem: WebDriver
+  vysvetleni: |
+    Standard W3C pro ovládání prohlížečů, na kterém stojí Selenium. Příkazy se do prohlížeče
+    dostávají přes samostatný program, *driver*.
+  tvary: ['WebDriver\p{L}{0,2}']
+
+- pojem: Selenium
+  vysvetleni: |
+    Sada nástrojů a knihoven pro automatizaci prohlížečů postavená na standardu WebDriver. Testy
+    se píšou například v Javě, Pythonu, C# nebo JavaScriptu a testovací framework se volí zvlášť.
+  lekce: m00-l03
+  tvary: ['Selenium\p{L}{0,2}']
+
+- pojem: Cypress
+  vysvetleni: |
+    Nástroj pro testování webových aplikací v JavaScriptu a TypeScriptu. Kód testu běží uvnitř
+    prohlížeče, proto má jiná omezení než Playwright.
+  lekce: m00-l03
+  tvary: ['Cypress\p{L}{0,2}']
+
+- pojem: Líné vyhodnocení lokátoru
+  anglicky: lazy evaluation
+  vysvetleni: |
+    Vytvořením lokátoru se v prohlížeči nic nestane. Playwright prvek hledá až ve chvíli,
+    kdy s lokátorem něco děláš (akce, aserce), a při každém dalším použití znovu.
+  lekce: m05-l01
+  tvary: ['lín\p{L}{1,3}\s+vyhodnocen\p{L}{0,2}', 'lazy\s+evaluation']
+
+# =====================================================================
+# Operační systém, terminál, soubory
+# =====================================================================
+
+- pojem: Windows
+  vysvetleni: |
+    Operační systém od Microsoftu, na kterém pracuješ. Od Linuxu (na CI) se liší třeba lomítky
+    v cestách, velikostí písmen v názvech souborů a vykreslováním písma.
+  lekce: m01-l02
+  tvary: ['Windows\p{L}{0,2}']
+
+- pojem: PowerShell
+  vysvetleni: |
+    Shell a příkazový jazyk ve Windows, kterým v kurzu spouštíš příkazy v terminálu. Některé zápisy
+    (proměnné prostředí, spojení příkazů) se v něm píšou jinak než v Linuxovém bashi.
+  lekce: m01-l02
+  tvary: ['PowerShell\p{L}{0,3}']
+
+- pojem: Linux
+  vysvetleni: |
+    Operační systém, na kterém běží většina serverů a CI strojů (např. Ubuntu na GitHub Actions).
+    Na rozdíl od Windows rozlišuje velká a malá písmena v názvech souborů.
+  lekce: m12-l01
+  tvary: ['Linux\p{L}{0,2}', 'Ubuntu']
+
+- pojem: bash
+  vysvetleni: |
+    Nejběžnější shell (příkazový jazyk terminálu) na Linuxu a macOS. V návodech na internetu bývají
+    příkazy pro bash; v PowerShellu se některé píšou jinak.
+  lekce: m01-l02
+  tvary: ['bash\p{L}{0,2}']
+
+- pojem: Prompt terminálu
+  anglicky: prompt
+  vysvetleni: |
+    Výzva na začátku řádku v terminálu (v PowerShellu `PS C:\…>`), která říká, že shell čeká na
+    příkaz. Dokud se znovu neobjeví, předchozí příkaz pořád běží.
+  lekce: m01-l02
+  tvary:
+    - '(?<=(?:uvidíš|nevrátil|nového|objeví)\s+)prompt\p{L}{0,2}'
+    - 'prompt\p{L}{0,2}(?=\s+(?:–\s+výzv|se\s+(?:objeví|do\s+nich|nevrátí)))'
+
+- pojem: Příkaz
+  anglicky: command
+  vysvetleni: |
+    Textový pokyn, který napíšeš do terminálu a potvrdíš Enterem, např. `npx playwright test`.
+    Skládá se z názvu programu a případných argumentů a přepínačů.
+  lekce: m01-l02
+  tvary: ['příkaz\p{L}{0,3}', 'command\p{L}{0,2}']
+
+- pojem: Skript
+  anglicky: script
+  vysvetleni: |
+    Krátký program nebo posloupnost příkazů uložená v souboru, kterou lze spustit najednou. Na webu
+    tak říkáme JavaScriptu stránky, v projektu třeba npm skriptům.
+  lekce: m01-l02
+  tvary: ['skript\p{L}{0,3}', 'script(?:s)?']
+
+- pojem: Proces
+  anglicky: process
+  vysvetleni: |
+    Spuštěný program v paměti počítače. Test, Playwright a prohlížeč běží jako oddělené procesy
+    a posílají si zprávy; proces spuštěný jiným procesem je jeho podproces (potomek).
+  lekce: m04-l04
+  tvary:
+    - 'podproces\p{L}{0,2}'
+    - '(?<=(?:samostatn\p{L}{1,3}|oddělen\p{L}{1,3}|jiném|jiný|jednom|stejném|každém|hlavním|dvěma|paralelních|tomhle|potomci)\s+)proces(?:y|u|ů|ech)?'
+    - 'proces(?:y|u|ů)?(?=\s+(?:Node\.js|PowerShellu|testu))'
+    - '(?<=\(\s*)proces(?=\s*\))'
+
+- pojem: Kořen projektu
+  anglicky: project root
+  vysvetleni: |
+    Hlavní složka projektu, ve které leží `package.json` a `playwright.config.ts`. Odtud se spouštějí
+    testy a vůči ní se počítají cesty v configu.
+  lekce: m01-l02
+  tvary: ['kořen\p{L}{0,2}\s+(?:projektu|repozitáře)']
+
+- pojem: Absolutní cesta
+  anglicky: absolute path
+  vysvetleni: |
+    Úplná cesta k souboru od kořene disku, např. `C:\Users\tester\playwright-kurz\package.json`. Platí odkudkoli,
+    na rozdíl od relativní cesty.
+  lekce: m01-l02
+  tvary: ['absolutn\p{L}{1,3}\s+cest\p{L}{1,2}']
+
+- pojem: node_modules
+  vysvetleni: |
+    Složka projektu se staženými balíčky. Vzniká příkazem `npm install` a dá se kdykoli vytvořit
+    znovu, proto se neukládá do Gitu.
+  lekce: m01-l01
+  tvary: ['node_modules']
+
+- pojem: VS Code
+  anglicky: Visual Studio Code
+  vysvetleni: |
+    Bezplatný editor kódu od Microsoftu, ve kterém v kurzu píšeš testy. Díky rozšířením umí spouštět
+    a ladit Playwright testy a hlídá typové chyby už při psaní.
+  lekce: m01-l01
+  tvary: ['VS\s+Code\p{L}{0,2}', 'Visual\s+Studio\s+Code']
+
+- pojem: Editor
+  anglicky: code editor
+  vysvetleni: |
+    Program pro psaní a úpravu kódu (v kurzu VS Code). Na rozdíl od Wordu ukládá čistý text
+    a pomáhá barvením, napovídáním a hlášením chyb.
+  lekce: m01-l01
+  tvary: ['editor\p{L}{0,3}']
+
+- pojem: Rozšíření
+  anglicky: extension
+  vysvetleni: |
+    Doplněk, který do VS Code (nebo prohlížeče) přidá další funkce – třeba rozšíření Playwright Test
+    pro spouštění a ladění testů přímo z editoru.
+  lekce: m01-l01
+  tvary: ['rozšíření(?:m|ch|mi)?', '(?<!''\.ts''\s)extensions?']
+
+- pojem: Activity Bar
+  vysvetleni: |
+    Svislý pruh ikon úplně vlevo ve VS Code (soubory, hledání, Git, testy…). Kliknutím přepínáš,
+    co se zobrazí v postranním panelu.
+  lekce: m01-l01
+  tvary: ['Activity\s+Bar']
+
+- pojem: Status Bar
+  vysvetleni: |
+    Úzký pruh úplně dole ve VS Code s aktuálním stavem: větev Gitu, počet chyb, kódování souboru.
+  tvary: ['Status\s+Bar']
+
+- pojem: Explorer
+  vysvetleni: |
+    Panel souborů ve VS Code (první ikona v Activity Bar) se stromem složek a souborů projektu.
+  lekce: m01-l01
+  tvary: ['Explorer\p{L}{0,2}']
+
+- pojem: Prettier
+  vysvetleni: |
+    Nástroj, který automaticky formátuje kód podle jednotných pravidel (odsazení, uvozovky, středníky).
+    V týmu díky němu nikdo neřeší styl ručně.
+  tvary: ['Prettier\p{L}{0,2}']
+
+- pojem: YAML
+  vysvetleni: |
+    Textový formát pro konfigurační soubory, kde strukturu určuje odsazení. Píšou se v něm workflow
+    GitHub Actions; na mezerách v něm záleží.
+  lekce: m12-l01
+  tvary: ['YAML\p{Ll}{0,2}']
+
+- pojem: Markdown
+  vysvetleni: |
+    Jednoduchý textový formát, kde se nadpisy, seznamy a zvýraznění píšou běžnými znaky (`#`, `-`, `**`).
+    Je v něm třeba `README.md` i texty této učebnice.
+  tvary: ['Markdown\p{L}{0,2}']
+
+- pojem: README
+  vysvetleni: |
+    Soubor (obvykle `README.md`) v kořeni repozitáře s popisem projektu: co dělá, jak ho spustit,
+    jak je uspořádaný. Na GitHubu se zobrazí na úvodní stránce repozitáře.
+  lekce: m01-l03
+  tvary: ['README']
+
+- pojem: Express
+  vysvetleni: |
+    Knihovna pro Node.js, se kterou se snadno píšou webové servery. Postavený na ní je cvičný e-shop.
+  lekce: m01-l01
+  tvary: ['Express']
+
+- pojem: Docker
+  vysvetleni: |
+    Nástroj, který spustí program v izolovaném „kontejneru“ se vždy stejným systémem a knihovnami.
+    U vizuálních testů tak lze mít stejné vykreslování lokálně i na CI.
+  lekce: m11-l02
+  tvary: ['Docker\p{L}{0,2}']
+
+# =====================================================================
+# Programování obecně
+# =====================================================================
+
+- pojem: Kód
+  anglicky: source code
+  vysvetleni: |
+    Text programu zapsaný v programovacím jazyce (zdrojový kód) – u tebe testy v TypeScriptu,
+    u vývojářů kód aplikace. Počítač ho čte doslova, proto záleží na každém znaku.
+  tvary: ['zdrojov\p{L}{0,3}\s+kód\p{L}{0,2}', 'source\s+code', '(?<!(?:status|chybový|konkrétní)\s*)kód(?:u|em)?(?!\s*\(\d)']
+
+- pojem: Syntaxe
+  anglicky: syntax
+  vysvetleni: |
+    Pravidla zápisu jazyka – kde musí být závorka, čárka nebo uvozovky. Když je porušíš, program
+    se vůbec nespustí (syntaktická chyba).
+  lekce: m04-l01
+  tvary: ['syntax\p{L}{1,3}']
+
+- pojem: Řetězec (string)
+  anglicky: string
+  vysvetleni: |
+    Datový typ pro text. V kódu se píše do uvozovek nebo apostrofů, např. `'Přihlásit se'`.
+  lekce: m04-l01
+  tvary: ['řetězec(?!\s*\(prostředí)', '(?<!delších\s)řetězc(?:e|i|em|ů|ům|ích)(?!\s+tříd)', 'string(?:y|u|ů|em|s)?']
+
+- pojem: Podřetězec
+  anglicky: substring
+  vysvetleni: |
+    Část textu uvnitř delšího textu: „Mug“ je podřetězcem „Bug Mug“. Lokátory podle textu ve výchozím
+    nastavení hledají právě podřetězec, ne přesnou shodu.
+  lekce: m05-l02
+  tvary: ['podřetěz\p{L}{2,4}', 'substring']
+
+- pojem: number
+  vysvetleni: |
+    Datový typ TypeScriptu pro čísla – celá i desetinná (`3`, `1.65`). Text „3“ v uvozovkách je
+    naproti tomu string.
+  lekce: m04-l01
+  tvary: ['(?-i:number)']
+
+- pojem: boolean
+  vysvetleni: |
+    Datový typ se dvěma hodnotami: `true` (pravda) a `false` (nepravda). Vracejí ho třeba otázky
+    typu „je prvek viditelný?“.
+  lekce: m04-l01
+  tvary: ['boolean\p{L}{0,2}']
+
+- pojem: undefined
+  vysvetleni: |
+    Zvláštní hodnota „nic tu není“ – má ji proměnná bez přiřazené hodnoty nebo neexistující vlastnost
+    objektu. Častá příčina chyb, když čteš z něčeho, co se nenašlo.
+  lekce: m04-l01
+  tvary: ['undefined']
+
+- pojem: any
+  vysvetleni: |
+    Typ „cokoli“, kterým TypeScript vypne kontrolu. Když ho odvodí sám, hlásí chybu „implicitly has an
+    'any' type“ a je potřeba typ doplnit.
+  lekce: m04-l02
+  tvary: ['any']
+
+- pojem: Konstanta
+  anglicky: constant
+  vysvetleni: |
+    Pojmenovaná hodnota, kterou po vytvoření nejde přiřadit znovu (v kódu `const`). Do konstantního
+    objektu nebo pole ale přidávat a měnit obsah lze.
+  lekce: m04-l01
+  tvary: ['konstant\p{L}{1,2}', 'constant']
+
+- pojem: Scope
+  anglicky: scope
+  vysvetleni: |
+    Oblast platnosti proměnné. Proměnná vytvořená uvnitř funkce nebo bloku `{ }` je vidět jen tam.
+  lekce: m04-l03
+
+- pojem: Podmínka if
+  anglicky: if statement
+  vysvetleni: |
+    Příkaz `if (…) { … }` provede blok, jen když podmínka platí. Volitelná větev `else` se provede
+    v opačném případě.
+  lekce: m04-l03
+  tvary: ['if\s*\/\s*else', 'podmínk\p{L}{0,2}\s+if']
+
+- pojem: Deklarace
+  anglicky: declaration
+  vysvetleni: |
+    Místo v kódu, kde se něco poprvé zavede a pojmenuje – proměnná (`const cena = …`), funkce nebo
+    vlastnost třídy.
+  lekce: m04-l03
+  tvary: ['deklarac\p{L}{1,2}']
+
+- pojem: Přiřazení
+  anglicky: assignment
+  vysvetleni: |
+    Uložení hodnoty do proměnné nebo vlastnosti pomocí `=`, např. `pocet = 3`. Pozor, porovnání se
+    píše jinak (`===`).
+  lekce: m04-l01
+  tvary: ['přiřazen\p{L}{1,2}(?!\s+stylů)', 'assign(?:ment)?']
+
+- pojem: Komentář
+  anglicky: comment
+  vysvetleni: |
+    Poznámka pro lidi, kterou program ignoruje – v TypeScriptu text za `//` nebo mezi `/* */`,
+    v PowerShellu za `#`. V code review je komentář připomínka recenzenta k určitému řádku kódu.
+  tvary: ['komentář\p{L}{0,3}', 'zakomentova\p{L}{1,3}']
+
+- pojem: Smyčka (cyklus)
+  anglicky: loop
+  vysvetleni: |
+    Část kódu, která se opakuje pro každý prvek seznamu nebo dokud platí podmínka, např. `for (const p of produkty)`.
+    Parametrizované testy vznikají právě smyčkou.
+  lekce: m04-l02
+  tvary: ['(?<!jedné\s)smyčk\p{L}{1,2}(?!\s+událostí)', 'loop(?:s)?']
+
+- pojem: Výjimka
+  anglicky: exception
+  vysvetleni: |
+    Chyba za běhu programu, která přeruší provádění (program ji „vyhodí“). V testu taková výjimka
+    znamená, že test na tom řádku skončí a selže.
+  lekce: m04-l05
+  tvary:
+    - '(?<=(?:vyhodí|vyhodit|vyhazuje|selže|proto)\s+)výjimk\p{L}{1,2}'
+    - '(?<=\(\s*)výjimk\p{L}{1,2}'
+    - 'exception(?:s)?'
+
+- pojem: Synchronní
+  anglicky: synchronous
+  vysvetleni: |
+    Operace, která se provede celá hned a program teprve pak pokračuje dalším řádkem. Opakem je
+    asynchronní operace, na jejíž výsledek se čeká (`await`).
+  lekce: m04-l04
+  tvary: ['synchronn\p{L}{1,3}', 'synchronous']
+
+- pojem: Refaktoring
+  anglicky: refactoring
+  vysvetleni: |
+    Úprava kódu, která změní jeho strukturu, ale ne chování – třeba přejmenování CSS tříd nebo
+    přesun kódu do Page Objectu. Dobré testy musí refaktoring přežít beze změny.
+  lekce: m05-l01
+  tvary: ['refaktor\p{L}{0,5}', 'refactor\p{L}{0,3}']
+
+- pojem: Debugging (ladění)
+  anglicky: debugging
+  vysvetleni: |
+    Hledání příčiny chyby: zastavení programu na vybraném místě, krokování a prohlížení hodnot.
+    Debugger je nástroj, který to umožňuje (ve VS Code nebo Playwright Inspector).
+  lekce: m08-l02
+  tvary: ['debug\p{L}{0,4}', 'laděn\p{L}{1,2}', 'ladicí\p{L}{0,2}']
+
+- pojem: Paralelní běh
+  anglicky: parallel execution
+  vysvetleni: |
+    Spuštění více testů současně ve více workerech, aby sada doběhla rychleji. Funguje jen tehdy,
+    když jsou testy na sobě nezávislé.
+  lekce: m07-l02
+  tvary: ['paraleln\p{L}{1,3}', 'paralelizac\p{L}{1,3}', 'parallel\p{L}{0,3}']
+
+- pojem: Unit test
+  anglicky: unit test
+  vysvetleni: |
+    Test jedné malé části kódu (funkce, třídy) bez prohlížeče a serveru, typicky ho píšou vývojáři.
+    Je rychlý a levný, tvoří spodek testovací pyramidy.
+  lekce: m00-l02
+  tvary: ['unit\s+test\p{L}{0,3}', 'jednotkov\p{L}{1,3}\s+test\p{L}{0,3}']
+
+- pojem: Integrační test
+  anglicky: integration test
+  vysvetleni: |
+    Test, který ověřuje spolupráci několika částí systému dohromady, např. API se skutečnou databází.
+    V pyramidě leží mezi unit a E2E testy.
+  lekce: m00-l02
+  tvary: ['integračn\p{L}{1,3}\s+test\p{L}{0,3}', 'integration\s+test\p{L}{0,3}']
+
+- pojem: Hlavička testu
+  vysvetleni: |
+    První řádek testu: `test('název', async ({ page }) => {`. Obsahuje název testu a funkci, která
+    si ve složených závorkách bere fixtures jako `page`.
+  lekce: m04-l02
+  tvary: ['hlavič\p{L}{1,3}\s+testu']
+
+- pojem: LLM
+  anglicky: large language model
+  vysvetleni: |
+    Velký jazykový model – typ AI, který generuje text (a kód) podle vzorů z obrovského množství dat.
+    Na něm stojí AI asistenti; protože odhaduje pravděpodobný text, může i halucinovat.
+  lekce: m13-l03
+  tvary: ['LLM\p{Ll}{0,2}']
+
+- pojem: Config (konfigurace)
+  anglicky: configuration
+  vysvetleni: |
+    Nastavení, podle kterého program běží. V kurzu tím většinou myslíme `playwright.config.ts`:
+    kde hledat testy, adresa e-shopu (`baseURL`), timeouty, prohlížeče, reportery.
+  lekce: m11-l01
+  tvary: ['config(?:u|em|y|ů)?', 'konfigurac\p{L}{1,2}']
+
+- pojem: Label (popisek pole)
+  anglicky: label
+  vysvetleni: |
+    HTML element `<label>` s popiskem formulářového pole („Heslo“). Je s polem propojený, takže dává
+    poli přístupné jméno a kliknutí na popisek pole aktivuje.
+  lekce: m02-l01
+  tvary: ['label(?:y|u|em|ů|ech)?']
+
+- pojem: Přesměrování
+  anglicky: redirect
+  vysvetleni: |
+    Když server místo stránky odpoví „jdi jinam“ (status 3xx) a prohlížeč sám načte novou adresu.
+    Typicky po přihlášení nebo odeslání formuláře.
+  lekce: m02-l03
+  tvary: ['(?<!výstup\s+)přesměrován\p{L}{1,2}', '(?<!výstup\s+)přesměruj\p{L}{1,2}', 'redirect\p{L}{0,2}']
+
+- pojem: Událost (event)
+  anglicky: event
+  vysvetleni: |
+    Něco, co se v programu stane a na co může kód reagovat – kliknutí, stisk klávesy, načtení stránky
+    (`load`). U GitHub Actions je událostí třeba push nebo otevření pull requestu.
+  lekce: m06-l01
+  tvary: ['událost\p{L}{0,3}', 'event(?:y|u|s)?']
+
+- pojem: Synchronizační bod
+  vysvetleni: |
+    Místo v testu, kde počkáš (web-first asercí) na stav, který dokazuje, že stránka je hotová – třeba
+    první karta po seřazení. Teprve potom je bezpečné číst hodnoty ze stránky.
+  lekce: m05-l03
+  tvary: ['synchronizační\s+(?:bod\p{L}{0,2}|aserc\p{L}{1,3})']
+
+- pojem: Diff
+  anglicky: diff
+  vysvetleni: |
+    Zobrazení rozdílů mezi dvěma verzemi – u kódu změněné řádky, u vizuálních testů obrázek s rozdílnými
+    pixely vyznačenými červeně.
+  lekce: m11-l02
+  tvary: ['diff(?:u|em|y)?']
+
+# =====================================================================
+# Git, CI a vývojový proces
+# =====================================================================
+
+- pojem: Staging
+  anglicky: staging area
+  vysvetleni: |
+    Přípravná oblast Gitu, také index: seznam změn, které půjdou do příštího commitu. Plní ji
+    `git add`.
+  lekce: m01-l03
+  tvary: ['staging(?:\s+area)?']
+
+- pojem: Remote
+  vysvetleni: |
+    Pojmenovaný odkaz na vzdálený repozitář, například na GitHubu. Repozitář vzniklý klonováním
+    má remote `origin`, který ukazuje na svůj zdroj.
+  lekce: m01-l03
+  tvary: ['remote(?:u|m|y)?']
+
+- pojem: Větev
+  anglicky: branch
+  vysvetleni: |
+    V Gitu pojmenovaná linie commitů: nová práce vzniká ve vedlejší větvi a do hlavní (`main`) se
+    dostane přes pull request. V kódu se větví říká i každé z cest, kudy program může jít podle
+    podmínky (`if` / `else`).
+  lekce: m01-l03
+  tvary: ['(?<!(?:kterou|samostatná|ve)\s+)větev', '(?<!(?:kterou|samostatná|ve)\s+)větv(?:e|i|í|emi|ích)', 'branch\p{L}{0,2}']
+
+- pojem: Merge
+  anglicky: merge
+  vysvetleni: |
+    Sloučení změn z jedné větve do druhé, typicky z větve pull requestu do hlavní větve. Ve firmách
+    bývá povolené až po schválení a zeleném CI.
+  lekce: m12-l01
+  tvary: ['merge(?:m|i|e|u)?', 'mergn\p{L}{1,4}']
+
+- pojem: GitHub Actions
+  vysvetleni: |
+    Služba GitHubu pro CI: podle workflow v repozitáři automaticky spouští příkazy (třeba testy)
+    při pushi nebo pull requestu. Výsledky najdeš na GitHubu v záložce Actions.
+  lekce: m12-l01
+  tvary:
+    - 'GitHub\s+Actions'
+    - '(?<=(?:záložk\p{L}{1,2}|variables\s+→)\s+)Actions'
+    - 'Actions(?=\s+→\s+běh)'
+
+- pojem: Secret
+  anglicky: secret
+  vysvetleni: |
+    Tajná hodnota (heslo, token) uložená v nastavení repozitáře na GitHubu. Workflow ji dostane při
+    běhu, ale v kódu ani v logu není vidět.
+  lekce: m12-l01
+  tvary: ['secret(?:s|u|y)?']
+
+- pojem: Build
+  anglicky: build
+  vysvetleni: |
+    Sestavení aplikace ze zdrojového kódu do podoby, která se dá spustit nebo nasadit. Slovem build
+    se často označuje i jedna konkrétní sestavená verze.
+  tvary: ['build\p{L}{0,2}']
+
+- pojem: Release
+  anglicky: release
+  vysvetleni: |
+    Vydání nové verze aplikace uživatelům. Před releasem obvykle proběhne regresní testování;
+    automatizace ho zkracuje z dnů na minuty.
+  tvary: ['release\p{L}{0,2}']
+
+- pojem: Nasazení (deploy)
+  anglicky: deployment
+  vysvetleni: |
+    Nahrání nové verze aplikace na server, kde ji pak používají testeři nebo zákazníci. CI často po
+    úspěšných testech nasazuje automaticky.
+  lekce: m12-l01
+  tvary: ['nasazen\p{L}{1,3}', 'nasadit', 'nasazuj\p{L}{1,2}', 'deploy\p{L}{0,3}']
+
+- pojem: Produkce
+  anglicky: production
+  vysvetleni: |
+    Ostré prostředí, které používají skuteční zákazníci (na rozdíl od testovacího prostředí).
+    Chyba „na produkci“ je chyba, kterou už vidí uživatelé.
+  tvary: ['(?<=(?:na|v)\s+)produkc\p{L}{1,2}', 'produkční\p{L}{0,2}']
+
+# =====================================================================
+# M13 · Důvěra v testy a AI
+# =====================================================================
+
+- pojem: Specifikace
+  anglicky: specification
+  vysvetleni: |
+    Popis toho, jak se má aplikace chovat (pravidla, výpočty, hranice). Podle ní se stanoví
+    očekávaný výsledek testu, ne podle toho, co aplikace právě ukazuje.
+  lekce: m13-l01
+  tvary: ['specifikac\p{L}{0,3}']
+
+- pojem: Inference typu
+  anglicky: type inference
+  vysvetleni: |
+    TypeScript si typ odvodí z přiřazené hodnoty: u `let pocet = 1` ví, že `pocet` je `number`,
+    i bez zápisu typu.
+  lekce: m04-l01
+  tvary: ['inferenc\p{L}{1,2}']
+
+- pojem: Error context
+  anglicky: error context
+  vysvetleni: |
+    Soubor `error-context.md`, který Playwright uloží k padlému testu: hláška, snímek
+    accessibility tree stránky a zdrojový kód testu.
+  lekce: m08-l01
+  tvary: ['error\s+context\p{L}{0,3}']
+
+- pojem: readonly
+  anglicky: readonly modifier
+  vysvetleni: |
+    Modifikátor vlastnosti v TypeScriptu: po deklaraci nebo konstruktoru do ní nejde přiřadit
+    jinou hodnotu. Obsah pole nebo objektu nezamyká a hlídá ho jen typová kontrola.
+  lekce: m09-l01
+  tvary: ['(?-i:readonly)']
+
+- pojem: private
+  anglicky: private modifier
+  vysvetleni: |
+    Modifikátor v TypeScriptu: vlastnost nebo metoda je dostupná jen uvnitř třídy. Porušení
+    hlásí typová kontrola, za běhu testu nic nebrání.
+  lekce: m09-l01
+  tvary: ['(?-i:private)']
+
+- pojem: Komponentový objekt
+  anglicky: component object
+  vysvetleni: |
+    Page Object pro část UI, která se opakuje na více stránkách (hlavička, produktová karta).
+    Page Objecty stránek si ho drží ve vlastnosti, takže jeho lokátory jsou zapsané jednou.
+  lekce: m09-l02
+  tvary: ['komponentov\p{L}{1,3}\s+objekt\p{L}{0,3}']
+
+- pojem: APIResponse
+  vysvetleni: |
+    Objekt Playwrightu s odpovědí na požadavek z `APIRequestContext`: `status()`, `ok()` a
+    `headers()` hned, tělo přes `await json()` nebo `await text()`.
+  lekce: m10-l01
+
+- pojem: Worker fixture
+  vysvetleni: |
+    Fixture s volbou `{ scope: 'worker' }`. Připraví se jednou pro každý worker a sdílejí ji
+    testy, které v něm běží.
+  lekce: m09-l03
+
+- pojem: Pilotní projekt automatizace
+  anglicky: automation pilot
+  vysvetleni: |
+    Malé a časově omezené první nasazení automatizace v týmu s předem domluveným cílem.
+    Po skončení se vyhodnotí a teprve potom se rozhoduje o rozšíření.
+  lekce: m14-l02

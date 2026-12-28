@@ -1,0 +1,68 @@
+# ============================================
+# Cvičení m12-c01 · CI ve vlastním repozitáři
+# ============================================
+# Lekce: M12 · GitHub Actions: testy při každém pushi (m12-l01)
+#
+# ZADÁNÍ
+#   Předpoklady: vlastní repozitář ze šablony na GitHubu, commitnutý
+#   package-lock.json, hotová cvičení z dřívějších modulů.
+#   Kroky: zkopírovat tenhle soubor do .github/workflows/, upravit seznam
+#   složek s testy a verzi Node.js, commitnout, pushnout.
+#   Očekávaný výsledek: zelený běh v záložce Actions a HTML report
+#   ke stažení v Artifacts. Celý postup s pull requestem je v lekci.
+#
+# V `kurzy/` tenhle soubor neběží; po zkopírování do `.github/workflows/` ano.
+# Zkopírování (PowerShell, v kořeni projektu):
+#   New-Item -ItemType Directory -Force .github\workflows
+#   Copy-Item kurzy\playwright\cviceni\m12\01-playwright.yml .github\workflows\playwright.yml
+#
+# Hlavní verze akcí ověřené v Releases 27. 12. 2026: checkout v7,
+# setup-node v7, upload-artifact v7.
+
+name: Playwright testy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch: # tlačítko „Run workflow“ pro ruční spuštění
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Stažení kódu repozitáře
+        uses: actions/checkout@v7
+
+      - name: Instalace Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24 # stejná hlavní verze jako u tebe (node --version)
+          cache: npm # stažené balíčky z minulých běhů
+
+      - name: Instalace závislostí podle package-lock.json
+        run: npm ci
+
+      - name: Instalace Chromia včetně systémových knihoven
+        run: npx playwright install --with-deps chromium
+
+      - name: Spuštění testů
+        # Jen složky, které mají být zelené. Složku s nedodělaným cvičením
+        # odeber, další hotové (třeba cviceni/m13/) přidávej.
+        # Bez vizuálních testů: referenční snímky jsou z Windows.
+        # Zápis >- spojí následující řádky mezerami do jednoho příkazu.
+        run: >-
+          npx playwright test
+          cviceni/m01/ cviceni/m03/ cviceni/m04/ cviceni/m05/ cviceni/m06/
+          cviceni/m07/ cviceni/m08/ cviceni/m09/ cviceni/m10/ cviceni/m11/
+          --project=chromium --grep-invert "@vizualni" --global-timeout=1200000
+
+      - name: Uložení HTML reportu
+        if: ${{ !cancelled() }} # i po selhání testů, tehdy je report potřeba nejvíc
+        uses: actions/upload-artifact@v7
+        with:
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 14
