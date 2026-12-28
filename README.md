@@ -16,12 +16,23 @@ Autor: Tomáš Rambousek
 2. **Git**: z <https://git-scm.com/downloads/win> stáhni instalátor a nech výchozí volby.
 3. **Visual Studio Code**: z <https://code.visualstudio.com/>. V něm budeš psát testy a pouštět příkazy.
 
-Otevři nové okno PowerShellu a ověř, že oba programy odpoví číslem verze:
+Otevři nové okno PowerShellu a ověř, že všechny tři příkazy odpoví číslem verze:
 
 ```powershell
 node --version
+npm --version
 git --version
 ```
+
+Pokud `npm` skončí hláškou `running scripts is disabled on this system`, Windows zakazují spouštět
+skripty. Je to jejich výchozí nastavení. Povol je pro svůj účet, dotaz potvrď klávesou `Y` a zkus
+`npm --version` znovu:
+
+```powershell
+Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
+```
+
+Na firemním počítači to může řídit správce.
 
 ## 2. Vytvoř si vlastní repozitář
 
@@ -77,7 +88,7 @@ npm run kontrola
 
 | Co vidíš | Co s tím |
 |---|---|
-| `running scripts is disabled on this system` | PowerShell zakazuje skripty. Spusť `Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser`. Na firemním počítači to může řídit správce. |
+| `running scripts is disabled on this system` | PowerShell zakazuje skripty, oprava je v kroku 1. |
 | `The term 'node' is not recognized` (nebo `git`) | Program chybí, nebo je terminál otevřený od doby před instalací. Zavři ho a otevři nový. |
 | `Cannot find package 'express'` | Chybí balíčky: `npm install`. |
 | `Executable doesn't exist at …\ms-playwright\…` | Chybí prohlížeč: `npx playwright install chromium`. |
