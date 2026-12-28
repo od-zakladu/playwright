@@ -96,6 +96,12 @@ function klavesaKurzu({ zkratka, klavesa, nazev }) {
   };
 }
 
+/** Odkaz karty na stránku `lokalne` (jak kurz rozjet u sebe), nebo null, když ji kurz nemá v `odkazy`. */
+function navodKurzu(slug, kurz) {
+  const stranka = kurz.odkazy.find((o) => o && o.stranka === 'lokalne');
+  return stranka ? { nazev: stranka.nazev, adresa: `/${slug}/#/lokalne` } : null;
+}
+
 /**
  * Data pro rozcestník: údaje hubu a karty kurzů (počítají se jen povinné moduly a lekce bez chyby).
  * Ve statickém režimu je kurz s `web: false` karta „Připravujeme“ (bez slugu a odkazu).
@@ -115,7 +121,7 @@ export function nactiHub(kurzyDir = KURZY_DIR, hubFile = HUB_FILE, { staticky = 
     if (jeSkryty(k, { staticky, vcetneRozpracovanych })) {
       return {
         slug: null, nazev: k.nazev, podtitul: k.podtitul, pro_koho: k.pro_koho, ikona: k.ikona, ...klavesaKurzu(k),
-        stav: 'pripravujeme', odkaz: null, modulu: 0, lekci: 0, minut: 0, lekciNavic: 0, lekceIds: [],
+        stav: 'pripravujeme', odkaz: null, navod: null, modulu: 0, lekci: 0, minut: 0, lekciNavic: 0, lekceIds: [],
       };
     }
     const moduly = loadModuly(dir);
@@ -125,6 +131,7 @@ export function nactiHub(kurzyDir = KURZY_DIR, hubFile = HUB_FILE, { staticky = 
     return {
       slug, nazev: k.nazev, podtitul: k.podtitul, pro_koho: k.pro_koho, ikona: k.ikona, stav: k.stav,
       ...klavesaKurzu(k),
+      navod: navodKurzu(slug, k),
       modulu: moduly.length,
       lekci: povinne.length,
       minut: povinne.reduce((s, l) => s + (Number(l.cas) || 0), 0),
@@ -135,7 +142,7 @@ export function nactiHub(kurzyDir = KURZY_DIR, hubFile = HUB_FILE, { staticky = 
   for (const e of Array.isArray(h.externi) ? h.externi : []) {
     kurzy.push({
       slug: null, nazev: e.nazev, podtitul: e.podtitul || '', pro_koho: e.pro_koho || '',
-      ikona: e.ikona || 'book-open', ...klavesaKurzu(e), stav: 'pripravujeme', odkaz: e.odkaz || null,
+      ikona: e.ikona || 'book-open', ...klavesaKurzu(e), stav: 'pripravujeme', odkaz: e.odkaz || null, navod: null,
       modulu: 0, lekci: 0, minut: 0, lekciNavic: 0, lekceIds: [],
     });
   }

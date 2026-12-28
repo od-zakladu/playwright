@@ -13,6 +13,7 @@ obecne_pojmy:
   od_modulu: m02
   pojmy: [Playwright, Kód, Prohlížeč, Příkaz, Proměnná, Objekt]
 odkazy:
+  - { nazev: Jak začít, stranka: lokalne, ikona: play }
   - { nazev: Tahák příkazů, stranka: tahak, ikona: keyboard }
 bloky:
   povolene: [proc, shrnuti, tip, pozor, zkus, tester, omyly, kapota, odpoved, zdroje]

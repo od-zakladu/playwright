@@ -9,14 +9,25 @@ Programovat umět nemusíš. Návod je pro Windows 11 a PowerShell.
 
 Autor: Tomáš Rambousek
 
-## 1. Nainstaluj Node.js a Git
+## 1. Nainstaluj Node.js, Git a VS Code
 
-1. **Node.js**: z <https://nodejs.org/en/download> stáhni instalátor verze označené **LTS**
-   a nech výchozí volby. Nainstaluje se s ním i npm.
-2. **Git**: z <https://git-scm.com/downloads/win> stáhni instalátor a nech výchozí volby.
-3. **Visual Studio Code**: z <https://code.visualstudio.com/>. V něm budeš psát testy a pouštět příkazy.
+Potřebuješ tři programy: **Node.js** (spouští kurz i testy, je v něm i npm), **Git** (stáhne projekt)
+a **Visual Studio Code** (v něm budeš psát testy a pouštět příkazy). Otevři PowerShell z nabídky Start a spusť:
 
-Otevři nové okno PowerShellu a ověř, že všechny tři příkazy odpoví číslem verze:
+```powershell
+winget install --id OpenJS.NodeJS.LTS -e --source winget
+winget install --id Git.Git -e --source winget
+winget install --id Microsoft.VisualStudioCode -e --source winget
+```
+
+Když se `winget` zeptá na souhlas s podmínkami, odpověz `Y`. Když Windows požádají o povolení změn, potvrď je.
+Program, který už máš, se znovu instalovat nemusí.
+
+Nefunguje ti `winget`? Stáhni instalátory ručně a nech v nich výchozí volby:
+[Node.js](https://nodejs.org/en/download) (verze **LTS**), [Git](https://git-scm.com/downloads/win)
+a [Visual Studio Code](https://code.visualstudio.com/).
+
+Okno PowerShellu zavři a otevři nové, jinak nové programy nenajde. Ověř, že všechny tři příkazy odpoví číslem verze:
 
 ```powershell
 node --version
@@ -90,6 +101,7 @@ npm run kontrola
 |---|---|
 | `running scripts is disabled on this system` | PowerShell zakazuje skripty, oprava je v kroku 1. |
 | `The term 'node' is not recognized` (nebo `git`) | Program chybí, nebo je terminál otevřený od doby před instalací. Zavři ho a otevři nový. |
+| `The term 'winget' is not recognized` | Použij instalátory z odkazů v kroku 1. |
 | `Cannot find package 'express'` | Chybí balíčky: `npm install`. |
 | `Executable doesn't exist at …\ms-playwright\…` | Chybí prohlížeč: `npx playwright install chromium`. |
 | `Port 4000 je obsazený` | Učebnice už nejspíš běží, otevři <http://localhost:4000>. Na jiném portu ji spustíš takto: `$env:KURZ_PORT=4001; npm run kurz`. |
