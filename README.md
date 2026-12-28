@@ -49,7 +49,7 @@ Na firemním počítači to může řídit správce.
 
 Potřebuješ účet na [GitHubu](https://github.com/signup).
 
-1. Na stránce šablony kurzu na GitHubu klikni na **Use this template** a **Create a new repository**.
+1. Na stránce [šablony kurzu](https://github.com/od-zakladu/playwright) klikni na **Use this template** a **Create a new repository**.
 2. Vyplň název, třeba `playwright-kurz`, a zvol viditelnost **Private**.
 3. Potvrď tlačítkem **Create repository**.
 

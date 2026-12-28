@@ -48,7 +48,7 @@ Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
 
 ## 2. Vytvoř si vlastní repozitář
 
-1. Na stránce šablony kurzu na GitHubu klikni na **Use this template** a **Create a new repository**.
+1. Otevři [šablonu kurzu na GitHubu](https://github.com/od-zakladu/playwright), přihlas se a klikni na **Use this template** a **Create a new repository**.
 2. Vyplň název, třeba `playwright-kurz`, a zvol **Private**.
 3. Potvrď tlačítkem **Create repository**.
 
