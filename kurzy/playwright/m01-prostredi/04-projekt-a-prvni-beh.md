@@ -157,6 +157,8 @@ cviceni:
     bug: nadpis-preklep
 ---
 
+{{grafika m01-l04-kresba | Spusť test a sleduj výsledek. Fajfka u testu ti říká, že prošel.}}
+
 V [lekci 2](#/lekce/m01-l02/npm-skripty) už testy běžely, jen z výstupu stačilo vědět, kolik jich
 spadlo. Tady přijde na řadu zbytek: kde testy v projektu leží, jak je spustit a co přesně
 Playwright odpoví, když některý neprojde. Na konci opravíš první červený test.

@@ -158,6 +158,8 @@ cviceni:
     reseni: reseni/m07/01-registrace.spec.ts
 ---
 
+{{grafika m07-l01-kresba | Kroky z papírového test casu převedeš na akce v kódu. Z očekávaných výsledků vybereš ty, které ověříš asercemi.}}
+
 Psát akce, aserce a čekat na správný stav už umíš. Teď jde o to, **jaký test napsat** a podle
 čeho se rozhodnout. V lekci převedeš jeden manuální test case na automatizovaný test a u
 každého řádku rozhodneš, co s ním.

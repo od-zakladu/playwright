@@ -1,0 +1,38 @@
+<svg viewBox="0 0 480 380" fill="none" role="img" aria-label="Čtyřhranný hranol se zarazil o okraj kulatého otvoru ve vkládačce, vedle něj je volný čtvercový otvor.">
+  <defs>
+    <pattern id="playwright-m04-l01-body" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.7" fill="var(--kresba-tecky)"/></pattern>
+    <pattern id="playwright-m04-l01-rastr" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.45" fill="var(--kresba-stin)"/></pattern>
+  </defs>
+  <path d="M19 143H74V77H154V33H330V55H414V121H458V275H395V319H286V363H104V319H41V253H19Z" fill="url(#playwright-m04-l01-body)"/>
+  <path transform="translate(73 99) scale(1.05)" fill="var(--accent)" d="M0-23Q2-2 19 0Q2 3 0 23Q-3 3-19 0Q-3-3 0-23Z"/>
+  <g transform="translate(36 159) rotate(-13)" stroke="var(--klavesa-obrys)" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M7 118Q0 90 32 90H335Q362 90 373 116L409 214Q420 246 388 246H82Q54 246 44 221Z" fill="url(#playwright-m04-l01-rastr)" stroke="none"/>
+    <path d="M2 25Q0 2 28 2H297Q320 2 330 25L379 135Q383 145 380 160L373 196Q369 219 345 219H73Q50 219 40 198L-5 94Q-9 85-7 73Z" fill="var(--kresba-hrana)"/>
+    <path d="M44 205Q52 219 73 219H345Q369 219 373 196L381 150H54Z" fill="var(--klavesa-bok)"/>
+    <path d="M4 35Q-8 2 28 2H297Q320 2 330 25L378 133Q390 161 358 161H87Q61 161 51 139Z" fill="var(--klavesa)"/>
+    <path d="M15 38Q6 13 30 13H296Q313 13 320 30" stroke="var(--kresba-lesk)" stroke-width="4"/>
+    <path d="M74 174H351Q364 174 370 167" stroke="var(--klavesa)" stroke-width="3.5"/>
+    <path d="M326 202H344" stroke="var(--kresba-lesk)" stroke-width="5"/>
+    <path d="M8 96 17 117" stroke="var(--kresba-jiskra)" stroke-width="5"/>
+    <g fill="var(--klavesa-obrys)">
+      <path d="M69 50Q72 43 79 50L137 109Q144 117 133 117H59Q50 117 53 108Z"/>
+      <path d="M152 86C142 65 156 48 183 48C211 48 239 65 248 86C258 107 244 124 217 124C189 124 161 107 152 86Z"/>
+      <path d="M256 50H328Q335 50 338 57L361 110Q364 117 356 117H284Q277 117 274 110L251 57Q248 50 256 50Z"/>
+    </g>
+    <g stroke="var(--klavesa-bok)" stroke-width="6">
+      <path d="M59 107 73 58 87 72"/>
+      <path d="M279 108 257 57H328"/>
+    </g>
+    <g transform="translate(-8 3) rotate(-8 194 87)">
+      <path d="M136 27H205Q212 27 216 34L239 79Q243 87 234 87H165Q157 87 153 80L130 35Q126 27 136 27Z" fill="var(--klavesa-obrys)" transform="translate(3 6)"/>
+      <path d="M129-71 204-76 240-22V79Q240 87 232 87H165Q157 87 153 80L131 36Q129 32 129 25Z" fill="var(--kresba-broskev)"/>
+      <path d="M157 84V-24H240V79Q240 87 232 87H165Q160 87 157 84Z" fill="var(--kresba-broskev-bok)"/>
+      <path d="M130-70Q126-78 135-78H203Q211-78 215-71L239-24Q243-16 234-16H165Q157-16 153-23Z" fill="var(--kresba-broskev)"/>
+      <path d="M143-68H201Q206-68 209-63L216-50" stroke="var(--kresba-papir)" stroke-width="4"/>
+      <path d="M140-34V-14" stroke="var(--kresba-jiskra)" stroke-width="4"/>
+      <path d="M169-4H227" stroke="var(--kresba-broskev)" stroke-width="4"/>
+    </g>
+    <path d="M79 30 91 38M107 67 118 64M239 34 250 24M259 140 249 131M144 128 131 140" stroke="var(--kresba-jiskra)" stroke-width="5.5"/>
+  </g>
+  <path transform="translate(446 182) scale(1.05)" fill="var(--kresba-oranzova)" d="M0-23Q2-2 19 0Q2 3 0 23Q-3 3-19 0Q-3-3 0-23Z"/>
+</svg>

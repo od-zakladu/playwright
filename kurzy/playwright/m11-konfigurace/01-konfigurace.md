@@ -131,7 +131,7 @@ kviz:
         spravne: true
         proc: |
           Ano. Proto patří `storageState` k projektu nebo souboru, který ho potřebuje, a
-          soubor předem vytvoří setup projekt (ten popsala [M10](#/lekce/m10-l02/setup-projekt-a-dependencies)).
+          soubor předem vytvoří setup projekt (ten představila [M10](#/lekce/m10-l04/setup-projekt-a-dependencies)).
       - text: Uloženou session by po prvním testu smazal Playwright, protože contexty jsou izolované.
         proc: |
           Ne. Izolace znamená, že každý test dostane vlastní context. Do každého se ale nahraje
@@ -161,6 +161,8 @@ cviceni:
     bug: refaktor-css
 ---
 
+{{grafika m11-l01-kresba | V konfiguraci Playwrightu si nastavíš, v jakém prohlížeči testy poběží, kolik jich poběží najednou a kolikrát se selhaný test zopakuje.}}
+
 `playwright.config.ts` od začátku kurzu dělá práci za tebe: doplňuje adresu e-shopu, zapíná
 bug mód a po selhání nechává trace. V téhle lekci ho projdeš volbu po volbě, přidáš další
 prohlížeče a napíšeš test, který běží jako telefon.
@@ -172,7 +174,7 @@ když se mění prostředí. Bez znalosti configu se těžko vysvětluje, proč 
 a na CI ne (CI nastavíš v [M12](#/lekce/m12-l01/co-se-na-ci-chova-jinak)).
 
 Schází se tu timeouty z [M6](#/lekce/m06-l03/hierarchie-timeoutu), izolace z [M7](#/lekce/m07-l02/co-ma-test-pro-sebe-a-co-sdili), trace
-z [M8](#/lekce/m08-l02/volba-trace) a uložené přihlášení z [M10](#/lekce/m10-l02/storagestate-prihlaseni-ulozene-stranou). Na configu stojí i
+z [M8](#/lekce/m08-l02/volba-trace) a uložené přihlášení z [M10](#/lekce/m10-l04/storagestate-prihlaseni-ulozene-stranou). Na configu stojí i
 [vizuální testy](#/lekce/m11-l02), protože vzhled závisí na prohlížeči a systému.
 :::
 
@@ -320,21 +322,45 @@ selhání a funguje i lokálně. Tam je opakování nula a `'on-first-retry'` by
 
 ### Kam patří `storageState`
 
-Uložené přihlášení z [M10](#/lekce/m10-l02/storagestate-prihlaseni-ulozene-stranou) je také volba `use`. V `use` celého configu by ho
+Uložené přihlášení z [M10](#/lekce/m10-l04/storagestate-prihlaseni-ulozene-stranou) je také volba `use`. V `use` celého configu by ho
 dostal každý test, i ten, který má začínat odhlášený, a bez souboru na disku by testy padaly
 na `Error reading storage state`. Dokumentace ho ukazuje u projektu, který závisí na
-setup projektu:
+[setup projektu](#/lekce/m10-l04/setup-projekt-a-dependencies). Ten představila M10, tady je jeho zápis:
 
 ```ts
-{
-  name: 'chromium',
-  use: { ...devices['Desktop Chrome'], storageState: 'playwright/.auth/tester.json' },
-  dependencies: ['setup'], // setup projekt soubor se stavem nejdřív vytvoří
-},
+projects: [
+  { name: 'setup', testMatch: /.*\.setup\.ts/ }, // jen soubory končící na .setup.ts
+  {
+    name: 'chromium',
+    use: { ...devices['Desktop Chrome'], storageState: 'playwright/.auth/tester.json' },
+    dependencies: ['setup'], // setup projekt soubor se stavem nejdřív vytvoří
+  },
+],
 ```
 
-Celé zapojení včetně `.gitignore` popsala M10. Společný config kurzu ho nemá, protože by zasáhl
-i dřívější cvičení.
+Samotné přihlášení je obyčejný test v souboru, který leží pod `testDir`:
+
+```ts
+// auth.setup.ts
+import { test as setup, expect } from '@playwright/test';
+
+setup('přihlášení testera', async ({ request }) => {
+  const odpoved = await request.post('/api/login', {
+    data: { username: 'tester', password: 'test123' },
+  });
+  await expect(odpoved).toBeOK();
+  await request.storageState({ path: 'playwright/.auth/tester.json' });
+});
+```
+
+- Setup se spustí i tehdy, když pouštíš jediný soubor z projektu `chromium`. S volbou
+  `--no-deps` se závislosti vynechají a testy vezmou soubor, který na disku zbyl. UI Mode setup ve výchozím stavu nespouští: povol
+  ho ve filtru projektů a pusť ho, když přihlášení vyprší.
+- Další role znamená další přípravný test a další soubor. V testech ji vybereš přes `test.use`.
+- Stav z `use` dostane i fixture `request`, takže test, který čeká pro nepřihlášeného 401, by selhal.
+
+Složku `playwright/.auth` nejdřív přidej do `.gitignore`, jak ukázala
+[M10](#/lekce/m10-l04/storagestate-prihlaseni-ulozene-stranou). Společný config kurzu setup projekt nemá, protože by zasáhl i dřívější cvičení.
 
 ### Jazyk a časové pásmo
 

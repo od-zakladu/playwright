@@ -154,6 +154,8 @@ cviceni:
     bug: kosik-pocitadlo
 ---
 
+{{grafika m08-l01-kresba | Na účtence porovnej, co test čekal, s tím, co přišlo. Zakroužkovaný řádek patří hodnotě z posledního pokusu.}}
+
 Test spadl. Dá se něco změnit, spustit znovu a doufat, jenže u sady se stovkou testů to
 nestačí. Tahle lekce projde hlášku Playwrightu po částech, ukáže HTML report a dá ti postup,
 jak určit, kde je chyba.

@@ -144,6 +144,8 @@ cviceni:
     overeni: rucni
 ---
 
+{{grafika m02-l03-kresba | V šatně ti podle čísla na lístku najdou kabát. Stejně tak server podle ID v cookie najde záznam o tvém přihlášení.}}
+
 [Lekce 1](#/lekce/m02-l01/zdroj-stranky-a-dom) ukázala, že karty produktů nejsou v HTML od serveru a do DOM je doplní
 skript. Data si k tomu musí vyžádat. Tahle lekce ukazuje, jak taková výměna mezi prohlížečem a
 serverem vypadá a jak ji sledovat v panelu **Network**.
@@ -265,7 +267,7 @@ Data putují ve formátu **JSON**. Takhle odpoví `GET /api/products/6`:
     "name": "Bug Mug",
     "price": 299,
     "category": "doplňky",
-    "image": "/images/products/bug-mug.svg",
+    "image": "/images/products/bug-mug.webp",
     "stock": 100,
     "description": "Hrnek \"It's not a bug, it's a feature\""
   }
@@ -377,7 +379,7 @@ anonymnímu oknu, s vlastními cookies a úložištěm. Přihlášení z jednoho
 nedostane. Je to záměr: test jde spustit samostatně a selhání jiného testu ho neshodí.
 
 Přihlášení si tedy každý test musí zařídit. Jak ho jednou uložit a znovu načíst
-(`storageState`), ukáže [M10](#/lekce/m10-l02/storagestate-prihlaseni-ulozene-stranou).
+(`storageState`), ukáže [M10](#/lekce/m10-l04/storagestate-prihlaseni-ulozene-stranou).
 
 ## Panel Network
 

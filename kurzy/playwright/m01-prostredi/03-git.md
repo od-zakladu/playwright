@@ -135,7 +135,7 @@ kviz:
         proc: |
           Ne. Globální přepínač platí, dokud ho nevypneš. Jen se neukládá do Gitu.
   - otazka: |
-      Repozitář vznikl tlačítkem Use this template. V jeho historii je jediný commit,
+      Repozitář vznikl ze šablony. V jeho historii je jediný commit,
       přestože na projektu se pracovalo dlouho. Jak to?
     moznosti:
       - text: "`git clone` stahuje jen poslední commit, starší zůstávají na GitHubu."
@@ -157,6 +157,8 @@ cviceni:
     nazev: První commit a push do vlastního repozitáře
     overeni: rucni
 ---
+
+{{grafika m01-l03-kresba | Každým commitem uložíš v Gitu snímek projektu, ke kterému se můžeš vrátit. Na GitHub ho pošleš příkazem `git push`.}}
 
 Jak popsala [první lekce](#/lekce/m01-l01), projekt kurzu na tvém počítači je vlastní
 repozitář ze šablony, naklonovaný a nainstalovaný. Tahle lekce vysvětlí, co z toho je Git
@@ -193,8 +195,9 @@ sdílet a zálohovat. Git funguje i bez GitHubu.
 
 Kurz je na GitHubu jako **šablona** a svůj repozitář z ní už máš. K jeho vytvoření je
 potřeba účet na github.com (zakládá se na <https://github.com/signup> s ověřením e-mailu).
-Tlačítko **Use this template** a volba *Create a new repository* tak ze šablony udělaly
-nový repozitář pod tvým účtem, se stejnými soubory. Při tom se volí jméno a viditelnost.
+Příkaz `gh repo create` s přepínačem `--template` (na webu tlačítko **Use this template**
+a volba *Create a new repository*) ze šablony udělal nový repozitář pod tvým účtem, se
+stejnými soubory. Při tom se volí jméno a viditelnost.
 **Privátní** repozitář vidíš jen ty a lidé, kterým ho výslovně zpřístupníš.
 
 GitHub umí i **fork**, taky kopii repozitáře, ale s jiným účelem:
@@ -240,7 +243,8 @@ origin  https://github.com/<uzivatel>/<repozitar>.git (push)
 Git for Windows obsahuje **Git Credential Manager**, správce přihlašovacích údajů. Jakmile
 operace přes HTTPS vyžaduje přihlášení (u privátního repozitáře už klonování, jinak první
 push), otevře se přihlášení v prohlížeči. Údaje se uloží do správce pověření Windows, takže
-příště už se Git neptá.
+příště už se Git neptá. Příkaz `gh auth login` z návodu je tam uložil předem, takže po něm
+se tohle okno neotevře.
 
 ## Jak Git přemýšlí: snímky a tři místa
 

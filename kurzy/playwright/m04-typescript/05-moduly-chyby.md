@@ -144,6 +144,8 @@ cviceni:
     reseni: reseni/m04/05-moduly/05-moduly.spec.ts
 ---
 
+{{grafika m04-l05-kresba | Ve stack trace najdeš místo, kde se chyba projevila. O řádek níž uvidíš, odkud přišlo volání.}}
+
 Poslední lekce M4 spojuje dvě věci: dělení kódu do souborů a čtení chyb. Spousta chyb
 začátečníka vzniká právě na hranici mezi soubory, ze špatné cesty nebo zapomenutého exportu.
 

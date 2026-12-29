@@ -111,6 +111,8 @@ cviceni:
     bug: skryta-m13-1
 ---
 
+{{grafika m13-l02-kresba | Test vyzkoušíš záměrnou chybou jako hlásič kouře sirkou. Když kvůli ní selže právě ta aserce, která ji má odhalit, víš, že tuhle chybu hlídá.}}
+
 Zelený test po první lekci tohoto modulu už nepovažuješ za důkaz. Tahle lekce dává do ruky
 způsob, jak důkaz získat: aplikaci na chvíli rozbiješ a podíváš se, jestli to test pozná.
 

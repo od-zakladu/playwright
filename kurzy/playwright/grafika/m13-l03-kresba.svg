@@ -1,0 +1,36 @@
+<svg viewBox="0 0 480 360" fill="none" role="img" aria-label="Kurzor drží oranžový volant a čtyřcípá jiskra na rozložené mapě ukazuje navrženou cestu.">
+  <defs>
+    <pattern id="playwright-m13-l03-body" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.7" fill="var(--kresba-tecky)"/></pattern>
+    <pattern id="playwright-m13-l03-rastr" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.45" fill="var(--kresba-stin)"/></pattern>
+  </defs>
+  <path d="M17 105H61V61H149V17H347V61H435V127H457V281H391V325H193V303H61V259H17Z" fill="url(#playwright-m13-l03-body)"/>
+  <g transform="translate(173 158) rotate(-13)" stroke="var(--klavesa-obrys)" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M-145 65Q-115 107 0 107Q136 107 151 0Q174 25 174 52C174 119 102 172 14 172Q-117 172-145 65Z" fill="url(#playwright-m13-l03-rastr)" stroke="none"/>
+    <path d="M-151 0V22Q-151 60-124 90L-124 68Z" fill="var(--kresba-hrana)"/>
+    <path d="M-124 68Q-81 119 0 119C84 119 151 66 151 0V22C151 88 84 141 0 141Q-81 141-124 90Z" fill="var(--klavesa-bok)"/>
+    <path d="M-114 0C-114-47-63-84 0-84S114-47 114 0V16C114-31 63-68 0-68S-114-31-114 16Z" fill="var(--klavesa-bok)"/>
+    <path d="M-116-6Q-75-3-39-19Q0-36 39-19Q75-3 116-6V23Q70 21 36 37Q16 47 15 92H-15Q-16 47-36 37Q-70 21-116 23Z" fill="var(--klavesa-bok)"/>
+    <path d="M-116-16Q-75-13-39-29Q0-46 39-29Q75-13 116-16V13Q70 11 36 27Q16 37 15 82H-15Q-16 37-36 27Q-70 11-116 13Z" fill="var(--kresba-hrana)"/>
+    <path d="M-151 0C-151-66-84-119 0-119S151-66 151 0 84 119 0 119-151 66-151 0Z M-114 0C-114-47-63-84 0-84S114-47 114 0 63 84 0 84-114 47-114 0Z" fill-rule="evenodd" fill="var(--klavesa)"/>
+    <path d="M-137-23C-124-73-68-108 0-108Q66-108 106-72" stroke="var(--kresba-lesk)" stroke-width="4"/>
+    <path d="M-89 102Q-50 130 0 130Q67 130 107 93" stroke="var(--klavesa)" stroke-width="3.5"/>
+    <path d="M-45 0C-45-21-26-37 0-37S45-21 45 0V9C45 30 26 46 0 46S-45 30-45 9Z" fill="var(--klavesa-bok)"/>
+    <path d="M-45 0C-45-21-26-37 0-37S45-21 45 0 26 37 0 37-45 21-45 0Z" fill="var(--klavesa)"/>
+    <path d="M-34-6Q-28-27 0-27Q14-27 22-21" stroke="var(--kresba-lesk)" stroke-width="4"/>
+  </g>
+  <g transform="translate(280 188) rotate(-13) scale(.94)" stroke="var(--klavesa-obrys)" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M0 10Q0 5 5 5L57-9 114 5 165-9Q171-11 171-5V120Q171 125 166 127L114 141 57 127 6 141Q0 143 0 137Z" fill="var(--klavesa-obrys)" transform="translate(3 6)"/>
+    <path d="M0 10Q0 5 5 5L57-9 114 5 165-9Q171-11 171-5V120Q171 125 166 127L114 141 57 127 6 141Q0 143 0 137Z" fill="var(--kresba-papir)"/>
+    <path d="M57-9 114 5V141L57 127Z" fill="var(--kresba-ledova)"/>
+    <path d="M38 97Q43 93 42 87M39 74Q37 68 41 63M52 56Q57 54 62 54M76 54Q82 55 86 58M96 68L101 77M108 89Q112 94 117 94M131 92Q137 89 139 84M143 71L143 62" stroke="var(--klavesa-pismo)" stroke-width="5.5"/>
+    <circle cx="27" cy="107" r="9" fill="var(--kresba-oranzova)"/>
+    <path transform="translate(142 32) scale(1.04)" fill="var(--klavesa)" d="M0-23Q2-2 19 0Q2 3 0 23Q-3 3-19 0Q-3-3 0-23Z"/>
+  </g>
+  <g transform="translate(79 225) rotate(52) scale(.91)" stroke="var(--klavesa-obrys)" stroke-width="4.5" stroke-linejoin="round">
+    <path fill="var(--klavesa-obrys)" transform="translate(3 6)" d="M0 0 99 53 60 62 82 109 57 121 35 73 7 102Z"/>
+    <path fill="var(--kresba-papir)" d="M0 0 99 53 60 62 82 109 57 121 35 73 7 102Z"/>
+    <path d="M12 19 75 52" stroke="var(--klavesa-pismo)" opacity=".72" stroke-linecap="round"/>
+  </g>
+  <path d="M64 214 55 203M80 203 79 188M102 238 116 232" stroke="var(--kresba-jiskra)" stroke-width="5" stroke-linecap="round"/>
+  <path transform="translate(365 96) scale(.86) scale(1.08)" fill="var(--accent)" d="M0-23Q2-2 19 0Q2 3 0 23Q-3 3-19 0Q-3-3 0-23Z"/>
+</svg>

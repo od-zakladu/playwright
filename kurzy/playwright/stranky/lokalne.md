@@ -10,8 +10,8 @@ programovat umět nemusíš.
 
 ## 1. Nainstaluj nástroje
 
-Potřebuješ tři programy: **Node.js** (spouští kurz i testy, je v něm i npm), **Git** (stáhne projekt)
-a **Visual Studio Code** (v něm budeš psát testy).
+Potřebuješ čtyři programy: **Node.js** (spouští kurz i testy, je v něm i npm), **Git** (stáhne projekt),
+**GitHub CLI** (příkaz `gh`, založí ti repozitář) a **Visual Studio Code** (v něm budeš psát testy).
 
 1. Klikni na **Start**, napiš `PowerShell` a stiskni <kbd>Enter</kbd>.
 2. Zkopíruj příkazy, vlož je do okna klávesami <kbd>Ctrl</kbd>+<kbd>V</kbd> a potvrď klávesou <kbd>Enter</kbd>:
@@ -19,6 +19,7 @@ a **Visual Studio Code** (v něm budeš psát testy).
 ```powershell
 winget install --id OpenJS.NodeJS.LTS -e --source winget
 winget install --id Git.Git -e --source winget
+winget install --id GitHub.cli -e --source winget
 winget install --id Microsoft.VisualStudioCode -e --source winget
 ```
 
@@ -26,8 +27,8 @@ Když se `winget` zeptá na souhlas s podmínkami, odpověz `Y`. Když Windows p
 Program, který už máš, se znovu instalovat nemusí.
 
 Nefunguje ti `winget`? Stáhni instalátory ručně a nech v nich výchozí volby:
-[Node.js](https://nodejs.org/en/download) (verze **LTS**), [Git](https://git-scm.com/downloads/win)
-a [Visual Studio Code](https://code.visualstudio.com/).
+[Node.js](https://nodejs.org/en/download) (verze **LTS**), [Git](https://git-scm.com/downloads/win),
+[GitHub CLI](https://cli.github.com/) a [Visual Studio Code](https://code.visualstudio.com/).
 
 Nakonec okno PowerShellu **zavři a otevři nové**, jinak nové programy nenajde. Ověř, že každý příkaz odpoví číslem verze:
 
@@ -35,6 +36,7 @@ Nakonec okno PowerShellu **zavři a otevři nové**, jinak nové programy nenajd
 node --version
 npm --version
 git --version
+gh --version
 ```
 
 :::pozor
@@ -46,27 +48,33 @@ Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
 ```
 :::
 
-## 2. Vytvoř si vlastní repozitář
+## 2. Přihlas se ke GitHubu
 
-1. Otevři [šablonu kurzu na GitHubu](https://github.com/od-zakladu/playwright), přihlas se a klikni na **Use this template** a **Create a new repository**.
-2. Vyplň název, třeba `playwright-kurz`, a zvol **Private**.
-3. Potvrď tlačítkem **Create repository**.
+```powershell
+gh auth login --web --git-protocol https
+```
 
-## 3. Stáhni ho a nainstaluj
+Na dotaz `Authenticate Git with your GitHub credentials?` odpověz `Y`. Příkaz ukáže jednorázový kód:
+zkopíruj ho, stiskni <kbd>Enter</kbd> a vlož ho na stránce, která se otevře v prohlížeči.
 
-Ve svém repozitáři klikni na **Code** a zkopíruj adresu HTTPS. V PowerShellu pak spusť
-(`<uzivatel>` a `<repozitar>` nahraď svými):
+## 3. Stáhni projekt a nainstaluj ho
+
+Kurz je na GitHubu jako [šablona](https://github.com/od-zakladu/playwright). Tyhle příkazy z ní vytvoří
+tvůj vlastní privátní repozitář `playwright-kurz`, stáhnou ho a nainstalují:
 
 ```powershell
 cd ~
-git clone https://github.com/<uzivatel>/<repozitar>.git
-cd <repozitar>
+gh repo create playwright-kurz --template od-zakladu/playwright --private --clone
+cd playwright-kurz
 npm install
 npx playwright install chromium
 ```
 
-U privátního repozitáře Git napoprvé otevře okno pro přihlášení ke GitHubu. `npm install` stáhne všechny
-balíčky, které kurz potřebuje, poslední příkaz prohlížeč, ve kterém poběží testy.
+`npm install` stáhne všechny balíčky, které kurz potřebuje, poslední příkaz prohlížeč, ve kterém poběží testy.
+
+Raději bez GitHub CLI? Na stránce [šablony kurzu](https://github.com/od-zakladu/playwright) klikni na
+**Use this template** a **Create a new repository**, zvol název `playwright-kurz` a **Private**. Pak ho místo
+příkazu `gh repo create` stáhni příkazem `git clone` s adresou, kterou ve svém repozitáři najdeš pod tlačítkem **Code**.
 
 ## 4. Spusť kurz
 
@@ -80,6 +88,16 @@ klávesami <kbd>Ctrl</kbd>+<kbd>C</kbd>, příště stačí jen tento příkaz.
 
 Na počítači začínáš s čistým postupem, z webu se nepřenáší.
 
+## 5. Otevři projekt ve VS Code
+
+Lekce i cvičení počítají s tím, že máš ve VS Code otevřenou **celou složku projektu**, ne jen jeden soubor.
+
+1. Spusť Visual Studio Code a zvol **File → Open Folder**.
+2. Vyber složku `playwright-kurz` z kroku 3. Je ve tvé domovské složce (`C:\Users\<jméno>`).
+3. Když se VS Code zeptá, jestli autorům souborů věříš, potvrď to. Je to tvoje kopie kurzu.
+
+**Je to správně, když** v levém panelu vidíš mimo jiné soubor `package.json` a složku `kurzy`.
+
 ## Když něco nejde
 
 Ve složce projektu spusť `npm run kontrola`. Projde Node.js, balíčky i port a poradí opravu.
@@ -87,7 +105,7 @@ Ve složce projektu spusť `npm run kontrola`. Projde Node.js, balíčky i port 
 | Co vidíš | Co s tím |
 |---|---|
 | `running scripts is disabled on this system` | PowerShell zakazuje skripty, oprava je v kroku 1. |
-| `The term 'node' is not recognized` (nebo `git`) | Zavři terminál a otevři nový. Když to nepomůže, program nainstaluj znovu. |
+| `The term 'node' is not recognized` (nebo `git`, `gh`) | Zavři terminál a otevři nový. Když to nepomůže, program nainstaluj znovu. |
 | `The term 'winget' is not recognized` | Použij instalátory z odkazů v kroku 1. |
 | `Cannot find package 'express'` | Chybí balíčky: `npm install`. |
 | `Executable doesn't exist at …\ms-playwright\…` | Chybí prohlížeč: `npx playwright install chromium`. |

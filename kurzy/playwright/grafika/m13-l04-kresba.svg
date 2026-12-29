@@ -1,0 +1,34 @@
+<svg viewBox="0 0 480 356" fill="none" role="img" aria-label="Na oranžové nástěnce drží připínáček list s nadpisem Naše pravidla a čtyřmi odškrtnutými řádky.">
+  <defs>
+    <pattern id="playwright-m13-l04-body" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.7" fill="var(--kresba-tecky)"/></pattern>
+    <pattern id="playwright-m13-l04-rastr" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.45" fill="var(--kresba-stin)"/></pattern>
+  </defs>
+  <path d="M22 104H88V59H224V17H407V83H457V249H412V294H283V338H82V293H22Z" fill="url(#playwright-m13-l04-body)"/>
+  <g transform="translate(36 99) rotate(-13)" stroke="var(--klavesa-obrys)" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M-9 114Q-9 91 18 91H345Q378 91 378 121V238Q378 265 350 265H18Q-9 265-9 239Z" fill="url(#playwright-m13-l04-rastr)" stroke="none"/>
+    <path d="M12 5H328Q355 5 355 30V216Q355 228 345 237L333 247Q325 254 310 254H5Q-16 254-16 231V40Q-16 28-7 20Z" fill="var(--kresba-hrana)"/>
+    <path d="M-11 245 8 226H352Q350 233 345 237L333 247Q325 254 310 254H5Q-5 254-11 245Z" fill="var(--klavesa-bok)"/>
+    <path d="M0 24Q0 0 24 0H331Q355 0 355 24V214Q355 238 331 238H24Q0 238 0 214Z" fill="var(--klavesa)"/>
+    <path d="M10 31V25Q10 10 26 10H328Q342 10 345 23" stroke="var(--kresba-lesk)" stroke-width="4"/>
+    <path d="M-8 40V65" stroke="var(--kresba-jiskra)" stroke-width="4.5"/>
+    <path d="M25 246H82M285 246H310" stroke="var(--klavesa)" stroke-width="4"/>
+    <path d="M21 36Q21 21 36 21H319Q334 21 334 36V202Q334 217 319 217H36Q21 217 21 202Z" fill="var(--kresba-broskev)"/>
+    <path d="M24 40Q24 24 40 24H318Q328 24 331 35H43Q32 35 32 46V213Q24 210 24 201Z" fill="var(--kresba-broskev-bok)" stroke="none"/>
+    <path transform="translate(3 6)" d="M54 31H301Q308 31 308 38V213Q308 237 290 248H54Q47 248 47 241V38Q47 31 54 31Z" fill="var(--klavesa-obrys)"/>
+    <path d="M54 31H301Q308 31 308 38V213Q308 237 290 248H54Q47 248 47 241V38Q47 31 54 31Z" fill="var(--kresba-papir)"/>
+    <path d="M308 213Q302 227 276 226Q279 240 268 248H290Q308 237 308 213Z" fill="var(--kresba-ledova)"/>
+    <text x="177" y="87" text-anchor="middle" fill="var(--klavesa-pismo)" stroke="none" font-family="var(--f-display)" font-weight="800" font-size="35" letter-spacing="-1">Naše pravidla</text>
+    <path d="M73 109l8 8 15-18M73 145l8 8 15-18M73 181l8 8 15-18M73 217l8 8 15-18" stroke="var(--klavesa-pismo)" stroke-width="6"/>
+    <path d="M116 110H279M116 146H245M116 182H273M116 218H227" stroke="var(--kresba-voditko)" stroke-width="7"/>
+    <path d="M127-12l-15-8M138-27l-7-13M188-20l12-11" stroke="var(--kresba-oranzova)" stroke-width="5"/>
+    <g transform="translate(178 36) rotate(-24)">
+      <path transform="translate(3 6)" d="M-20-45Q-20-54 0-54Q20-54 20-45V-39Q20-33 10-31L13-24Q24-21 24-14Q24-4 0-4Q-24-4-24-14Q-24-21-13-24L-10-31Q-20-33-20-39Z" fill="var(--klavesa-obrys)"/>
+      <path d="M-20-45Q-20-54 0-54Q20-54 20-45V-39Q20-33 10-31L13-24Q24-21 24-14Q24-4 0-4Q-24-4-24-14Q-24-21-13-24L-10-31Q-20-33-20-39Z" fill="var(--klavesa-bok)"/>
+      <path d="M-13-24Q0-19 13-24Q24-21 24-14Q0-5-24-14Q-24-21-13-24Z" fill="var(--klavesa)"/>
+      <path d="M-20-45C-20-57 20-57 20-45S-20-33-20-45Z" fill="var(--klavesa)"/>
+      <path d="M-12-45Q-8-49 2-48" stroke="var(--kresba-jiskra)" stroke-width="4"/>
+    </g>
+  </g>
+  <path transform="translate(52 59) scale(.91)" fill="var(--accent)" d="M0-23Q2-2 19 0Q2 3 0 23Q-3 3-19 0Q-3-3 0-23Z"/>
+  <path transform="translate(451 215) scale(.92)" fill="var(--kresba-oranzova)" d="M0-23Q2-2 19 0Q2 3 0 23Q-3 3-19 0Q-3-3 0-23Z"/>
+</svg>

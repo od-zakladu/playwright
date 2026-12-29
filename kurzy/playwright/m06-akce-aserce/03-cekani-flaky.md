@@ -154,6 +154,8 @@ cviceni:
     bug: pomale-produkty
 ---
 
+{{grafika m06-l03-kresba | Flaky test připomíná hod mincí. I bez změny kódu jednou projde a jindy spadne.}}
+
 Test desetkrát projde, pojedenácté spadne a nikdo nic nezměnil. Takovým testům se přestane
 věřit a s nimi celé sadě. Nejčastěji za tím je čekání: test se podívá na stránku dřív, než je
 hotová, nebo čeká na něco, co už proběhlo.

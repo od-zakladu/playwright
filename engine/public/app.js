@@ -47,8 +47,24 @@
     return '/api/' + SLUG + '/' + url.slice('/api/'.length);
   }
 
-  /** Stejná logika jako POST /api/postup/* v server.mjs, jen nad localStorage. */
-  function ulozLokalne(url, body = {}) {
+  /** Zapíše postup do prohlížeče a vrátí čas zápisu. */
+  function zapisLokalniPostup(p) {
+    p.aktualizovano = new Date().toISOString();
+    try {
+      localStorage.setItem(POSTUP_KLIC, JSON.stringify(p));
+    } catch {
+      throw new Error('prohlížeč nedovolil uložení (anonymní režim?)');
+    }
+    return p.aktualizovano;
+  }
+
+  /** Stejná logika jako POST /api/postup/* v server.mjs, jen nad localStorage. Zápis doplňku provede jeho `doProhlizece(postup)`. */
+  function ulozLokalne(url, body = {}, doProhlizece = null) {
+    if (doProhlizece) {
+      const p = lokalniPostup();
+      doProhlizece(p);
+      return { ok: true, aktualizovano: zapisLokalniPostup(p) };
+    }
     const m = url.match(/^\/api\/[^/]+\/postup\/(lekce|kviz|poznamka|sebehodnoceni)\/(.+)$/);
     if (!m) throw new Error('Ve statické verzi se tohle uložit nedá.');
     const druh = m[1];
@@ -72,18 +88,13 @@
       if (text.trim()) p.poznamky[id] = text;
       else delete p.poznamky[id];
     }
-    p.aktualizovano = ted;
-    try {
-      localStorage.setItem(POSTUP_KLIC, JSON.stringify(p));
-    } catch {
-      throw new Error('prohlížeč nedovolil uložení (anonymní režim?)');
-    }
-    return druh === 'poznamka' ? { ok: true, aktualizovano: ted } : p;
+    const aktualizovano = zapisLokalniPostup(p);
+    return druh === 'poznamka' ? { ok: true, aktualizovano } : p;
   }
 
-  async function api(url0, opts = {}) {
+  async function api(url0, { doProhlizece, ...opts } = {}) {
     const url = adresaApi(url0);
-    if (postupVProhlizeci && opts.method === 'POST') return ulozLokalne(url, opts.body);
+    if (postupVProhlizeci && opts.method === 'POST') return ulozLokalne(url, opts.body, doProhlizece);
     if (STATICKY) {
       const res = await fetch('/data/' + decodeURIComponent(url.slice('/api/'.length)) + '.json');
       const status = Lhub.stavDat(res.status, res.headers.get('content-type'));
@@ -139,12 +150,14 @@
       const data = await api('/api/osnova');
       stav.postup = Object.assign(Lhub.prazdnyPostup(), data.postup);
       for (const k of ['lekce', 'kvizy', 'poznamky']) stav.postup[k] ||= {};
+      renderOsnova();
       return stav.postup;
     },
     staticky: STATICKY,
     ikona: ik,
     toast,
     hydratujKod,
+    zeptejSe,
   });
   /** Trasy mimo základní (stránky z odkazů kurzu, trasy doplňku a ve statickém webu lokální trasy doplňku) pro Lhub.jeTrasa. */
   const extraTrasy = () => Lhub.trasyKurzu({
@@ -160,7 +173,7 @@
     });
   }
 
-  /** Karty cvičení v lekci: obslouží je doplněk, jinak statická karta s odkazem na lokální verzi. */
+  /** Karty cvičení v lekci: obslouží je doplněk, při výpadku doplňku hláška, bez doplňku statická karta s odkazem na lokální verzi. */
   async function hydratujCviceni(root, m) {
     const ctx = doplnekCtx();
     for (const el of $$('.cviceni[data-cviceni]', root)) {
@@ -170,6 +183,7 @@
         try { await doplnek.cviceni(el, def, ctx); } catch (e) { el.textContent = 'Cvičení se nepodařilo načíst: ' + e.message; }
         continue;
       }
+      if (stav.doplnekKlient) { el.textContent = 'Cvičení se nepodařilo načíst. Obnov stránku.'; continue; }
       const lokalne = stav.kurz.odkazy.some((o) => o.stranka === 'lokalne');
       el.innerHTML = `<div class="cviceni-karta"><span class="cviceni-ikona">${ik('file-code')}</span>
         <div><strong>${esc(def.nazev || def.id)}</strong>
@@ -193,29 +207,6 @@
 
   function lekceHotova(id) {
     return !!(stav.postup.lekce && stav.postup.lekce[id] && stav.postup.lekce[id].hotovo);
-  }
-
-  /** Lekce povinných modulů (nepovinné se nepočítají do celku). */
-  const povinneLekce = () => stav.poradi.filter((l) => !l.nepovinny);
-
-  function statistikaModulu(modul) {
-    const celkem = modul.lekce.length;
-    const hotovo = modul.lekce.filter((l) => lekceHotova(l.id)).length;
-    return { celkem, hotovo };
-  }
-
-  /** Minuty -> „2 h 20 min“. */
-  function delka(min) {
-    const h = Math.floor(min / 60);
-    const m = min % 60;
-    return h ? `${h} h${m ? ` ${m} min` : ''}` : `${m} min`;
-  }
-
-  /** Ikona stavu lekce: hotovo / aktuální / checkpoint / čeká. */
-  function ikonaLekce(l, aktualniId) {
-    if (lekceHotova(l.id)) return 'circle-check';
-    if (l.id === aktualniId) return 'circle-dot';
-    return l.typ === 'checkpoint' ? 'diamond' : 'circle';
   }
 
   /** Postupné odhalování prvků při scrollu. */
@@ -305,13 +296,13 @@
   // ---------------------------------------------------------------
   // Menu (mobil) a hledání (Ctrl+K)
   // ---------------------------------------------------------------
-  // Na úzkém displeji je obsah kurzu vysouvací panel pod hlavičkou: závoj za ním ho zavře klepnutím,
+  // Do 1279 px je obsah kurzu vysouvací panel pod hlavičkou: závoj za ním ho zavře klepnutím,
   // Escape klávesnicí, stránka pod ním se mezitím neposouvá a nejde do ní přejít klávesou Tab.
-  const uzkeOkno = matchMedia('(max-width: 980px)');
+  const uzkeOkno = matchMedia('(max-width: 1279px)');
   const zavoj = document.createElement('div');
   zavoj.className = 'menu-zavoj';
   document.querySelector('.layout').appendChild(zavoj);
-  let otevrelo = null; // tlačítko, na které se po zavření klávesou Escape vrátí fokus
+  let otevrelo = null; // tlačítko, na které se po zavření vrátí fokus
   function nastavMenu(otevrit, tlacitko) {
     if (otevrit && !uzkeOkno.matches) return;
     if (otevrit) otevrelo = tlacitko;
@@ -320,18 +311,32 @@
     $('#menu-btn').setAttribute('aria-expanded', otevrit);
     main.inert = otevrit;
     $('.paticka').inert = otevrit;
+    if (otevrit) ukazAktualni();
   }
   const menuOtevrene = () => $('#sidebar').classList.contains('otevreno');
-  $('#menu-btn').addEventListener('click', (e) => nastavMenu(!menuOtevrene(), e.currentTarget));
-  zavoj.addEventListener('click', () => nastavMenu(false));
-  uzkeOkno.addEventListener('change', () => nastavMenu(false));
-  document.addEventListener('keydown', (e) => {
-    const hleda = !$('#hledat-pole').hidden;
-    if (e.key !== 'Escape' || !(hleda || menuOtevrene())) return;
-    const zpet = hleda ? $('#hledat-btn') : otevrelo;
+  /** Zavření bez přechodu na jinou stránku (Escape, křížek, klik mimo): fokus se vrátí na tlačítko, které panel otevřelo. */
+  function zavriPanel() {
+    const zpet = $('#hledat-pole').hidden ? otevrelo : $('#hledat-btn');
     zavriHledani();
     nastavMenu(false);
     zpet.focus();
+  }
+  $('#menu-btn').addEventListener('click', (e) => (menuOtevrene() ? zavriPanel() : nastavMenu(true, e.currentTarget)));
+  zavoj.addEventListener('click', zavriPanel);
+  // Odkaz na stránku, na které čtenář už je, hashchange nevyvolá
+  $('#sidebar').addEventListener('click', (e) => {
+    const a = e.target.closest('a');
+    if (a && menuOtevrene() && a.getAttribute('href') === (location.hash || '#/')) zavriPanel();
+  });
+  // Přes hranici šířky zmizí panel, nebo tlačítko, které ho otevřelo; fokus z nich přejde na to, co zůstalo vidět
+  uzkeOkno.addEventListener('change', () => {
+    const vPanelu = menuOtevrene() || $('#sidebar').contains(document.activeElement);
+    zavriHledani();
+    nastavMenu(false);
+    if (vPanelu) (uzkeOkno.matches ? $('#menu-btn') : $('#sidebar .side-link')).focus({ preventScroll: true });
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && (!$('#hledat-pole').hidden || menuOtevrene())) zavriPanel();
   });
 
   // „Přeskočit na obsah“: adresa v kurzu je trasa, kotva by ji přepsala a po obnovení stránky ztratila lekci.
@@ -367,7 +372,7 @@
   hledatLekci.addEventListener('input', () => filtrujOsnovu(hledatLekci.value));
   hledatLekci.addEventListener('keydown', (e) => {
     if (e.key === 'Enter') {
-      const prvni = $('.lekce-list li:not([hidden]) a', $('#osnova'));
+      const prvni = $('.lekce-list li:not([hidden]) a', $('#osnova')) || $('.modul-sekce:not([hidden]) > a', $('#osnova'));
       if (prvni) { location.hash = prvni.getAttribute('href'); zavriHledani(); nastavMenu(false); }
     }
   });
@@ -382,15 +387,15 @@
     const f = Lhub.bezDiakritiky(text.trim());
     let nalezeno = false;
     $$('.modul-sekce', $('#osnova')).forEach((sekce) => {
-      let shoda = false;
       const modulShoda = Lhub.bezDiakritiky(sekce.querySelector('.modul-nazev').textContent).includes(f);
+      let shoda = modulShoda;
       $$('.lekce-list li', sekce).forEach((li) => {
-        const ok = !f || modulShoda || Lhub.bezDiakritiky(li.textContent).includes(f);
+        const ok = !f || modulShoda || Lhub.bezDiakritiky(li.querySelector('.lekce-nazev').textContent).includes(f);
         li.hidden = !ok;
         if (ok) shoda = true;
       });
       sekce.hidden = !!f && !shoda;
-      if (f && shoda) sekce.open = true;
+      sekce.querySelector('.lekce-list').hidden = !f && !sekce.classList.contains('otevreny'); // hledá se i v ostatních modulech
       if (shoda) nalezeno = true;
     });
     const hlaska = f && !nalezeno ? 'Nic nenalezeno. Zkus <a href="#/slovnicek">slovníček</a>.' : '';
@@ -413,26 +418,59 @@
     stav.poradi = data.moduly.flatMap((m) => m.lekce.map((l) => ({ ...l, modulCislo: m.cislo, modulNazev: m.nazev, nepovinny: !!m.nepovinny })));
   }
 
-  function renderOsnova(aktivniId) {
-    const el = $('#osnova');
-    const otevreny = aktivniId ? (stav.poradi.find((l) => l.id === aktivniId) || {}).modul : null;
-    el.innerHTML = stav.moduly.map((m) => {
-      const { celkem, hotovo } = statistikaModulu(m);
-      const open = m.id === otevreny ? ' open' : '';
-      const hotovy = celkem && hotovo === celkem;
-      return `<details class="modul-sekce${hotovy ? ' hotovy' : ''}" data-modul="${m.id}"${open}>
-        <summary><span class="modul-cislo">M${m.cislo}</span><span class="modul-nazev">${esc(m.nazev)}</span>${m.nepovinny ? '<span class="stitek">Nepovinné</span>' : ''}<span class="modul-pocet" title="${hotovo} z ${celkem} lekcí hotovo">${hotovo}/${celkem}</span></summary>
-        <ul class="lekce-list">
-          ${m.lekce.map((l) => {
-            const cls = [lekceHotova(l.id) && 'hotovo', l.id === aktivniId && 'aktivni', l.typ === 'checkpoint' && 'checkpoint'].filter(Boolean).join(' ');
-            return `<li><a href="#/lekce/${l.id}" class="${cls}"${lekceHotova(l.id) ? ' title="Hotovo"' : ''}>${esc(l.nazev)}</a></li>`;
-          }).join('')}
-        </ul>
-      </details>`;
-    }).join('');
-    const akt = el.querySelector('a.aktivni');
-    if (akt) akt.scrollIntoView({ block: 'nearest' });
+  /** Jediný zdroj ikon a popisů stavu: značky v panelu i řádky na přehledu a na stránce modulu. */
+  const STAVY = {
+    hotovo: ['check', 'Hotovo'], rozecteno: ['circle-dot', 'Rozečteno'], dalsi: ['circle-dot', 'Tady pokračuj'],
+    nezacato: ['circle', 'Nezačato'], prazdny: [null, 'Zatím bez lekcí'],
+  };
+  function znackaStavu(nazev, sTextem) {
+    const [ikona, popis] = STAVY[nazev];
+    if (sTextem) return `<span class="radek-stav">${ikona ? `<span class="stav-znacka stav-${nazev}">${ik(ikona)}</span>` : ''}${popis}</span>`;
+    return `<span class="stav-znacka stav-${nazev}" title="${popis}">${ikona ? ik(ikona) : ''}<span class="jen-ctecka">${popis}</span></span>`;
   }
+
+  /**
+   * Obsah kurzu v levém panelu: všechny moduly, lekce jen pod aktuálním (mimo modul pod tím, kde čtenář pokračuje).
+   * Volá se i po uložení postupu; beze změny se nic nepřekresluje.
+   */
+  let osnovaHtml = '';
+  function renderOsnova() {
+    const ted = Lhub.aktualniPolozka(location.hash, stav.moduly);
+    const stavy = Lhub.stavyObsahu(stav.moduly, stav.postup);
+    const otevreny = ted.modul || (stavy.dalsi && stavy.dalsi.modul);
+    const html = stav.moduly.map((m) => {
+      const zde = m.id === ted.modul;
+      const naModulu = zde && !ted.lekce;
+      return `<li class="modul-sekce${m.id === otevreny ? ' otevreny' : ''}" data-modul="${m.id}">
+        <a href="#/modul/${m.id}" class="modul-odkaz${naModulu ? ' aktivni' : ''}"${zde ? ` aria-current="${naModulu ? 'page' : 'true'}"` : ''}><span class="modul-cislo">M${m.cislo}</span><span class="modul-nazev">${esc(m.nazev)}</span>${m.nepovinny ? '<span class="stitek">Nepovinné</span>' : ''}${znackaStavu(stavy.moduly[m.id])}</a>
+        <ol class="lekce-list"${m.id === otevreny ? '' : ' hidden'}>
+          ${m.lekce.map((l) => {
+            const cls = [l.id === ted.lekce && 'aktivni', l.typ === 'checkpoint' && 'checkpoint', stavy.lekce[l.id] === 'dalsi' && 'ted'].filter(Boolean).join(' ');
+            return `<li><a href="#/lekce/${l.id}" class="${cls}"${l.id === ted.lekce ? ' aria-current="page"' : ''}><span class="lekce-nazev">${esc(l.nazev)}</span>${znackaStavu(stavy.lekce[l.id])}</a></li>`;
+          }).join('')}
+        </ol>
+      </li>`;
+    }).join('');
+    if (html === osnovaHtml) return;
+    osnovaHtml = html;
+    const el = $('#osnova');
+    const sFokusem = el.contains(document.activeElement) ? document.activeElement.getAttribute('href') : null;
+    el.innerHTML = html;
+    if (hledatLekci.value) filtrujOsnovu(hledatLekci.value);
+    if (sFokusem) $$('a', el).find((a) => a.getAttribute('href') === sFokusem)?.focus({ preventScroll: true });
+  }
+
+  /** Posune panel (ne stránku), aby v něm byla vidět aktuální položka: lekce, modul, nebo odkaz na stránku kurzu. */
+  function ukazAktualni() {
+    const panel = $('#sidebar');
+    const polozka = $(':is(.side-link, #osnova a)[aria-current="page"]', panel);
+    if (!polozka) return;
+    const okno = panel.getBoundingClientRect();
+    const cil = polozka.getBoundingClientRect();
+    if (cil.top < okno.top || cil.bottom > okno.bottom) panel.scrollTop += cil.top - okno.top - (okno.height - cil.height) / 2;
+  }
+  // Písma se načítají až po prvním vykreslení a názvy modulů se kvůli nim přelámou
+  document.fonts?.ready.then(ukazAktualni);
 
   /** Stránky kurzu mimo lekce a slovníček: odkazy z kurz.yaml a menu doplňku. */
   function odkazyKurzu() {
@@ -446,7 +484,7 @@
 
   /** Cesta v hlavičce: Kurzy / kurz / modul nebo stránka. */
   function renderMisto(hash) {
-    const misto = Lhub.mistoVKurzu(hash, stav.poradi, [{ trasa: 'slovnicek', nazev: 'Slovníček' }, ...odkazyKurzu()]);
+    const misto = Lhub.mistoVKurzu(hash, stav.poradi, [{ trasa: 'slovnicek', nazev: 'Slovníček' }, ...odkazyKurzu()], stav.moduly);
     const el = $('#drobek-misto');
     el.hidden = !misto;
     el.innerHTML = misto ? `${misto.cislo === undefined ? '' : `<span class="drobek-cislo">M${misto.cislo}</span>`}<span>${esc(misto.nazev)}</span>` : '';
@@ -455,7 +493,13 @@
   }
 
   function oznacSideLink(route) {
-    $$('.side-link').forEach((a) => a.classList.toggle('aktivni', a.dataset.route === route));
+    $$('.side-link').forEach((a) => {
+      const zde = a.dataset.route === route;
+      a.classList.toggle('aktivni', zde);
+      if (zde) a.setAttribute('aria-current', 'page');
+      else a.removeAttribute('aria-current');
+    });
+    ukazAktualni();
   }
 
   // ---------------------------------------------------------------
@@ -564,31 +608,34 @@
     }
     prvniVykresleni = false;
     window.scrollTo(0, 0);
+    renderOsnova();
     try {
       if (hash.startsWith('/lekce/')) {
         oznacSideLink(null);
-        renderOsnova(lekceId);
         await stranaLekce(lekceId, dataLekce);
+      } else if (Lhub.trasaModulu(hash)) {
+        oznacSideLink(null);
+        stranaModul(Lhub.trasaModulu(hash));
       } else if (hash === '/slovnicek') {
-        oznacSideLink('slovnicek'); renderOsnova(null);
+        oznacSideLink('slovnicek');
         await stranaSlovnicek();
       } else if (Lhub.najdiTrasuDoplnku(hash, doplnek.trasy)) {
         const trasa = Lhub.najdiTrasuDoplnku(hash, doplnek.trasy);
-        oznacSideLink(trasa); renderOsnova(null);
+        oznacSideLink(trasa);
         main.innerHTML = '';
         await doplnek.trasy[trasa](main, doplnekCtx());
       } else if (Lhub.najdiLokalniTrasu(hash, stav.lokalniTrasy)) {
-        oznacSideLink(null); renderOsnova(null);
+        oznacSideLink(null);
         stranaJenLokalne();
       } else if (stranaZOdkazu(hash)) {
         const stranka = stranaZOdkazu(hash);
-        oznacSideLink(stranka); renderOsnova(null);
+        oznacSideLink(stranka);
         await stranaStatic(stranka);
       } else if (hash.startsWith('/') && hash !== '/') {
-        oznacSideLink(null); renderOsnova(null);
+        oznacSideLink(null);
         stranaNenalezena();
       } else {
-        oznacSideLink('home'); renderOsnova(null);
+        oznacSideLink('home');
         stranaPrehled();
       }
     } catch (e) {
@@ -613,107 +660,103 @@
   });
 
   // ---------------------------------------------------------------
-  // Přehled – moduly jako zastávky na ose
+  // Přehled kurzu a stránka modulu
   // ---------------------------------------------------------------
   /** „Ahoj, <oslovení>.“ / „Ahoj.“ – oslovení je nepovinné (kurz.yaml), statická verze ho nemá. */
-  const osloveni = (pozdrav) => (stav.kurz.osloveni ? `${pozdrav}, <mark>${esc(stav.kurz.osloveni)}</mark>.` : `${pozdrav}.`);
+  const osloveni = (pozdrav) => (stav.kurz.osloveni ? `${pozdrav}, ${esc(stav.kurz.osloveni)}.` : `${pozdrav}.`);
+
+  const pocet = (n, jeden, par, vic) => `${n} ${n === 1 ? jeden : n >= 2 && n <= 4 ? par : vic}`;
+
+  /** Klávesa s číslem modulu. Je to ozdoba: číslo je vždycky i v textu vedle, takže bez kresby nic nechybí. */
+  const klavesa = (m) => `<svg class="klavesa" viewBox="0 0 80 74" aria-hidden="true"><use href="/obrazky/znacka.svg#klavesa"/><text transform="rotate(-9 40 37)" x="39" y="37">M${m.cislo}</text></svg>`;
+
+  /** Hlavní akce, na obrazovce jen jedna. */
+  const hlavniAkce = (text, l) => `<a class="btn btn-primary" href="#/lekce/${l.id}" aria-label="${text}: ${esc(l.nazev)}">${text} ${ik('arrow-right')}</a>`;
+
+  /** Řádek seznamu lekcí nebo modulů: číslo, název, stav a čas. */
+  function radek({ adresa, cislo, nazev, stitek, stav: s, minut, ted }) {
+    return `<li><a href="${adresa}" class="radek${ted ? ' ted' : ''}"><span class="radek-cislo">${cislo}</span><span class="radek-nazev">${esc(nazev)}${stitek ? ` <span class="stitek">${stitek}</span>` : ''}</span>${znackaStavu(s, true)}${minut ? `<span class="radek-cas">${ik('clock')}${Lhub.delka(minut)}</span>` : ''}${ik('chevron-right', 'radek-sipka')}</a></li>`;
+  }
+
+  /** Dílky postupu, jeden za modul nebo lekci. Totéž říká text vedle, proto jsou pro čtečku skryté. */
+  const dilky = (polozky) => `<div class="dilky" aria-hidden="true">${polozky.map(([hotovo, ted]) => `<span${hotovo ? ' class="hotovo"' : ted ? ' class="ted"' : ''}></span>`).join('')}</div>`;
 
   function stranaPrehled() {
     document.title = stav.kurz.nazev;
-    const povinne = povinneLekce();
-    const celkem = povinne.length;
-    const hotovo = povinne.filter((l) => lekceHotova(l.id)).length;
-    const pct = celkem ? Math.round((hotovo / celkem) * 100) : 0;
-    const dalsi = povinne.find((l) => !lekceHotova(l.id));
-    const navicModul = stav.moduly.find((m) => m.nepovinny && m.lekce.length && m.lekce.some((l) => !lekceHotova(l.id)));
-    const navicVeta = navicModul
-      ? `<p class="hero-navic">Navíc tě čeká nepovinný modul <a href="#/lekce/${navicModul.lekce[0].id}">${esc(navicModul.nazev)}</a>.</p>` : '';
-    const zacatek = hotovo === 0;
-    const dalsiModul = dalsi ? stav.moduly.find((m) => m.id === dalsi.modul) : null;
-    const dalsiPoradi = dalsiModul ? dalsiModul.lekce.findIndex((l) => l.id === dalsi.id) + 1 : 0;
+    const stavy = Lhub.stavyObsahu(stav.moduly, stav.postup);
+    const p = Lhub.postupKurzu(stav.moduly, stavy);
+    const lekce = (id) => stav.poradi.find((l) => l.id === id);
+    const l = stavy.dalsi && lekce(stavy.dalsi.lekce);
+    const nepovinne = stav.moduly.some((m) => m.nepovinny && m.lekce.length);
 
-    // Úvodní karta: v hlavní roli je lekce, která čtenáře čeká teď
-    let hero;
-    if (!celkem) {
-      hero = `<section class="hero rv">
-        <p class="pozdrav">${osloveni('Ahoj')}</p>
-        <h1>${esc(stav.kurz.nazev)}</h1>
-        <p>Kurz se právě píše. Osnova modulů je níž, lekce přibývají postupně.</p>
-      </section>`;
-    } else if (dalsi) {
-      const kde = dalsi.typ === 'checkpoint' ? `Čeká tě checkpoint modulu ${dalsi.modulCislo}.` : `${zacatek ? 'Začínáš' : 'Navazuješ'} ${dalsiPoradi}. lekcí modulu ${dalsi.modulCislo}.`;
-      hero = `<section class="hero hero-lekce rv">
-        <div class="hero-hlavni">
-          <p class="pozdrav">${osloveni(zacatek ? 'Ahoj' : 'Vítej zpátky')} ${kde}</p>
-          <h1>${esc(dalsi.nazev)}</h1>
-          <ul class="hero-cile" id="hero-cile" hidden></ul>
-          <div class="btn-row">
-            <a class="btn btn-primary" href="#/lekce/${dalsi.id}">${zacatek ? 'Začít' : 'Pokračovat'} ${ik('arrow-right')}</a>
-            ${dalsi.cas ? `<span class="stitek">${ik('clock')}~${dalsi.cas} min</span>` : ''}
-          </div>
-          ${zacatek && stav.kurz.uvod ? `<p class="hero-uvod">${esc(stav.kurz.uvod)}</p>` : ''}
-        </div>
-        <nav class="modul-mini" aria-label="Lekce modulu ${dalsi.modulCislo}">
-          <span class="modul-mini-hlava">Modul ${dalsi.modulCislo} · ${esc(dalsi.modulNazev)}</span>
-          ${dalsiModul.lekce.map((l) => `<a href="#/lekce/${l.id}" class="${lekceHotova(l.id) ? 'hotovo' : ''}${l.id === dalsi.id ? ' ted' : ''}">${ik(ikonaLekce(l, dalsi.id))}<span>${esc(l.nazev)}</span></a>`).join('')}
-        </nav>
-      </section>`;
+    let karta; // hodnoty jsou hotové HTML, text z kurzu se escapuje už tady
+    if (p.stav === 'bezLekci') {
+      karta = { stitek: osloveni('Ahoj'), nadpis: 'Kurz se právě píše', info: 'Moduly už mají názvy, lekce přibývají postupně.' };
+    } else if (l) {
+      const vyzva = p.stav === 'nezacato' ? 'Začni první lekcí' : l.typ === 'checkpoint' ? 'Zbývá checkpoint modulu' : 'Pokračuj ve čtení';
+      karta = {
+        modul: stav.moduly.find((m) => m.id === stavy.dalsi.modul), stitek: `${osloveni(p.stav === 'nezacato' ? 'Ahoj' : 'Vítej zpátky')} ${vyzva}`, nadpis: esc(l.nazev),
+        info: `M${l.modulCislo} · ${esc(l.modulNazev)}${Number(l.cas) ? ` · ${Lhub.delka(Number(l.cas))}` : ''}`, akce: hlavniAkce(p.stav === 'nezacato' ? 'Začít' : 'Pokračovat', l),
+      };
     } else {
-      hero = `<section class="hero rv">
-        <p class="pozdrav">${osloveni('Gratuluju')}</p>
-        <h1>Kurz máš hotový</h1>
-        <p>Všech ${celkem} lekcí je za tebou. Lekce, poznámky i slovníček tu zůstávají, kdykoli se budeš chtít k něčemu vrátit.</p>
-        ${navicVeta}
-      </section>`;
+      const navic = p.navic && Lhub.postupModulu(p.navic, stavy).dalsi;
+      karta = {
+        modul: p.navic, stitek: osloveni(p.piseSe ? 'Vítej zpátky' : 'Gratuluju'), nadpis: p.piseSe ? 'Zatím máš všechno hotové' : 'Kurz máš hotový',
+        info: navic ? `Navíc je tu nepovinný modul M${p.navic.cislo} · ${esc(p.navic.nazev)}.` : p.piseSe ? 'Další lekce se právě píšou.' : 'Lekce, poznámky i slovníček tu zůstávají, kdykoli se k nim můžeš vrátit.',
+        akce: navic ? hlavniAkce('Otevřít nepovinný modul', navic) : hlavniAkce('Projít kurz znovu', stav.poradi.find((x) => !x.nepovinny)),
+      };
     }
 
-    // Moduly jako zastávky na ose; aktuální modul je rozbalený
-    const trasa = stav.moduly.map((m) => {
-      const s = statistikaModulu(m);
-      const hotovy = s.celkem && s.hotovo === s.celkem;
-      const ted = !!dalsi && dalsi.modul === m.id;
-      const minuty = m.lekce.reduce((sum, l) => sum + (Number(l.cas) || 0), 0);
-      const stitekNepovinny = m.nepovinny ? '<span class="stitek">Nepovinné</span>' : '';
-      const meta = [hotovy ? 'hotovo' : s.hotovo ? `${s.hotovo} / ${s.celkem}` : '', minuty ? delka(minuty) : ''].filter(Boolean).join(' · ');
-      return `<li class="tr-modul${hotovy ? ' hotovy' : ''}${ted ? ' ted' : ''} rv">
-        <details${ted ? ' open' : ''}>
-          <summary>
-            <span class="tr-uzel" aria-hidden="true">${hotovy ? ik('check') : m.cislo}</span>
-            <span class="tr-nazev"><b>${esc(m.nazev)}</b>${stitekNepovinny}<span class="tr-meta">${meta}</span></span>
-            <span class="tr-popis">${esc(m.popis || '')}</span>
-          </summary>
-          <ul class="tr-lekce">
-            ${m.lekce.map((l, i) => `<li style="--i:${i}"><a href="#/lekce/${l.id}" class="${lekceHotova(l.id) ? 'hotovo' : ''}${dalsi && l.id === dalsi.id ? ' ted' : ''}">${ik(ikonaLekce(l, dalsi && dalsi.id))}<span>${esc(l.nazev)}</span>${l.cas ? `<span class="tr-cas">${l.cas} min</span>` : ''}</a></li>`).join('')}
-          </ul>
-        </details>
-      </li>`;
-    }).join('');
-
-    main.innerHTML = `<div class="obsah-sloupec">
-      <div class="oddil-stitek" style="margin-top:0">Přehled</div>
-      ${hero}
-      <div class="oddil-stitek s-postupem"><span>Moduly</span><span class="celkem"><span>${hotovo} / ${celkem} lekcí</span><span class="bar"><span style="width:${pct}%"></span></span><span>${pct} %</span></span></div>
-      <ol class="trasa">${trasa}</ol>
+    main.innerHTML = `<div class="obsah-sloupec prehled">
+      <h1>${esc(stav.kurz.nazev)}</h1>
+      <p class="perex">${esc(stav.kurz.uvod || stav.kurz.podtitul)}</p>
+      ${p.lekci ? `<p class="tlumene">${pocetLekci(p.lekci)}${p.minut ? ` na ${Lhub.delka(p.minut)}` : ''}${p.checkpointu ? ` · ${pocet(p.checkpointu, 'checkpoint', 'checkpointy', 'checkpointů')} navíc` : ''}</p>
+      <section class="postup-kurzu">
+        <div class="radek-nadpisu"><h2>Tvůj postup</h2><span class="tlumene">Hotovo ${p.hotovo} ${Lhub.zCelku(p.moduly.length, nepovinne ? 'povinného modulu' : 'modulu', nepovinne ? 'povinných modulů' : 'modulů')}</span></div>
+        ${dilky(p.moduly.map((id) => [stavy.moduly[id] === 'hotovo', stavy.dalsi && stavy.dalsi.modul === id]))}
+      </section>` : ''}
+      <section class="dalsi-krok">
+        ${karta.modul ? klavesa(karta.modul) : ''}
+        <div class="dalsi-krok-text"><p class="dalsi-krok-stitek">${karta.stitek}</p><h2>${karta.nadpis}</h2><p class="tlumene">${karta.info}</p></div>
+        ${karta.akce || ''}
+      </section>
+      <section class="prehled-moduly">
+        <h2>Moduly</h2>
+        <ol class="radky">${stav.moduly.map((m) => radek({
+          adresa: `#/modul/${m.id}`, cislo: `M${m.cislo}`, nazev: m.nazev, stitek: m.nepovinny ? 'Nepovinné' : '', stav: stavy.moduly[m.id],
+          minut: Lhub.postupModulu(m, stavy).minut, ted: stavy.dalsi && stavy.dalsi.modul === m.id,
+        })).join('')}</ol>
+      </section>
     </div>`;
-
-    if (dalsi) doplnCile(dalsi.id);
   }
 
-  /** Do úvodní karty doplní první tři body z cíle další lekce („Vysvětlíš, proč…“). */
-  async function doplnCile(id) {
-    try {
-      const data = await api('/api/lekce/' + encodeURIComponent(id));
-      const el = $('#hero-cile');
-      if (!el || !data.meta.cil) return;
-      const body = $$('li', new DOMParser().parseFromString(data.meta.cil, 'text/html').body).slice(0, 3);
-      if (!body.length) return;
-      el.innerHTML = body.map((li) => {
-        let t = li.innerHTML.trim().replace(/[,;.]\s*$/, '');
-        t = t.charAt(0).toLocaleUpperCase('cs') + t.slice(1);
-        return `<li>${ik('target')}<span>${t}.</span></li>`;
-      }).join('');
-      el.hidden = false;
-    } catch { /* bez cílů se karta obejde */ }
+  function stranaModul(id) {
+    const m = stav.moduly.find((x) => x.id === id);
+    if (!m) { stranaNenalezena(); return; }
+    document.title = `${m.nazev} – ${stav.kurz.nazev}`;
+    const stavy = Lhub.stavyObsahu(stav.moduly, stav.postup);
+    const p = Lhub.postupModulu(m, stavy);
+    // V nedokončeném modulu vede akce na jeho další lekci, z hotového a prázdného dál v kurzu
+    const vKurzu = stavy.dalsi && stav.poradi.find((l) => l.id === stavy.dalsi.lekce);
+    let akce = '<a class="btn btn-primary" href="#/">Přehled kurzu</a>';
+    if (p.dalsi) akce = hlavniAkce(p.dalsi.typ === 'checkpoint' ? 'Otevřít checkpoint' : p.stav === 'nezacato' ? 'Začít modul' : 'Pokračovat', p.dalsi);
+    else if (vKurzu) akce = hlavniAkce(`${Lhub.postupKurzu(stav.moduly, stavy).stav === 'nezacato' ? 'Začít' : 'Pokračovat'} v M${vKurzu.modulCislo}`, vKurzu);
+
+    main.innerHTML = `<div class="obsah-sloupec modul">
+      <header class="modul-uvod">
+        <p class="modul-stitek">${esc(stav.kurz.nazev)} · <span class="modul-cislo">M${m.cislo}</span>${m.nepovinny ? ' <span class="stitek">Nepovinné</span>' : ''}</p>
+        ${klavesa(m)}
+        <div class="modul-uvod-text"><h1>${esc(m.nazev)}</h1>${m.popis ? `<p class="perex">${esc(m.popis)}</p>` : ''}</div>
+      </header>
+      ${m.lekce.length ? `<section>
+        <div class="radek-nadpisu"><h2>Lekce</h2><span class="tlumene">${pocetLekci(p.lekci)}${p.minut ? ` · ${Lhub.delka(p.minut)}` : ''}${p.checkpointu ? ' + checkpoint' : ''}</span></div>
+        <ol class="radky">${m.lekce.map((l, i) => radek({
+          adresa: `#/lekce/${l.id}`, cislo: l.typ === 'checkpoint' ? ik('flag') : String(i + 1).padStart(2, '0'), nazev: l.nazev, stav: stavy.lekce[l.id],
+          minut: Number(l.cas) || 0, ted: stavy.lekce[l.id] === 'dalsi',
+        })).join('')}</ol>
+      </section>` : ''}
+      <div class="modul-konec"><div class="tlumene">${Lhub.textModulu(p)}${m.lekce.length ? dilky(m.lekce.map((l) => [stavy.lekce[l.id] === 'hotovo', l === p.dalsi && p.stav === 'rozecteno'])) : ''}</div>${akce}</div>
+    </div>`;
   }
 
   // ---------------------------------------------------------------
@@ -736,6 +779,10 @@
       ${m.souvislostiHtml ? `<details class="souvislosti"><summary>Souvislosti a příběh</summary><div class="souvislosti-obsah">${m.souvislostiHtml}</div></details>` : ''}`
       : '';
 
+    // Kresba lekce patří do hlavičky vedle cíle (nebo otázky), ať neodsouvá výklad; lekce bez hlavičky ji má v textu
+    const { kresba, telo } = hlavickaVizualni || m.cil ? Lhub.oddelKresbu(data.html, id) : { kresba: '', telo: data.html };
+    const sKresbou = (obsah) => (kresba ? `<div class="s-kresbou"><div class="s-kresbou-text">${obsah}</div>${kresba}</div>` : obsah);
+
     main.innerHTML = `<article class="obsah-sloupec lekce" data-lekce="${esc(id)}">
       <div class="drobky">
         <span>Modul ${data.modul.cislo} · ${esc(data.modul.nazev)}</span>
@@ -745,9 +792,9 @@
       </div>
       <h1>${esc(m.nazev)}</h1>
       <nav class="filmstrip" id="filmstrip" aria-label="Průběh čtení lekce"></nav>
-      ${hlavickaVizualni}
-      ${!hlavickaVizualni && m.cil ? `<div class="cil-box"><h2>${checkpoint ? 'K čemu checkpoint je' : 'Cíl lekce'}</h2>${m.cil}</div>` : ''}
-      <div class="lekce-telo">${data.html}</div>
+      ${hlavickaVizualni && `<div class="uvod-lekce">${sKresbou(hlavickaVizualni)}</div>`}
+      ${!hlavickaVizualni && m.cil ? `<div class="cil-box">${sKresbou(`<h2>${checkpoint ? 'K čemu checkpoint je' : 'Cíl lekce'}</h2>${m.cil}`)}</div>` : ''}
+      <div class="lekce-telo">${telo}</div>
       ${checkpoint && m.otazky.length ? `<h2 id="sekce-otazky">Otázky na vysvětlení vlastními slovy</h2>
         <p>Odpověz si nahlas nebo písemně do poznámek níže. Pokud kurz procházíš s lektorem, proberete je spolu. Nejde o přesné definice, ale o to, jestli rozumíš <em>souvislostem</em>.</p>
         <ol class="otazky-checkpoint">${m.otazky.map((q, i) => `<li>${q}${m.vzory?.[i] ? `<details class="vzor"><summary>Porovnej se vzorem</summary>${m.vzory[i]}</details>` : ''}</li>`).join('')}</ol>` : ''}
@@ -759,12 +806,12 @@
         <div class="poznamky-stav" id="poznamka-stav"></div>
       </section>
       <nav class="lekce-lista" aria-label="Navigace mezi lekcemi">
-        ${prev ? `<a class="lista-odkaz" href="#/lekce/${prev.id}" title="${esc(prev.nazev)}">${ik('arrow-left')}<span><small>Předchozí</small>${esc(prev.nazev)}</span></a>` : '<span></span>'}
+        ${prev ? `<a class="lista-odkaz" href="#/lekce/${prev.id}" title="${esc(prev.nazev)}" aria-label="Předchozí ${esc(prev.nazev)}">${ik('arrow-left')}<span><small>Předchozí</small>${esc(prev.nazev)}</span></a>` : '<span></span>'}
         <div class="lista-prubeh" id="lista-prubeh" hidden><span class="bar"><span id="lista-bar"></span></span><span id="lista-text"></span></div>
         ${lekceHotova(id)
           ? `<button class="btn btn-maly lista-hotovo hotova" id="btn-hotovo" data-hotovo="0" title="Hotovo ${datum(stav.postup.lekce[id].datum)} – kliknutím vrátíš mezi nedokončené">${ik('check')}Hotová</button>`
           : `<button class="btn btn-maly lista-hotovo" id="btn-hotovo" data-hotovo="1" title="${checkpoint ? 'Checkpoint mám za sebou' : 'Lekci i kvíz mám za sebou'}">${ik('check')}Hotovo</button>`}
-        ${next ? `<a class="lista-odkaz dalsi" href="#/lekce/${next.id}" title="${esc(next.nazev)}"><span><small>Další</small>${esc(next.nazev)}</span>${ik('arrow-right')}</a>` : '<span></span>'}
+        ${next ? `<a class="lista-odkaz dalsi" href="#/lekce/${next.id}" title="${esc(next.nazev)}" aria-label="Další ${esc(next.nazev)}"><span><small>Další</small>${esc(next.nazev)}</span>${ik('arrow-right')}</a>` : '<span></span>'}
       </nav>
     </article>`;
 
@@ -784,6 +831,7 @@
     const tlacitkoHotovo = $('#btn-hotovo');
     const uloz = async (hotovo) => {
       stav.postup = await api('/api/postup/lekce/' + id, { method: 'POST', body: { hotovo } });
+      renderOsnova();
       if (hotovo) {
         toast(next ? 'Lekce je hotová. Pokračuješ další.' : 'Lekce je hotová.');
         if (next) { location.hash = '#/lekce/' + next.id; return; }
@@ -1006,6 +1054,7 @@
     polozky.forEach(({ box }) => box.addEventListener('change', async () => {
       const zaskrtnuto = polozky.filter((p) => p.box.checked).map((p) => p.klic);
       Lhub.ulozSebehodnoceni(stav.postup, id, zaskrtnuto);
+      renderOsnova();
       try {
         await api('/api/postup/sebehodnoceni/' + id, { method: 'POST', body: { zaskrtnuto } });
         hlaska.textContent = '';
@@ -1029,7 +1078,9 @@
           st.textContent = 'Uloženo ✓';
         } catch (e) {
           st.textContent = 'Nepodařilo se uložit: ' + e.message;
+          return;
         }
+        renderOsnova();
       }, 700);
     });
   }
@@ -1080,7 +1131,7 @@
     const obecne = Lhub.neoznacovanePojmy(stav.kurz.obecne_pojmy, aktualniLekce);
     const videno = new Set(data.platne.map((p) => p.t)
       .filter((t) => obecne.has(t.pojem.toLowerCase()) && t.lekce !== aktualniLekce).map((t) => t.pojem));
-    const oblasti = $$('.cil-box, .lekce-telo, .kviz, .otazky-checkpoint', root);
+    const oblasti = $$('.cil-box, .uvod-lekce figcaption, .lekce-telo, .kviz, .otazky-checkpoint', root);
     for (const oblast of oblasti) {
       const walker = document.createTreeWalker(oblast, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, {
         acceptNode(n) {
@@ -1307,9 +1358,9 @@
     return `<section class="kviz" id="kviz">
       <h2 class="nadpis-ikona">${ik('circle-help')}Kvíz: ověř si pochopení</h2>
       <p>Po kliknutí na odpověď se hned dozvíš, jestli je správná, a <em>proč</em>.${k ? ` <br><small style="color:var(--muted)">Minule: ${k.posledni.spravne} / ${k.posledni.celkem} (pokusů: ${k.pokusy})</small>` : ''}</p>
-      ${kviz.map((q, i) => `<div class="kviz-otazka" data-q="${i}">
-        <div class="kviz-otazka-text">${i + 1}. ${q.otazka.replace(/^<p>/, '<p style="display:inline">')}</div>
-        <div class="kviz-pokyn">${viceOdpovedi(q) ? 'Vyber všechny správné odpovědi a dej Zkontrolovat.' : 'Vyber jednu odpověď.'}</div>
+      ${kviz.map((q, i) => `<div class="kviz-otazka" data-q="${i}" tabindex="-1" role="group" aria-labelledby="kviz-text-${i}" aria-describedby="kviz-pokyn-${i}">
+        <div class="kviz-otazka-text" id="kviz-text-${i}">${i + 1}. ${q.otazka.replace(/^<p>/, '<p style="display:inline">')}</div>
+        <div class="kviz-pokyn" id="kviz-pokyn-${i}">${viceOdpovedi(q) ? 'Vyber všechny správné odpovědi a dej Zkontrolovat.' : 'Vyber jednu odpověď.<span class="sr"> Šipkami procházíš možnosti, mezerníkem vybíráš.</span>'}</div>
         ${Lhub.poradiMoznosti(q.moznosti.length, id + q.otazka).map((j) => [q.moznosti[j], j]).map(([o, j]) => `<label class="kviz-moznost" data-i="${j}">
           <input type="${viceOdpovedi(q) ? 'checkbox' : 'radio'}" name="q${i}" value="${j}">
           <div class="moznost-text">${o.text}</div>
@@ -1344,7 +1395,10 @@
         else if (!vybrano && o.spravne) { label.classList.add('vynechane'); ok = false; }
       });
       box.classList.add('vyhodnoceno');
+      // Vypnutá volba by fokus ztratila, proto ho převezme celá otázka
+      const melFokus = box.contains(document.activeElement);
       inputs.forEach((x) => { x.disabled = true; });
+      if (melFokus) box.focus({ preventScroll: true });
       const btn = $('.kviz-zkontrolovat', box);
       if (btn) btn.hidden = true;
       vysledky.set(i, ok);
@@ -1370,6 +1424,7 @@
       try {
         stav.postup = await api('/api/postup/kviz/' + id, { method: 'POST', body: { spravne, celkem } });
       } catch { /* neuložení kvízu nevadí */ }
+      renderOsnova();
     }
 
     kviz.forEach((q, i) => {
@@ -1378,7 +1433,19 @@
         $('.kviz-zkontrolovat', box).addEventListener('click', () => vyhodnot(i));
         box.addEventListener('change', () => { $('.kviz-hlaska', box).textContent = ''; });
       }
-      else $$('input', box).forEach((x) => x.addEventListener('change', () => vyhodnot(i)));
+      else {
+        const volby = $$('input', box);
+        volby.forEach((x, j) => {
+          x.addEventListener('change', () => vyhodnot(i));
+          // Šipka by volbu rovnou vybrala, a tím vyhodnotila. Jen posune fokus, vybírá mezerník.
+          x.addEventListener('keydown', (e) => {
+            const cil = Lhub.moznostPoSipce(e.key, j, volby.length);
+            if (cil === null || e.ctrlKey || e.altKey || e.metaKey) return;
+            e.preventDefault();
+            volby[cil].focus();
+          });
+        });
+      }
     });
 
     const znovu = () => {
@@ -1390,6 +1457,7 @@
       $$('.kviz-zkontrolovat', sekce).forEach((b) => { b.hidden = false; });
       $('#kviz-vysledek').textContent = '';
       $('#kviz-znovu').hidden = true;
+      $('.kviz-otazka', sekce).focus({ preventScroll: true }); // tlačítko zmizelo, fokus by se ztratil
       sekce.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
     };
     $('#kviz-znovu').addEventListener('click', (e) => zeptejSe(e.currentTarget, 'Opravdu smazat odpovědi a začít znovu?', znovu));
@@ -1490,7 +1558,7 @@
     </div>`;
     $('#btn-osnova').addEventListener('click', (e) => {
       nastavMenu(true, e.currentTarget); // na širokém displeji je osnova vidět pořád
-      $('#osnova summary')?.focus();
+      $('#osnova a')?.focus();
     });
   }
 
@@ -1536,7 +1604,7 @@
   // Rozcestník (adresa /)
   // ---------------------------------------------------------------
   function pocetLekci(n) {
-    return `${n} ${n >= 2 && n <= 4 ? 'lekce' : n === 1 ? 'lekce' : 'lekcí'}`;
+    return pocet(n, 'lekce', 'lekce', 'lekcí');
   }
 
   function doba(minut) {
@@ -1621,7 +1689,7 @@
       main.innerHTML = `<div class="obsah-sloupec"><h1>Učebnici se nepodařilo načíst</h1><p>${esc(e.message)}</p></div>`;
       return;
     }
-    if (stav.doplnekKlient && !STATICKY) await nactiKlientaDoplnku(stav.doplnekKlient);
+    if (stav.doplnekKlient) await nactiKlientaDoplnku(stav.doplnekKlient);
     document.title = stav.kurz.nazev;
     $('#drobek-kurz').textContent = stav.kurz.nazev;
     renderOdkazyKurzu();

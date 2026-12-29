@@ -1,0 +1,38 @@
+<svg viewBox="0 0 480 360" fill="none" role="img" aria-label="Oranžový kurzor předává bílému kurzoru štafetový kolík s fajfkou.">
+  <defs>
+    <pattern id="playwright-m12-l02-body" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.7" fill="var(--kresba-tecky)"/></pattern>
+    <pattern id="playwright-m12-l02-rastr" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.45" fill="var(--kresba-stin)"/></pattern>
+  </defs>
+  <path d="M47 132H91V88H179V44H377V88H442V220H398V264H288V308H112V264H47Z" fill="url(#playwright-m12-l02-body)"/>
+  <path transform="translate(82 123)" fill="var(--accent)" d="M0-23Q2-2 19 0Q2 3 0 23Q-3 3-19 0Q-3-3 0-23Z"/>
+  <path transform="translate(405 257) scale(1.12)" fill="var(--kresba-oranzova)" d="M0-23Q2-2 19 0Q2 3 0 23Q-3 3-19 0Q-3-3 0-23Z"/>
+  <g transform="translate(240 178) rotate(-13)">
+    <path d="M-167 8H184Q208 8 208 51T184 94H-167Q-191 94-191 51T-167 8Z" fill="url(#playwright-m12-l02-rastr)"/>
+    <g stroke="var(--klavesa-obrys)" stroke-width="4.5" stroke-linejoin="round">
+      <path fill="var(--klavesa-bok)" d="M-174-48H174C203-48 203 48 174 48H-174C-203 48-203-48-174-48Z"/>
+      <path fill="var(--klavesa)" d="M-174-48H174L160 25H-191C-199-5-193-48-174-48Z"/>
+      <path fill="var(--kresba-hrana)" d="M174-48C203-48 203 48 174 48S145-48 174-48Z"/>
+      <path fill="var(--kresba-papir)" d="M-160-48H-138C-167-48-167 48-138 48H-160C-189 48-189-48-160-48Z"/>
+      <path fill="var(--kresba-papir)" d="M138-48H160C131-48 131 48 160 48H138C109 48 109-48 138-48Z"/>
+    </g>
+    <g stroke="var(--kresba-lesk)" stroke-width="4" stroke-linecap="round">
+      <path d="M-188-16Q-186-29-181-33M-131-37H119"/>
+      <path d="M171-30Q181-40 185-11"/>
+    </g>
+    <path d="M-143 35H119" stroke="var(--klavesa)" stroke-width="4" stroke-linecap="round"/>
+    <path d="M-36-10-12 8 36-26" stroke="var(--klavesa-pismo)" stroke-width="14" stroke-linejoin="round" stroke-linecap="round"/>
+    <g stroke="var(--klavesa-obrys)" stroke-width="4" stroke-linejoin="round">
+      <g transform="translate(-94 12) rotate(52)">
+        <path fill="var(--klavesa-obrys)" transform="translate(3 6)" d="M0 0 99 53 60 62 82 109 57 121 35 73 7 102Z"/>
+        <path fill="var(--kresba-oranzova)" d="M0 0 99 53 60 62 82 109 57 121 35 73 7 102Z"/>
+        <path d="M12 19 75 52" stroke="var(--kresba-papir)" opacity=".72" stroke-linecap="round"/>
+      </g>
+      <g transform="translate(91 -12) rotate(-128)">
+        <path fill="var(--klavesa-obrys)" transform="translate(3 6)" d="M0 0 99 53 60 62 82 109 57 121 35 73 7 102Z"/>
+        <path fill="var(--kresba-papir)" d="M0 0 99 53 60 62 82 109 57 121 35 73 7 102Z"/>
+        <path d="M12 19 75 52" stroke="var(--klavesa-pismo)" opacity=".72" stroke-linecap="round"/>
+      </g>
+    </g>
+    <path d="M-112-5l-8-10M-94-9l-3-15M-75-5l10-13M104 3l6 8M88 8l1 11M72 4l-9 12" stroke="var(--kresba-jiskra)" stroke-width="5.5" stroke-linecap="round"/>
+  </g>
+</svg>

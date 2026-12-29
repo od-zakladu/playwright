@@ -208,6 +208,8 @@ cviceni:
     reseni: false
 ---
 
+{{grafika m14-l01-kresba | Než napíšeš první test, načrtni si plán. U košíku třeba vyznač, jak ověříš celkovou cenu s dopravou.}}
+
 Tohle je poslední modul. Žádné nové API v něm není: dostaneš zadání v podobě ticketu
 a postavíš regresní sadu od plánu po CI. Nová je jen míra samostatnosti, protože co ověřit,
 v jakém pořadí a jak, rozhoduješ ty.

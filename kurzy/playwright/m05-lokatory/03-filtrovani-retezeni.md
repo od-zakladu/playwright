@@ -165,6 +165,8 @@ cviceni:
     bug: razeni-ceny
 ---
 
+{{grafika m05-l03-kresba | Když karty v katalogu vyfiltruješ podle textu „Bug Mug“, z osmi ti zůstane jediná – ta s hrnkem.}}
+
 Katalog má osm karet a v každé odkaz „Detail“ a tlačítko „Do košíku“. Odkaz „Produkty“ je v
 navigaci i v patičce. V této lekci se naučíš mířit na jeden prvek mezi podobnými a pracovat s
 celým seznamem najednou. Na konci napíšeš test, který ověří řazení podle ceny na všech osmi

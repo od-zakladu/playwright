@@ -166,6 +166,8 @@ cviceni:
     bez_preskocenych: true
 ---
 
+{{grafika m09-l01-kresba | Jeden vypínač místo deseti drátů. Když přihlašovací kroky soustředíš do jedné třídy, změnu popisku pole opravíš na jednom místě.}}
+
 Po modulech 3 až 8 umíš napsat test, který je stabilní, něco opravdu ověřuje a dá se odladit.
 Tenhle modul řeší, co se s takovými testy stane, když jich přibude. Začíná u opakovaných kroků
 v testech, které už v projektu máš, a pokračuje stavebním kamenem, na kterém se v Playwrightu

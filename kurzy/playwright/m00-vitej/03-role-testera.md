@@ -150,6 +150,8 @@ kviz:
           Ne. Průchod napodruhé jen ukazuje, že výsledek kolísá. Proč, to z něj nevyčteš.
 ---
 
+{{grafika m00-l03-kresba | Odlož razítko s fajfkou a vezmi si lupu. Co ti zelený výsledek testu opravdu dokazuje?}}
+
 Víš už, proč a kdy automatizovat. Teď jde o to, kdo to bude dělat: co z manuálního
 testování použiješ dál, co je nové a jak může práce vypadat. Druhá polovina lekce představí
 Playwright, nástroj, na kterém celý kurz stojí.

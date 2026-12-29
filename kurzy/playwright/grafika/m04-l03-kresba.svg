@@ -1,0 +1,51 @@
+<svg viewBox="0 0 480 380" fill="none" role="img" aria-label="Do násypky oranžového mlýnku s klikou padá cenovka s částkou 999 Kč a z otvoru dole vyjíždí cenovka s částkou 1 098 Kč.">
+  <defs>
+    <pattern id="playwright-m04-l03-body" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.7" fill="var(--kresba-tecky)"/></pattern>
+    <pattern id="playwright-m04-l03-rastr" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.45" fill="var(--kresba-stin)"/></pattern>
+  </defs>
+  <path d="M21 133H65V67H131V23H329V67H417V111H461V243H395V331H329V353H131V309H65V265H21Z" fill="url(#playwright-m04-l03-body)"/>
+  <path transform="translate(51 135)" fill="var(--accent)" d="M0-23Q2-2 19 0Q2 3 0 23Q-3 3-19 0Q-3-3 0-23Z"/>
+  <g transform="translate(226 188) rotate(-13)" stroke="var(--klavesa-obrys)" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M-166 45Q-166 23-144 23H125Q150 23 155 47L174 104Q180 130 153 130H-99Q-117 130-128 120L-160 85Q-167 76-166 45Z" fill="url(#playwright-m04-l03-rastr)" stroke="none"/>
+    <path d="M-158-27Q-158-43-139-43H75Q87-43 97-36L120-20Q127-15 127-3V82Q127 105 104 105H-101Q-117 105-126 98L-151 78Q-158 72-158 58Z" fill="var(--klavesa-bok)"/>
+    <path d="M-158-27Q-158-43-139-43H75Q87-43 97-36L120-20L-106-1L-122 5Z" fill="var(--kresba-hrana)"/>
+    <path d="M-119 3Q-119-20-96-20H104Q127-20 127 3V82Q127 105 104 105H-96Q-119 105-119 82Z" fill="var(--klavesa)"/>
+    <path d="M-108 12V4Q-108-9-94-9H102Q115-9 116 4" stroke="var(--kresba-lesk)" stroke-width="4"/>
+    <path d="M-146-5V44" stroke="var(--klavesa)" stroke-width="4"/>
+    <path d="M-60-55H24V-31C24-14-60-14-60-31Z" fill="var(--kresba-ledova-bok)"/>
+    <path d="M-125-94H89L38-46C24-33-60-33-74-46Z" fill="var(--kresba-ledova)"/>
+    <path d="M-125-94H-86L-50-40Q-68-40-74-46Z" fill="var(--kresba-ledova-bok)" stroke="none"/>
+    <path d="M-125-94H89L38-46C24-33-60-33-74-46Z" fill="none"/>
+    <path d="M-125-94C-125-130 89-130 89-94S-125-58-125-94Z" fill="var(--kresba-papir)"/>
+    <path d="M-110-94C-110-116 74-116 74-94S-110-72-110-94Z" fill="var(--klavesa-pismo)"/>
+    <path d="M-55-64Q-19-58 24-64" stroke="var(--kresba-papir)" stroke-width="4"/>
+    <path d="M-69 69H77Q87 69 87 79T77 89H-69Q-79 89-79 79T-69 69Z" fill="var(--klavesa-pismo)"/>
+    <path d="M-16 20A30 30 0 1 0 44 20A30 30 0 1 0-16 20Z" fill="var(--klavesa-obrys)" transform="translate(3 6)"/>
+    <path d="M-16 20A30 30 0 1 0 44 20A30 30 0 1 0-16 20Z" fill="var(--kresba-ledova-bok)"/>
+    <path d="M14 9H123Q131 9 135 2L166-50L185-39L151 19Q144 31 130 31H14Q3 31 3 20T14 9Z" fill="var(--klavesa-obrys)" transform="translate(3 6)"/>
+    <path d="M14 9H123Q131 9 135 2L166-50L185-39L151 19Q144 31 130 31H14Q3 31 3 20T14 9Z" fill="var(--kresba-ledova)"/>
+    <path d="M39 17H123" stroke="var(--kresba-papir)" stroke-width="4"/>
+    <circle cx="14" cy="20" r="15" fill="var(--kresba-papir)"/>
+    <path d="M7 25 21 15" stroke-width="4"/>
+    <path d="M158-58Q161-71 177-68L217-57Q233-52 229-35T206-21L166-32Q151-36 158-58Z" fill="var(--klavesa-obrys)" transform="translate(3 6)"/>
+    <path d="M158-58Q161-71 177-68L217-57Q233-52 229-35T206-21L166-32Q151-36 158-58Z" fill="var(--kresba-oranzova)"/>
+    <path d="M171-59 212-48" stroke="var(--kresba-papir)" stroke-width="4"/>
+    <path d="M-40 20H-58M-33 6-45-1M-34 40-48 53" stroke="var(--kresba-jiskra)" stroke-width="5"/>
+  </g>
+  <g stroke="var(--klavesa-obrys)" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round">
+    <g transform="translate(104 8) rotate(12)">
+      <path d="M0 0H134L166 36L134 72H12Q0 72 0 60Z" fill="var(--klavesa-obrys)" transform="translate(3 6)"/>
+      <path d="M0 0H134L166 36L134 72H12Q0 72 0 60Z" fill="var(--kresba-papir)"/>
+      <circle cx="140" cy="36" r="6" fill="var(--kresba-hrana)"/>
+      <text x="66" y="47" text-anchor="middle" fill="var(--klavesa-pismo)" stroke="none" font-family="var(--f-display)" font-weight="800" font-size="31" letter-spacing="-1">999 Kč</text>
+    </g>
+    <g transform="translate(179 278) rotate(-10)">
+      <path d="M0 0H134L166 36L134 72H12Q0 72 0 60Z" fill="var(--klavesa-obrys)" transform="translate(3 6)"/>
+      <path d="M0 0H134L166 36L134 72H12Q0 72 0 60Z" fill="var(--kresba-hrana)"/>
+      <circle cx="140" cy="36" r="6" fill="var(--kresba-papir)"/>
+      <text x="66" y="47" text-anchor="middle" fill="var(--klavesa-pismo)" stroke="none" font-family="var(--f-display)" font-weight="800" font-size="31" letter-spacing="-1">1 098 Kč</text>
+    </g>
+  </g>
+  <path d="M156 284 139 277M157 299 143 303" stroke="var(--kresba-jiskra)" stroke-width="5" stroke-linecap="round"/>
+  <path transform="translate(389 298) scale(1.15)" fill="var(--kresba-oranzova)" d="M0-23Q2-2 19 0Q2 3 0 23Q-3 3-19 0Q-3-3 0-23Z"/>
+</svg>

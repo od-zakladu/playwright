@@ -151,6 +151,8 @@ cviceni:
     bug: vyhledavani-velikost-pismen
 ---
 
+{{grafika m05-l02-kresba | S `getByRole` hledáš tlačítko podle role. Volbou `name` hledání zúžíš na tlačítka, která mají v přístupném jménu „Koupit“.}}
+
 Z [lekce 1](#/lekce/m05-l01/hierarchie-lokatoru) víš, v jakém pořadí o lokátorech přemýšlet. Teď přijdou detaily:
 jak přesně se porovnává jméno, které volby `getByRole` nabízí a kdy sáhnout po jiném
 `getBy…`. Na konci napíšeš testy filtrů katalogu, které chytí chybu ve vyhledávání.

@@ -22,7 +22,7 @@ otazky:
   - "Z manuální regresní sady se 200 test casy máš vybrat prvních 20 k automatizaci. Jak budeš postupovat, podle čeho a v jakém pořadí?"
 vzory:
   - |
-    U každého očekávaného výsledku rozhodni, jestli dokládá chování z test casu, nebo jen dočasný či vzhledový detail. U důkazu registrace odliš, co aplikace tvrdí, od toho, co jde skutečně udělat s novým účtem. V druhé části by neměly chybět tag, anotace a filtrování podle názvu nebo tagu.
+    Hláška „Registrace úspěšná!“ do testu patří, je to hlavní viditelný výsledek; barva a toast ne. Vzhled patří člověku nebo vizuálnímu testu a toast po 3 sekundách zmizí a jen opakuje, co stránka ukazuje trvale. Silný důkaz je přihlášení novým účtem: domovská stránka, pozdrav se jménem a tlačítko „Odhlásit“. Test, který skončí u hlášky, by nechytil aplikaci, která úspěch ohlásí a účet neuloží. Do sady ho zařadí `{ tag: '@smoke' }` a na test case naváže anotace `{ type: 'TC', description: 'TC-REG-01' }`. Jen tuhle sadu spustí `npx playwright test --grep "@smoke"`.
   - |
     Po prvním selhání test skončí, další kroky se neověří a z reportu nepoznáš, co z toho je rozbité. Pět asercí nevadí, když všechny ověřují jedno chování. Pomůcka: vedlo by selhání různých asercí na bug reporty o nesouvisejících funkcích? Pak jde o víc testů.
   - |
@@ -34,13 +34,13 @@ vzory:
   - |
     Smyčka `for` kolem `test()` běží při načtení souboru a zaregistruje pro každý řádek samostatný test. `forEach(async …)` uvnitř testu na Promise nečeká, takže test může skončit zelený dřív, než se cokoli ověří, nebo spadnout s `Test ended.`. `for...of` s `await` by čekal, ale pořád jde o jeden test s jedním výsledkem.
   - |
-    Zaměř se na třídy ekvivalence: v čem se dotazy mohou lišit vzhledem ke specifikaci hledání a které by dopadly jinak, kdyby se aplikace v tom bodě chovala špatně. Vhodnost zástupce posoudíš porovnáním s texty produktů. U dat odděl, co test jen čte, od toho, co na serveru zakládá.
+    U dotazů se zaměř na třídy ekvivalence: které by dopadly jinak, kdyby se hledání v tom bodě chovalo špatně. Dotaz `bug` najde Bug Mug i s chybou, protože malými písmeny stojí v popisu produktu, a to poznáš už z textů produktů. Tabulka patří do samostatného modulu, aby se data měnila na jednom místě a test zůstal čitelný. V každém běhu jiné musí být to, co test na serveru zakládá, třeba jméno nového účtu; dotazy jen čtou. Volbu svých dotazů porovnej s komentáři ve vzorovém řešení `kurzy/playwright/reseni/m07/data/vyhledavani.ts`.
   - |
-    Zaměř se na to, jestli ta podmínka platí už ve chvíli kliknutí a jak dlouho na ni web-first aserce čeká. Dobré pořadí začíná tím, co se bez odpovědi aplikace objevit nemůže, a u dalších asercí umíš říct, proč teprve potom něco dokládají.
+    Ve chvíli kliknutí je test na přihlašovací stránce, takže podmínka platí hned a aserce na nic nečeká. S bugem server přihlášení přijme, ale adresa se změní až asi o sekundu později, kdy už je test zelený. První proto patří aserce na hlášku „Neplatné přihlašovací údaje“: ta se bez odpovědi serveru objevit nemůže a s bugem se neobjeví vůbec, takže test spadne. Teprve po ní má smysl ověřit, že adresa zůstala stejná a že domovská stránka ukazuje odkaz „Přihlásit“ a ne tlačítko „Odhlásit“.
   - |
     Hranici přesně 1 000 Kč z ceníku nesložíš, takže záměnu `>` za `>=` UI test nezachytí; ověří ji unit test výpočtu nebo testovací data s jinou cenou. Neplatný e-mail stránka neodešle, takže serverová kontrola se vůbec nespustí; tu ověří test přes API (M10).
   - |
-    Vyber anti-patterny, které umíš vysvětlit na konkrétním řádku testu. U každého popiš, co Playwright v tu chvíli doopravdy udělá (čeká, nebo nečeká, chybu vyhodí, nebo spolkne) a jaký výsledek pak test ohlásí. Samotné „je to špatná praxe“ jako odpověď nestačí.
+    Tři příklady z katalogu. Podmínka `if (await locator.isVisible())` nečeká: když hláška v tu chvíli na stránce není, aserce uvnitř se přeskočí a test projde. `try/catch` kolem aserce zachytí její chybu, takže se o ní test nedozví a skončí zeleně. `test.only` spustí jen označené testy a souhrn `1 passed` vypadá zdravě, i když zbytek sady neběžel. U jiných anti-patternů si zkontroluj, že umíš stejně říct, co Playwright udělá a jaký výsledek ohlásí.
   - |
     `isVisible()` nečeká a vrátí stav v okamžiku dotazu. Aserce uvnitř proběhne, jen když už hláška na stránce je, a to záleží na načasování. Když se hláška neukáže nikdy, test projde pokaždé, takže ze zeleného běhu o hlášce nevíš nic.
   - |
@@ -76,7 +76,7 @@ flowchart TD
   nezměněný stav. U každého testu se ptej, co by se muselo pokazit, aby spadl.
 
 Na rozhodnutí z tohohle modulu navážou pozdější: sdílenou přípravu převezmou
-[fixtures](#/lekce/m09-l03/co-fixture-dela), sdílené přihlášení [hybridní testy](#/lekce/m10-l02/hybridni-test), review testů
+[fixtures](#/lekce/m09-l03/co-fixture-dela), sdílené přihlášení [`storageState`](#/lekce/m10-l04/storagestate-prihlaseni-ulozene-stranou), review testů
 [týmová praxe](#/lekce/m12-l02/code-review-testu) a výběr podle rizika [závěrečný projekt](#/lekce/m14-l01/testovaci-plan).
 
 ## Sebehodnocení

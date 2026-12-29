@@ -146,5 +146,6 @@ await expect(lokator).toHaveValue('tester');
 await expect(lokator).toHaveCount(8);
 await expect(lokator).toBeChecked();
 await expect(lokator).toBeEnabled();
+await expect(lokator).toBeFocused();             // kurzor je v tomto poli (ukázala M7)
 await expect(lokator).not.toBeVisible();
 ```

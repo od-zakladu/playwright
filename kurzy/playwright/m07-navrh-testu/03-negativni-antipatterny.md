@@ -161,6 +161,8 @@ cviceni:
     bug: login-bez-hlasky
 ---
 
+{{grafika m07-l03-kresba | Špatný klíč nepasuje, zámek zůstane zavřený a test projde. U přihlášení nejdřív ověř chybovou hlášku, teprve pak nezměněnou adresu a to, že uživatel zůstal odhlášený.}}
+
 Dosavadní testy hlavně ověřovaly, že aplikace udělá, co má. Tahle lekce přidává scénáře, ve
 kterých má odmítnout, převádí hraniční hodnoty do testovacích dat a prochází chyby, kvůli
 kterým bývá test zelený nad rozbitou aplikací.
@@ -342,6 +344,17 @@ dokazuje, že server odpověděl, a kontrola adresy má smysl.
 Třetí bod ověřuj tam, kde se projeví. Přihlašovací stránka stav přihlášení neukazuje, domovská
 ano: přejdi na `/`, počkej na odkaz „Přihlásit“ a teprve pak ověř, že tlačítko „Odhlásit“ je
 skryté.
+
+K odmítnutí může patřit i to, kam aplikace přesune kurzor: přihlášení po odeslání nevyplněného
+formuláře zaměří první chybné pole. Že má prvek fokus, ověří web-first aserce `toBeFocused()`:
+
+```ts
+await page.getByLabel('Uživatelské jméno').fill('tester'); // heslo zůstane prázdné
+await page.getByRole('button', { name: 'Přihlásit se' }).click();
+
+await expect(page.getByText('Vyplňte heslo')).toBeVisible();
+await expect(page.getByLabel('Heslo')).toBeFocused();
+```
 
 ## Anti-patterny
 
@@ -540,8 +553,9 @@ s názvem anti-patternu a důvodem a potom testy přepiš. Nálezů je přes des
 - [Playwright: test.only](https://playwright.dev/docs/api/class-test#test-only) a
   [TestConfig.forbidOnly](https://playwright.dev/docs/api/class-testconfig#test-config-forbid-only)
   – vybrané testy a pojistka proti nim (stav k prosinci 2026).
-- [Playwright: Soft assertions](https://playwright.dev/docs/test-assertions#soft-assertions) –
-  pokračování po selhání, které test nezatají (stav k prosinci 2026).
+- [Playwright: Soft assertions](https://playwright.dev/docs/test-assertions#soft-assertions) a
+  [toBeFocused](https://playwright.dev/docs/api/class-locatorassertions#locator-assertions-to-be-focused) –
+  pokračování po selhání, které test nezatají, a aserce na fokus (stav k prosinci 2026).
 - [MDN: try...catch](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/try...catch)
   – kam se běh přesune po chybě (stav k prosinci 2026).
 :::

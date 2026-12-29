@@ -125,6 +125,8 @@ cviceni:
     bug: skryta-m13-2
 ---
 
+{{grafika m13-l04-kresba | Když si s týmem sepíšeš pravidla pro AI, můžeš se na ně při review testu odvolat.}}
+
 Předchozí lekce učily, jak se test dá oklamat a jak to poznat. Tahle lekce z toho dělá
 dohodu týmu: co se kontroluje při review, jak se měří spolehlivost sady, co se smí vyřadit
 a jak se k tomu staví AI.
