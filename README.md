@@ -9,14 +9,15 @@ Programovat umět nemusíš. Návod je pro Windows 11 a PowerShell.
 
 Autor: Tomáš Rambousek
 
-## 1. Nainstaluj Node.js, Git a VS Code
+## 1. Nainstaluj Node.js, Git, GitHub CLI a VS Code
 
-Potřebuješ tři programy: **Node.js** (spouští kurz i testy, je v něm i npm), **Git** (stáhne projekt)
-a **Visual Studio Code** (v něm budeš psát testy a pouštět příkazy). Otevři PowerShell z nabídky Start a spusť:
+Potřebuješ čtyři programy: **Node.js** (spouští kurz i testy, je v něm i npm), **Git** (stáhne projekt),
+**GitHub CLI** (příkaz `gh`, založí ti repozitář) a **Visual Studio Code** (v něm budeš psát testy a pouštět příkazy). Otevři PowerShell z nabídky Start a spusť:
 
 ```powershell
 winget install --id OpenJS.NodeJS.LTS -e --source winget
 winget install --id Git.Git -e --source winget
+winget install --id GitHub.cli -e --source winget
 winget install --id Microsoft.VisualStudioCode -e --source winget
 ```
 
@@ -24,15 +25,16 @@ Když se `winget` zeptá na souhlas s podmínkami, odpověz `Y`. Když Windows p
 Program, který už máš, se znovu instalovat nemusí.
 
 Nefunguje ti `winget`? Stáhni instalátory ručně a nech v nich výchozí volby:
-[Node.js](https://nodejs.org/en/download) (verze **LTS**), [Git](https://git-scm.com/downloads/win)
-a [Visual Studio Code](https://code.visualstudio.com/).
+[Node.js](https://nodejs.org/en/download) (verze **LTS**), [Git](https://git-scm.com/downloads/win),
+[GitHub CLI](https://cli.github.com/) a [Visual Studio Code](https://code.visualstudio.com/).
 
-Okno PowerShellu zavři a otevři nové, jinak nové programy nenajde. Ověř, že všechny tři příkazy odpoví číslem verze:
+Okno PowerShellu zavři a otevři nové, jinak nové programy nenajde. Ověř, že všechny čtyři příkazy odpoví číslem verze:
 
 ```powershell
 node --version
 npm --version
 git --version
+gh --version
 ```
 
 Pokud `npm` skončí hláškou `running scripts is disabled on this system`, Windows zakazují spouštět
@@ -45,28 +47,31 @@ Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
 
 Na firemním počítači to může řídit správce.
 
-## 2. Vytvoř si vlastní repozitář
+## 2. Přihlas se ke GitHubu
 
-Potřebuješ účet na [GitHubu](https://github.com/signup).
+Potřebuješ účet na [GitHubu](https://github.com/signup). Pak spusť:
 
-1. Na stránce [šablony kurzu](https://github.com/od-zakladu/playwright) klikni na **Use this template** a **Create a new repository**.
-2. Vyplň název, třeba `playwright-kurz`, a zvol viditelnost **Private**.
-3. Potvrď tlačítkem **Create repository**.
+```powershell
+gh auth login --web --git-protocol https
+```
 
-Vznikne repozitář pod tvým účtem. Šablonu tím nijak neměníš.
+Na dotaz `Authenticate Git with your GitHub credentials?` odpověz `Y`. Příkaz ukáže jednorázový kód:
+zkopíruj ho, stiskni Enter a vlož ho na stránce, která se otevře v prohlížeči.
 
-## 3. Stáhni ho k sobě
+## 3. Vytvoř si vlastní repozitář a stáhni ho
 
-Na stránce **svého** repozitáře klikni na **Code** a zkopíruj adresu HTTPS. V PowerShellu přejdi do
-složky, kde chceš projekt mít, a naklonuj ho (`<uzivatel>` a `<repozitar>` nahraď svými):
+Kurz je na GitHubu jako šablona. Druhý příkaz z ní vytvoří tvůj privátní repozitář `playwright-kurz`
+a stáhne ho do stejnojmenné složky. Šablonu tím nijak neměníš.
 
 ```powershell
 cd ~
-git clone https://github.com/<uzivatel>/<repozitar>.git
-cd <repozitar>
+gh repo create playwright-kurz --template od-zakladu/playwright --private --clone
+cd playwright-kurz
 ```
 
-U privátního repozitáře Git napoprvé otevře okno pro přihlášení ke GitHubu.
+Raději bez GitHub CLI? Na stránce [šablony kurzu](https://github.com/od-zakladu/playwright) klikni na
+**Use this template** a **Create a new repository**, zvol název `playwright-kurz` a **Private**. Pak ho místo
+příkazu `gh repo create` stáhni příkazem `git clone` s adresou, kterou ve svém repozitáři najdeš pod tlačítkem **Code**.
 
 ## 4. Nainstaluj balíčky a prohlížeč
 
@@ -100,7 +105,7 @@ npm run kontrola
 | Co vidíš | Co s tím |
 |---|---|
 | `running scripts is disabled on this system` | PowerShell zakazuje skripty, oprava je v kroku 1. |
-| `The term 'node' is not recognized` (nebo `git`) | Program chybí, nebo je terminál otevřený od doby před instalací. Zavři ho a otevři nový. |
+| `The term 'node' is not recognized` (nebo `git`, `gh`) | Program chybí, nebo je terminál otevřený od doby před instalací. Zavři ho a otevři nový. |
 | `The term 'winget' is not recognized` | Použij instalátory z odkazů v kroku 1. |
 | `Cannot find package 'express'` | Chybí balíčky: `npm install`. |
 | `Executable doesn't exist at …\ms-playwright\…` | Chybí prohlížeč: `npx playwright install chromium`. |

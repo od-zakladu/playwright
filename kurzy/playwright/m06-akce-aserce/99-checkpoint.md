@@ -30,17 +30,17 @@ vzory:
   - |
     Osm shod je okamžitá `strict mode violation`: k čekání na actionability vůbec nedojde a počet se sám nespraví, takže je potřeba lokátor zúžit. U lokátoru, který nic nenajde, akce naopak čeká, až se prvek objeví, nejdéle do limitu testu.
   - |
-    Zaměř se na to, kdy se přečte hodnota a kdy přijdou data ze serveru. V hlášce hledej, jestli je v ní stopa po čekání a opakování. Dobrá odpověď rozlišuje jednorázové čtení s obyčejným `expect` od web-first aserce, která se opakuje, dokud podmínka neplatí.
+    `count()` přečte počet karet jednou, a to hned, ale karty se vykreslí až po odpovědi serveru. Rychlý server odpověď stihne, se zpožděným dostane `toBe(8)` nulu. Ve výpisu to poznáš podle hlavičky `expect(received)` místo `expect(locator)` a podle toho, že chybí řádek `Timeout` i call log. Oprava je dát do `expect` lokátor: `await expect(page.getByRole('article')).toHaveCount(8)` se opakuje, dokud počet nesedí nebo nevyprší limit.
   - |
     V ceně je nezlomitelná mezera a `toBe` porovnává text znak po znaku. `toHaveText` s řetězcem bílé znaky sjednotí a projde. Regulární výraz se porovnává s textem tak, jak je, takže `/996 Kč/` selže a `/^996\sKč$/` projde.
   - |
-    Zaměř se na to, v jakém stavu je stránka před odesláním a hned po kliknutí, a kterou podmínku tím test splní bez čekání. Dobrá odpověď používá pojem synchronizační bod a u každé aserce v testu řekne, co dokládá sama a co až po jiné.
+    Potvrzení je ve stránce od začátku, jen skryté, takže `toBeHidden()` projde hned po kliknutí, ještě před odpovědí serveru. Před negativní aserci patří synchronizační bod: pozitivní aserce na to, co se po zpracování musí objevit, tady hláška „Zpráva musí mít alespoň 10 znaků“. S bugem se hláška neukáže a test spadne na ní. Tlačítko s původním textem „Odeslat zprávu“ dokládá, že se formulář neodesílá, protože během odesílání se text mění na „Odesílání...“. Porovnej to s částí „Jak začít“ v oddílu [Cvičení: kontaktní formulář](#/lekce/m06-l01/cviceni-kontaktni-formular).
   - |
-    Rozděl řádky testu na přípravu, čekání na dokončení kroku a očekávaný výsledek. U každého čekání pojmenuj, co by se bez něj mohlo předběhnout. Očekávanou částku odvoď z pravidel pro cenu a dopravu a vysvětli, čím se to liší od opsání hodnoty z obrazovky.
+    Synchronizují aserce na pozdrav po přihlášení a na počítadlo v hlavičce, očekávaný výsledek je celková cena v košíku. Bez čekání na počítadlo by se košík mohl načíst dřív, než server zboží přidá. Částka plyne ze zadání: 3 × 299 Kč je 897 Kč, to je pod hranicí 1 000 Kč pro dopravu zdarma, takže se přičte 99 Kč a vyjde 996 Kč. Hodnota opsaná z obrazovky by test naučila souhlasit i s chybným výpočtem. Zadání s výpočtem je v oddílu [Cvičení: košík počítá správně](#/lekce/m06-l02/cviceni-kosik-pocita-spravne).
   - |
-    Zaměř se na to, jestli jsou ověřované údaje na sobě nezávislé, nebo jeden podmiňuje další krok. Potom spusť test s bugem a u každé aserce si zapiš, jak dopadla a kde se ta hodnota počítá. Dobrá odpověď z tohoto rozdělení odvodí, ve které části aplikace chybu hledat.
+    `expect.soft` se hodí na nezávislé údaje na jedné obrazovce: selhání se zapíše, test pokračuje a uvidíš všechny odchylky najednou. Nehodí se na předpoklad dalších kroků, třeba přihlášení, ani jako způsob, jak nechat červený test doběhnout. U cvičení spusť test s bugem a ke každé aserci si zapiš, jak dopadla a kde se ta hodnota počítá. Z toho odvoď, ve které části aplikace chybu hledat. Závěr porovnej s komentářem u soft asercí ve vzorovém řešení `kurzy/playwright/reseni/m06/02-kosik-soucet.spec.ts`.
   - |
-    Zaměř se na to, na kterou událost čeká `goto` a `waitForLoadState` a kdy a jak si stránka stahuje produkty. Dobrá odpověď porovná pevnou pauzu s podmínkou, která se opakuje, a výsledek s bugem odvodí ze zpoždění serveru a ověří vlastním během.
+    `goto` čeká na událost `load`, produkty si ale stránka stahuje skriptem až potom. `toHaveCount` opakuje kontrolu, dokud karty nedorazí nebo nevyprší limit 5 s. `waitForLoadState` čeká na `load` aktuálního dokumentu, který už nastal, takže skončí okamžitě. S bugem `pomale-produkty` přijde odpověď až za 2,5 s: po pauze 1 s přečte test nula karet a spadne.
   - |
     30 s je limit celého testu, 5 s limit aserce; akce vlastní limit v configu nemá, ukončí ji až limit testu. Delší limit prvek se špatným popisem nepřivolá, a na co se čekalo, řekne call log. `waitForResponse` zavolaný až po příchodu odpovědi čeká na odpověď, která už byla, a skončí na limitu testu; Promise proto ulož před akcí.
   - |

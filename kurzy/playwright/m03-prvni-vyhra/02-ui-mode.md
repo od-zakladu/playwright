@@ -151,6 +151,8 @@ cviceni:
     bug: refaktor-css
 ---
 
+{{grafika m03-l02-kresba | V UI Mode se můžeš vrátit v čase. Přejeď kurzorem po časové ose doleva a uvidíš, jak stránka vypadala v dřívějších krocích testu.}}
+
 Test z [minulé lekce](#/lekce/m03-l01) se dá spustit v terminálu: dostaneš zelený nebo červený
 řádek a případně hlášku. Jakmile ale test selže, potřebuješ vědět, na jaké stránce byl, co na
 ní bylo a kde uvízl. K tomu slouží **UI Mode** a spouštění testů přímo ve VS Code.

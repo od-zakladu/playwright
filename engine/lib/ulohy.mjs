@@ -7,7 +7,10 @@ import * as yaml from 'js-yaml';
 
 const POVINNE = ['id', 'nazev', 'zadani', 'priklady', 'rozklad', 'postup', 'otazky'];
 const POVINNE_PYTHON = ['funkce', 'vychozi', 'reseni', 'pripravene_chyby'];
-const SEZNAMY = new Set(['priklady', 'otazky', 'pripravene_chyby']);
+const POVINNE_OD_AI = ['chyba', 'otazka', 'vstupy'];
+/** Kroky, které lekce smí vybrat pro kartu (`kroky` u cvičení s úlohou); `kod` je editor i kontrola. */
+const KROKY = ['problem', 'priklady', 'rozklad', 'postup', 'kod'];
+const SEZNAMY = new Set(['priklady', 'otazky', 'pripravene_chyby', 'vstupy']);
 
 const jeObjekt = (x) => !!x && typeof x === 'object' && !Array.isArray(x);
 /** Prázdný klíč v YAML je null, takže null znamená „nevyplněno“. */
@@ -63,6 +66,38 @@ function zkontrolujPriklad(p, python, chyba) {
   if (p.skryty !== undefined && typeof p.skryty !== 'boolean') chyba('skryty musí být true nebo false');
 }
 
+/** Úloha jako kontrola cizího řešení (`od_ai`): čtenář zadává celá čísla a dokazuje jednu z připravených chyb. */
+function zkontrolujOdAi(od, priklady, python, pridej) {
+  if (!jeObjekt(od)) return pridej('od_ai musí být objekt');
+  if (jeObjekt(python?.chyby) && Object.keys(python.chyby).length > 1) pridej('od_ai: formulář nabízí jen jednu výjimku, python.chyby jich má víc');
+  for (const k of POVINNE_OD_AI) pridej(vada(k, od[k], `od_ai.${k}`));
+  if (Array.isArray(od.vstupy) && od.vstupy.length) {
+    const popisuje = (p) => !Array.isArray(p.vstup) || p.vstup.length === od.vstupy.length;
+    if (!od.vstupy.every(jeText) || !priklady.every(popisuje)) pridej('od_ai.vstupy musí popsat každý vstup příkladů');
+  }
+  for (const p of priklady) {
+    const hodnoty = [...(Array.isArray(p.vstup) ? p.vstup : []), ...(maHodnotu(p.vysledek) ? [p.vysledek] : [])];
+    if (!hodnoty.every(Number.isSafeInteger)) pridej(`příklad ${p.id}: ke kontrole cizího řešení jen celá čísla`);
+  }
+  if (!jeText(od.chyba)) return undefined;
+  const chyba = seznam(python?.pripravene_chyby).find((c) => c.id === od.chyba);
+  if (!chyba) return pridej(`od_ai.chyba „${od.chyba}“ není id připravené chyby`);
+  const odhali = priklady.find((p) => p.id === chyba.odhali);
+  if (odhali && odhali.skryty !== true) pridej(`od_ai.chyba: příklad „${odhali.id}“, který chybu odhalí, musí být skrytý`);
+  return undefined;
+}
+
+/** Úloha jako seřazení promíchaných řádků (`razeni`). Že výchozí pořadí nefunguje, dokazuje test úloh spuštěním. */
+function vadaRazeni(razeni, { od_ai: odAi, python }) {
+  if (odAi !== undefined) return 'razeni nejde dohromady s od_ai, úloha smí mít jen jednu vlastní kartu';
+  if (!Array.isArray(razeni) || !razeni.length || !razeni.every(jeText)) return 'razeni musí být seznam řádků kódu v uvozovkách, bez prázdných';
+  if (!jeText(python?.reseni)) return null; // chybějící řešení už je nahlášené
+  const reseni = python.reseni.trimEnd().split('\n');
+  const serazene = (radky) => JSON.stringify([...radky].sort());
+  if (serazene(razeni) !== serazene(reseni)) return 'razeni musí mít přesně řádky z python.reseni, jen v jiném pořadí';
+  return razeni.join('\n') === reseni.join('\n') ? 'razeni je ve správném pořadí, řádky promíchej' : null;
+}
+
 /** Vrátí seznam důvodů, proč úloha není úplná (prázdný = v pořádku). */
 function zkontrolujUlohu(uloha, id) {
   if (!jeObjekt(uloha)) return ['soubor neobsahuje úlohu'];
@@ -83,11 +118,23 @@ function zkontrolujUlohu(uloha, id) {
     for (const k of ['kod', 'vysvetleni', 'odhali']) chyba(vada(k, p[k]));
     if (jeText(p.odhali) && !priklady.some((x) => x.id === p.odhali)) chyba(`odhali „${p.odhali}“ není id příkladu`);
   });
+  if (uloha.od_ai !== undefined) zkontrolujOdAi(uloha.od_ai, priklady, python, pridej);
+  if (uloha.razeni !== undefined) pridej(vadaRazeni(uloha.razeni, uloha));
   return chyby;
 }
 
-/** Načte a zkontroluje úlohu kurzu podle id; vrátí seznam důvodů, proč neprošla. */
-export function chybyUlohy(kurzDir, id) {
+/** Důvod, proč výběr kroků karty nevyhovuje, jinak null. */
+function vadaKroku(kroky, uloha) {
+  if (uloha?.od_ai !== undefined) return 'kroky nejdou dohromady s od_ai, kontrola cizího řešení má vlastní kartu';
+  if (uloha?.razeni !== undefined) return 'kroky nejdou dohromady s razeni, řazení řádků má vlastní kartu';
+  if (!Array.isArray(kroky) || !kroky.length) return `kroky musí být neprázdný seznam z hodnot ${KROKY.join(', ')}`;
+  const nezname = kroky.filter((k) => !KROKY.includes(k));
+  if (nezname.length) return `kroky: ${nezname.map((k) => `„${jeObjekt(k) ? JSON.stringify(k) : k}“`).join(', ')} není krok (${KROKY.join(', ')})`;
+  return new Set(kroky).size < kroky.length ? 'kroky se nesmí opakovat' : null;
+}
+
+/** Načte a zkontroluje úlohu kurzu podle id a výběr kroků, který k ní má lekce; vrátí seznam důvodů, proč neprošla. */
+export function chybyUlohy(kurzDir, id, kroky) {
   if (typeof id !== 'string' || !/^[a-z0-9-]+$/.test(id)) return ['id úlohy musí odpovídat ^[a-z0-9-]+$'];
   const soubor = path.join(kurzDir, 'ulohy', `${id}.yaml`);
   if (!fs.existsSync(soubor)) return [`neexistuje (chybí ulohy/${id}.yaml)`];
@@ -97,7 +144,8 @@ export function chybyUlohy(kurzDir, id) {
   } catch (e) {
     return [`nejde načíst (${e.message.split('\n')[0]})`];
   }
-  return zkontrolujUlohu(uloha, id);
+  const vadaVyberu = kroky === undefined ? null : vadaKroku(kroky, uloha);
+  return [...zkontrolujUlohu(uloha, id), ...(vadaVyberu ? [vadaVyberu] : [])];
 }
 
 /** Id všech úloh kurzu podle souborů ve složce ulohy/. */

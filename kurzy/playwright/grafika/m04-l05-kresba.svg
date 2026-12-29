@@ -1,0 +1,35 @@
+<svg viewBox="0 0 480 372" fill="none" role="img" aria-label="Na chybové hlášce rozložené jako mapa vede čárkovaná cesta ke křížku, na který ukazuje kurzor.">
+  <defs>
+    <pattern id="playwright-m04-l05-body" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.7" fill="var(--kresba-tecky)"/></pattern>
+    <pattern id="playwright-m04-l05-rastr" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.45" fill="var(--kresba-stin)"/></pattern>
+  </defs>
+  <path d="M17 104H87V53H222V18H381V79H451V251H389V305H239V349H87V311H17Z" fill="url(#playwright-m04-l05-body)"/>
+  <path transform="translate(60 80) scale(.9)" fill="var(--accent)" d="M0-23Q2-2 19 0Q2 3 0 23Q-3 3-19 0Q-3-3 0-23Z"/>
+  <g transform="translate(32 108) rotate(-13) skewX(4)">
+    <path d="M23 95H365Q379 95 379 112V226Q379 238 367 241L258 266 143 242 42 264Q26 267 26 252Z" fill="url(#playwright-m04-l05-rastr)"/>
+    <g stroke="var(--klavesa-obrys)" stroke-linejoin="round" stroke-width="4.5">
+      <path fill="var(--kresba-hrana)" d="M0 36L-4 57V245Q-4 258 9 255L111 234 226 257 333 235Q345 232 347 220L351 198Z"/>
+      <path fill="var(--klavesa-bok)" d="M7 233L115 212 230 235 351 198 347 220Q345 232 333 235L226 257 111 234 9 255Q2 257-1 254Z"/>
+      <path fill="var(--klavesa)" d="M0 36Q0 25 11 23L115 2 230 25 338 4Q351 1 351 14V199Q351 211 339 213L230 235 115 212 13 233Q0 236 0 223Z"/>
+      <path fill="var(--kresba-hrana)" d="M115 2L230 25V235L115 212Z"/>
+      <path d="M115 212L111 234M230 235L226 257"/>
+    </g>
+    <path d="M10 47Q10 34 21 32L105 15M125 15L220 34M240 34L329 17Q340 14 340 27" stroke="var(--kresba-lesk)" stroke-width="4" stroke-linecap="round"/>
+    <path d="M13 243L104 225M237 245L331 226Q338 224 340 218" stroke="var(--klavesa)" stroke-width="3.5" stroke-linecap="round"/>
+    <text transform="translate(59 81) rotate(-11)" text-anchor="middle" fill="var(--klavesa-pismo)" font-family="var(--f-display)" font-size="35" font-weight="800" letter-spacing="-1">Error:</text>
+    <path d="M21 101L94 87M21 121L73 111" stroke="var(--klavesa-bok)" stroke-width="7" stroke-linecap="round"/>
+    <path d="M43 180C91 202 86 137 124 148S193 192 193 142C193 102 161 87 189 73S237 124 272 109" stroke="var(--klavesa-pismo)" stroke-width="6" stroke-dasharray="12 12" stroke-linecap="round"/>
+    <circle cx="35" cy="176" r="10" fill="var(--kresba-papir)" stroke="var(--klavesa-obrys)" stroke-width="5"/>
+    <g transform="translate(291 98) rotate(-10)" stroke="var(--klavesa-obrys)" stroke-linejoin="round" stroke-width="4.5">
+      <path transform="translate(3 6)" fill="var(--klavesa-obrys)" d="M-31-19L-19-31 0-12 19-31 31-19 12 0 31 19 19 31 0 12-19 31-31 19-12 0Z"/>
+      <path fill="var(--kresba-papir)" d="M-31-19L-19-31 0-12 19-31 31-19 12 0 31 19 19 31 0 12-19 31-31 19-12 0Z"/>
+    </g>
+    <path d="M257 65l-10-10m29-1-3-14m48 14 8-12" stroke="var(--kresba-jiskra)" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <path transform="translate(398 309) scale(.96)" fill="var(--kresba-oranzova)" d="M0-23Q2-2 19 0Q2 3 0 23Q-3 3-19 0Q-3-3 0-23Z"/>
+  <g transform="translate(345 185) rotate(-29) scale(.8)" stroke="var(--klavesa-obrys)" stroke-linejoin="round" stroke-width="5">
+    <path fill="var(--klavesa-obrys)" transform="translate(3 6)" d="M0 0 99 53 60 62 82 109 57 121 35 73 7 102Z"/>
+    <path fill="var(--kresba-papir)" d="M0 0 99 53 60 62 82 109 57 121 35 73 7 102Z"/>
+    <path d="M12 19 75 52" stroke="var(--klavesa-pismo)" opacity=".72" stroke-linecap="round"/>
+  </g>
+</svg>

@@ -166,6 +166,8 @@ cviceni:
     bug: login-libovolne-heslo
 ---
 
+{{grafika m04-l03-kresba | Když zavoláš `cenaSDopravou(999)`, funkce přičte 99 Kč za dopravu a vrátí ti 1 098 Kč.}}
+
 [Lekce 02](#/lekce/m04-l02/map-filter-find) předávala metodám pole krátké funkce `(p) => p.price < 500` a
 vysvětlila, že `({ page })` v hlavičce testu je destrukturalizace. Dnes přijde druhá polovina:
 jak se funkce píšou, jak se v nich program rozhoduje a kdo vlastně volá tvůj test.

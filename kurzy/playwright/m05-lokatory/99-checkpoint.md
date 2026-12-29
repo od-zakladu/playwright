@@ -27,9 +27,9 @@ vzory:
   - |
     Role a jméno popisují to, co vnímá uživatel, takže test pozná změněný nápis nebo tlačítko, ze kterého zbyl `div`; atribut `data-testid` uživatel nevidí. `getByTestId` je správná volba tam, kde role ani text nejdou použít nebo na nich nezáleží, například u počítadla košíku (`cart-count`) nebo cen v kartách.
   - |
-    U každého ze tří prvků si polož otázku, co to je (pole formuláře, neklikatelný text, ovládací prvek) a podle čeho ho pozná uživatel. Dobrá odpověď každou volbu zdůvodní rolí, popiskem nebo textem, ne pevným pořadím metod, a role i jména ověří na skutečné stránce.
+    Pole najdeš přes `getByRole('textbox', { name: 'Email' })` nebo `getByLabel('Email')`, protože má roli i popisek. Hláška pod polem žádnou roli nemá a neklikne se na ni, proto `getByText('Zpráva musí mít alespoň 10 znaků')`. Tlačítko má roli a stálé jméno, takže `getByRole('button', { name: 'Odeslat zprávu' })`. `getByLabel` před `getByText` přednost nemá: oba jsou na stejném stupni a rozhoduje druh prvku, popisek patří k poli a text k neklikatelnému obsahu.
   - |
-    Zaměř se na to, odkud se bere přístupné jméno pole a jestli se shoduje s popiskem, který vidíš. Potom vysvětli, jak se `name` porovnává bez `exact` a s ním. Dobrá odpověď uvede skutečné jméno ověřené v nástrojích a příklad, kdy shoda jen s částí jména nechá projít ověření nad jiným prvkem.
+    Pole má popisek „Hledat“, ale přístupné jméno mu dává `aria-label`, a to zní „Vyhledat produkt“. Bez `exact` stačí část jména bez ohledu na velikost písmen a „hledat“ je uvnitř slova „Vyhledat“; s `exact: true` musí sedět celé jméno, takže se nenajde nic. Do testu patří skutečné jméno: `{ name: 'Vyhledat produkt' }`. Falešně projde třeba ověření nadpisu `{ name: 'Produkty' }` po kliknutí v menu: na domovské stránce mu vyhoví „Doporučené produkty“, i když se nikam nepřešlo. Pomůže tam `exact: true`.
   - |
     V ceně je nezlomitelná mezera. Řetězec ji srovná s obyčejnou, ale regulární výraz v `getByText` dostane text tak, jak je v DOM; `name` v `getByRole` je naopak předem srovnané. Oprava je `getByText(/^299\sKč$/)`, případně řetězec s `exact: true`.
   - |
@@ -39,7 +39,7 @@ vzory:
   - |
     `hasText` čte text celé karty, tedy i popis, cenu a štítek, takže ukotvený vzor od začátku do konce nesedí; řetězec stačí jako část. Filtr `has` s nadpisem dej přednost, když jde o to, jak se karta jmenuje, ne co všechno obsahuje. Lokátor uvnitř `has` se hledá od každé karty, ne od začátku stránky.
   - |
-    Zaměř se na okamžik čtení: platí podmínka, na kterou test čeká, už před výběrem řazení, a opakuje se čtení textů? U falešného úspěchu si polož otázku, jaké přečtené hodnoty by se rovnaly své seřazené kopii, i když jsou špatně. Doplnění hodnoť podle toho, jestli obě díry zavírá.
+    Osm karet je na stránce už před řazením, takže `toHaveCount(8)` projde hned a `allTextContents()`, které nečeká, může přečíst ještě staré pořadí. Test pak spadne, ačkoli řazení funguje. Projít bez fungujícího řazení může, když je přečtené pole prázdné nebo samé `NaN` z rozbitého převodu: takové pole se své seřazené kopii rovná vždy. Před čtení proto patří aserce na nadpis první karty, která začne platit až po překreslení. Po převodu ověř počet přes `toHaveLength(8)` a to, že každá cena je větší než 0.
   - |
     Při řazení cen jako textu (199, 2 499, 25 999, 299, …) je první položka správně, ale zbytek ne. Test, který ověří jen první produkt, takovou třídu chyb nechytí; ověřovat je potřeba pořadí celého seznamu.
   - |

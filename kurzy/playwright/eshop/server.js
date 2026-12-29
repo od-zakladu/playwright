@@ -50,14 +50,14 @@ const users = {
 
 // Produkty
 const products = [
-  { id: 1, name: 'Playwright Handbook', price: 599, category: 'knihy', image: '/images/products/playwright-handbook.svg', stock: 10, description: 'Kompletní průvodce automatizací' },
-  { id: 2, name: 'TypeScript Masterclass', price: 799, category: 'knihy', image: '/images/products/typescript-masterclass.svg', stock: 5, description: 'Od základů po pokročilé techniky' },
-  { id: 3, name: 'Testing Laptop', price: 25999, category: 'elektronika', image: '/images/products/testing-laptop.svg', stock: 3, description: 'Výkonný notebook pro testery' },
-  { id: 4, name: 'Mechanická klávesnice', price: 2499, category: 'elektronika', image: '/images/products/mechanical-keyboard.svg', stock: 15, description: 'RGB podsvícení, Cherry MX' },
-  { id: 5, name: 'QA T-Shirt', price: 499, category: 'oblečení', image: '/images/products/qa-tshirt.svg', stock: 50, description: '"I break things" potisk' },
-  { id: 6, name: 'Bug Mug', price: 299, category: 'doplňky', image: '/images/products/bug-mug.svg', stock: 100, description: 'Hrnek "It\'s not a bug, it\'s a feature"' },
-  { id: 7, name: 'Selenium vs Playwright Poster', price: 199, category: 'doplňky', image: '/images/products/testing-poster.svg', stock: 25, description: 'Motivační plakát pro testery' },
-  { id: 8, name: 'USB-C Hub', price: 899, category: 'elektronika', image: '/images/products/usbc-hub.svg', stock: 8, description: '7-in-1 multiport adaptér' }
+  { id: 1, name: 'Playwright Handbook', price: 599, category: 'knihy', image: '/images/products/playwright-handbook.webp', stock: 10, description: 'Kompletní průvodce automatizací' },
+  { id: 2, name: 'TypeScript Masterclass', price: 799, category: 'knihy', image: '/images/products/typescript-masterclass.webp', stock: 5, description: 'Od základů po pokročilé techniky' },
+  { id: 3, name: 'Testing Laptop', price: 25999, category: 'elektronika', image: '/images/products/testing-laptop.webp', stock: 3, description: 'Výkonný notebook pro testery' },
+  { id: 4, name: 'Mechanická klávesnice', price: 2499, category: 'elektronika', image: '/images/products/mechanical-keyboard.webp', stock: 15, description: 'RGB podsvícení, Cherry MX' },
+  { id: 5, name: 'QA T-Shirt', price: 499, category: 'oblečení', image: '/images/products/qa-tshirt.webp', stock: 50, description: '"I break things" potisk' },
+  { id: 6, name: 'Bug Mug', price: 299, category: 'doplňky', image: '/images/products/bug-mug.webp', stock: 100, description: 'Hrnek "It\'s not a bug, it\'s a feature"' },
+  { id: 7, name: 'Selenium vs Playwright Poster', price: 199, category: 'doplňky', image: '/images/products/testing-poster.webp', stock: 25, description: 'Motivační plakát pro testery' },
+  { id: 8, name: 'USB-C Hub', price: 899, category: 'elektronika', image: '/images/products/usbc-hub.webp', stock: 8, description: '7-in-1 multiport adaptér' }
 ];
 
 // Session storage (v paměti)

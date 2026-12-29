@@ -124,6 +124,8 @@ cviceni:
     overeni: rucni
 ---
 
+{{grafika m14-l02-kresba | Za cílovou páskou cesta pokračuje. Po obhajobě projektu si podle potřeb své aplikace vyber, co se chceš naučit dál.}}
+
 Sada z QA-142 stojí, nebo k tomu chybí málo. Poslední lekce se věnuje tomu, co přijde po
 posledním testu: sadu zhodnotit, obhájit, ukázat cizímu člověku a přenést zkušenost do práce.
 
@@ -314,7 +316,7 @@ Otázky sestavil kurz podle svého obsahu. Zkus na každou odpovědět nahlas a 
 | Jak zajistíš, že se testy neovlivňují? | nový context pro test, vlastní data, sdílený stav serveru | [M7 · L2](#/lekce/m07-l02/co-ma-test-pro-sebe-a-co-sdili) |
 | K čemu je Page Object a co do něj nepatří? | CO a JAK, změna na jednom místě; ne větvení scénářů, data natvrdo ani obří metody | [M9 · L1](#/lekce/m09-l01/co-a-jak-dve-vrstvy-testu), [M9 · L2](#/lekce/m09-l02/zadna-logika-testu) |
 | Fixture, nebo `beforeEach`? | příprava na vyžádání, úklid po `use()` | [M9 · L3](#/lekce/m09-l03/beforeeach-nebo-fixture) |
-| Jak zrychlíš pomalou sadu? | stav přes API, `storageState`, workery, méně E2E | [M10 · L2](#/lekce/m10-l02/storagestate-prihlaseni-ulozene-stranou), [M11 · L1](#/lekce/m11-l01/soubeh-a-chovani-na-ci) |
+| Jak zrychlíš pomalou sadu? | stav přes API, `storageState`, workery, méně E2E | [M10 · L2](#/lekce/m10-l02/hybridni-test), [M10 · L4](#/lekce/m10-l04/storagestate-prihlaseni-ulozene-stranou), [M11 · L1](#/lekce/m11-l01/soubeh-a-chovani-na-ci) |
 | Kdy mockovat? | chybové a okrajové stavy; riziko, že testuješ mock | [M10 · L3](#/lekce/m10-l03/kdy-mockovat) |
 | Test padá jen v CI. Co teď? | report a trace z artefaktu, rozdíly prostředí | [M12 · L1](#/lekce/m12-l01/co-se-na-ci-chova-jinak) |
 | Jak při psaní testů používáš AI? | rutina ano, kontrola a ověření bugem, necommitovat nepochopený kód | [M13 · L3](#/lekce/m13-l03/jak-zkontrolovat-test-od-ai) |

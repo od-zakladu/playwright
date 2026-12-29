@@ -153,6 +153,8 @@ cviceni:
     overeni: rucni
 ---
 
+{{grafika m12-l02-kresba | Když ti kolega předá test k review, zeptej se, jakou chybu by test odhalil.}}
+
 Testy už běží po každé změně a výsledek vidí celý tým. Tím přibývá otázek: rozumí testům i
 někdo jiný než autor, věří jim a ví, co s nimi, když zčervenají? Tahle lekce má méně
 Playwrightu a víc týmového řemesla.

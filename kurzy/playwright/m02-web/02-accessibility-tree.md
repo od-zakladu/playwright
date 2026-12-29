@@ -132,6 +132,8 @@ cviceni:
     overeni: rucni
 ---
 
+{{grafika m02-l02-kresba | Na stránce vidíš hrnek a tlačítko Koupit. Strom přístupnosti u každého říká, co to je a jak se jmenuje.}}
+
 [Lekce 1](#/lekce/m02-l01/zdroj-stranky-a-dom) skončila u DOM, stromu se vším, co na stránce je, včetně obalů a tříd.
 Uživatele ale zajímá něco jiného: co ten prvek je a jak se jmenuje. V
 [M1](#/lekce/m01-l04/cerveny-test-jak-ho-cist) stál v chybové hlášce lokátor `getByRole('heading', { level: 1 })`, tedy

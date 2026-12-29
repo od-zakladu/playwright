@@ -149,6 +149,8 @@ cviceni:
     overeni: rucni
 ---
 
+{{grafika m01-l01-kresba | V kufříku má každý nástroj své místo. Když test nejde spustit, z hlášky poznáš, který nástroj chybí nebo má špatnou verzi.}}
+
 V [M0](#/lekce/m00-l01/ucebnice-a-aplikace-pod-testem) stačil ke spuštění učebnice jeden příkaz, `npm run kurz`. Tahle lekce
 ukáže, co za ním stojí: co je na počítači nainstalované, k čemu to je a kde to leží.
 

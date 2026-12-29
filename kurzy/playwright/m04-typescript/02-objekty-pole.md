@@ -154,6 +154,8 @@ cviceni:
     reseni: reseni/m04/02-testovaci-data.spec.ts
 ---
 
+{{grafika m04-l02-kresba | V objektu najdeš vlastnost podle jména na štítku. V poli vybíráš podle indexu a první místo má číslo 0.}}
+
 [Lekce 01](#/lekce/m04-l01) pracovala s jednotlivými hodnotami. Skutečná data ale jednotlivá
 nejsou: produkt má název, cenu, kategorii a sklad a katalog má produktů osm. Tahle lekce přidává
 dva způsoby, jak hodnoty skládat, **objekty** a **pole**, a cestou vysvětlí složené závorky

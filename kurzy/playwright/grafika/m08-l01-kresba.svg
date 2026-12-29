@@ -1,0 +1,38 @@
+<svg viewBox="0 0 480 365" fill="none" role="img" aria-label="Na odvinuté účtence jsou pod sebou řádky Čekáno a Přišlo. Kurzor ukazuje na oranžový kroužek kolem druhého řádku.">
+  <defs>
+    <pattern id="playwright-m08-l01-body" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.7" fill="var(--kresba-tecky)"/></pattern>
+    <pattern id="playwright-m08-l01-rastr" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.45" fill="var(--kresba-stin)"/></pattern>
+  </defs>
+  <path d="M22 105H66V61H198V17H396V61H440V193H462V303H374V347H176V325H44V237H22Z" fill="url(#playwright-m08-l01-body)"/>
+  <g transform="translate(59 84) rotate(-13)" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M9 49Q8 23 37 23H303Q335 23 335 55L337 244Q337 281 309 281H93Q67 281 60 256L10 76Z" fill="url(#playwright-m08-l01-rastr)"/>
+    <g stroke="var(--klavesa-obrys)" stroke-width="4.5">
+      <path d="M35 0H280C323 0 326 70 282 70H35Z" fill="var(--klavesa-bok)"/>
+      <path d="M35 0H280Q307 0 312 29Q312 43 294 43H35Z" fill="var(--klavesa)"/>
+      <path d="M35 0C-8 0-8 70 35 70C78 70 78 0 35 0Z" fill="var(--kresba-hrana)"/>
+      <path d="M36 17C13 17 13 53 36 53C58 53 58 17 36 17Z" fill="var(--klavesa-bok)"/>
+      <path d="M36 17C53 17 53 53 36 53C30 44 30 26 36 17Z" fill="var(--klavesa-obrys)"/>
+    </g>
+    <path d="M64 10H279Q294 10 301 25" stroke="var(--kresba-lesk)" stroke-width="4"/>
+    <path d="M13 30Q15 19 23 14" stroke="var(--kresba-jiskra)" stroke-width="4.5"/>
+    <g stroke="var(--klavesa-obrys)" stroke-width="4.5">
+      <path d="M68 43H312C309 90 320 108 315 156C310 204 312 228 327 260L315 250 303 260 291 250 279 260 267 250 255 260 243 250 231 260 219 250 207 260 195 250 183 260 171 250 159 260 147 250 135 260 123 250 111 260 99 250 87 260C72 228 70 204 75 156C80 108 65 90 68 43Z" transform="translate(3 6)" fill="var(--klavesa-obrys)"/>
+      <path d="M68 43H312C309 90 320 108 315 156C310 204 312 228 327 260L315 250 303 260 291 250 279 260 267 250 255 260 243 250 231 260 219 250 207 260 195 250 183 260 171 250 159 260 147 250 135 260 123 250 111 260 99 250 87 260C72 228 70 204 75 156C80 108 65 90 68 43Z" fill="var(--kresba-papir)"/>
+    </g>
+    <path d="M70 45H310Q309 60 310 73Q185 58 71 77Q69 61 70 45Z" fill="var(--kresba-ledova)"/>
+    <path d="M88 80H292M96 144H294M102 233H295" stroke="var(--kresba-voditko)" stroke-width="3.5" stroke-dasharray="8 8"/>
+    <g font-family="var(--f-display)" font-weight="800" font-size="52" letter-spacing="-1" text-anchor="middle" fill="var(--klavesa-pismo)">
+      <text x="193" y="132">Čekáno</text>
+      <text x="193" y="204">Přišlo</text>
+    </g>
+    <path d="M247 155C191 146 93 155 94 189C95 216 160 226 222 219C270 213 300 196 292 178Q285 161 226 153" stroke="var(--kresba-oranzova)" stroke-width="8"/>
+    <path d="M67 153 52 140M56 171 36 167M57 190 43 197" stroke="var(--kresba-oranzova)" stroke-width="5.5"/>
+  </g>
+  <path transform="translate(44 160) scale(1.05)" fill="var(--accent)" d="M0-23Q2-2 19 0Q2 3 0 23Q-3 3-19 0Q-3-3 0-23Z"/>
+  <path transform="translate(434 126) scale(.93)" fill="var(--kresba-oranzova)" d="M0-23Q2-2 19 0Q2 3 0 23Q-3 3-19 0Q-3-3 0-23Z"/>
+  <g transform="translate(198 249) rotate(65) scale(.78)" stroke="var(--klavesa-obrys)" stroke-width="5.4" stroke-linejoin="round">
+    <path fill="var(--klavesa-obrys)" transform="translate(3 6)" d="M0 0 99 53 60 62 82 109 57 121 35 73 7 102Z"/>
+    <path fill="var(--kresba-oranzova)" d="M0 0 99 53 60 62 82 109 57 121 35 73 7 102Z"/>
+    <path d="M12 19 75 52" stroke="var(--kresba-papir)" opacity=".72" stroke-linecap="round"/>
+  </g>
+</svg>

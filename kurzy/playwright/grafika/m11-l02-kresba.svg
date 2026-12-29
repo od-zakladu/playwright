@@ -1,0 +1,55 @@
+<svg viewBox="0 0 480 355" fill="none" role="img" aria-label="Na dvou snímcích vedle sebe je hrnek s broukem a na pravém snímku je zakroužkované místo, kde hrnku chybí ouško.">
+  <defs>
+    <pattern id="playwright-m11-l02-body" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.7" fill="var(--kresba-tecky)"/></pattern>
+    <pattern id="playwright-m11-l02-rastr" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.45" fill="var(--kresba-stin)"/></pattern>
+    <g id="playwright-m11-l02-snimek" stroke="var(--klavesa-obrys)" stroke-width="4" stroke-linejoin="round">
+      <path transform="translate(3 6)" fill="var(--klavesa-obrys)" d="M12 0H153Q165 0 165 12V138Q165 150 153 150H12Q0 150 0 138V12Q0 0 12 0Z"/>
+      <path fill="var(--kresba-papir)" d="M12 0H153Q165 0 165 12V138Q165 150 153 150H12Q0 150 0 138V12Q0 0 12 0Z"/>
+      <ellipse cx="70" cy="124" rx="53" ry="9" fill="var(--kresba-ledova)" stroke="none"/>
+    </g>
+    <g id="playwright-m11-l02-hrnek" stroke="var(--klavesa-obrys)" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+      <path fill="var(--kresba-broskev)" d="M23 41H116L110 111Q109 126 70 126Q31 126 30 111Z"/>
+      <path fill="var(--kresba-broskev-bok)" stroke="none" d="M96 48 114 44 108 111Q106 124 70 124Q43 124 34 116Q87 123 92 105Z"/>
+      <path fill="var(--kresba-hrana)" d="M23 41C23 20 116 20 116 41S23 62 23 41Z"/>
+      <path fill="var(--klavesa-pismo)" stroke="none" d="M33 42C37 31 102 31 106 42C96 52 43 52 33 42Z"/>
+      <path d="M34 59 37 85" stroke="var(--kresba-jiskra)" stroke-width="5"/>
+      <path d="M58 84 47 78M57 92 46 95M60 100 52 108M80 84 91 78M81 92 92 95M78 100 86 108M64 72 59 65M74 72 79 65"/>
+      <path fill="var(--klavesa-pismo)" d="M59 81Q59 70 69 70T79 81Z"/>
+      <path fill="var(--klavesa)" d="M52 89C52 72 86 72 86 89Q86 108 69 108T52 89Z"/>
+      <path d="M69 79V106"/>
+      <path d="M60 90h1m16 0h1" stroke-width="5"/>
+    </g>
+  </defs>
+  <path d="M21 109H89V65H221V21H397V65H441V219H463V285H353V329H89V285H21Z" fill="url(#playwright-m11-l02-body)"/>
+  <path transform="translate(52 76) scale(.93)" fill="var(--accent)" d="M0-23Q2-2 19 0Q2 3 0 23Q-3 3-19 0Q-3-3 0-23Z"/>
+  <g transform="translate(25 113) rotate(-13)">
+    <path d="M4 123Q0 96 30 96H370Q400 96 405 124L432 222Q438 250 408 250H66Q43 250 36 228Z" fill="url(#playwright-m11-l02-rastr)"/>
+    <g stroke="var(--klavesa-obrys)" stroke-width="4.5" stroke-linejoin="round">
+      <path fill="var(--kresba-hrana)" d="M2 25Q0 2 28 2H355Q381 2 387 28L425 163Q428 175 424 190L418 209Q413 232 388 232H77Q54 232 47 212L-3 76Q-6 68-4 58Z"/>
+      <path fill="var(--klavesa-bok)" d="M49 217Q56 232 77 232H388Q413 232 418 209L426 181 62 181Z"/>
+      <path fill="var(--klavesa)" d="M3 34Q-5 2 28 2H355Q381 2 387 26L425 163Q434 195 400 195H76Q53 195 47 174Z"/>
+    </g>
+    <g stroke-linecap="round">
+      <path d="M14 36Q7 13 30 13H354Q372 13 377 31" stroke="var(--kresba-lesk)" stroke-width="4"/>
+      <path d="M73 206H397Q409 206 413 201" stroke="var(--klavesa)" stroke-width="3.5"/>
+      <path d="M80 219H96" stroke="var(--kresba-lesk)" stroke-width="5"/>
+    </g>
+    <g transform="translate(21 22) skewX(15)">
+      <use href="#playwright-m11-l02-snimek"/>
+      <path fill="var(--kresba-broskev)" stroke="var(--klavesa-obrys)" stroke-width="4" stroke-linejoin="round" d="M111 56C168 40 158 110 109 111L110 97C141 94 147 61 111 71Z"/>
+      <use href="#playwright-m11-l02-hrnek"/>
+      <g transform="translate(181)">
+        <use href="#playwright-m11-l02-snimek"/>
+        <use href="#playwright-m11-l02-hrnek"/>
+        <path d="M118 47C156 29 174 102 133 119C96 133 83 63 120 46Q138 38 151 52" stroke="var(--klavesa-bok)" stroke-width="6" stroke-linecap="round"/>
+        <path d="M127 32l-2-10m13 12 6-11m4 18 10-5" stroke="var(--klavesa-bok)" stroke-width="4" stroke-linecap="round"/>
+      </g>
+    </g>
+  </g>
+  <path transform="translate(79 302) scale(1.05)" fill="var(--kresba-oranzova)" d="M0-23Q2-2 19 0Q2 3 0 23Q-3 3-19 0Q-3-3 0-23Z"/>
+  <g transform="translate(402 176) rotate(17) scale(.73)" stroke="var(--klavesa-obrys)" stroke-width="5.6" stroke-linejoin="round">
+    <path transform="translate(3 6)" fill="var(--klavesa-obrys)" d="M0 0 99 53 60 62 82 109 57 121 35 73 7 102Z"/>
+    <path fill="var(--kresba-oranzova)" d="M0 0 99 53 60 62 82 109 57 121 35 73 7 102Z"/>
+    <path d="M12 19 75 52" stroke="var(--kresba-papir)" opacity=".72" stroke-linecap="round"/>
+  </g>
+</svg>

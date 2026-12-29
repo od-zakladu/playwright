@@ -1,0 +1,59 @@
+<svg viewBox="0 0 480 397" fill="none" role="img" aria-label="V okně prohlížeče je hrnek a tlačítko Koupit. Pod oknem visí dvě visačky stromu přístupnosti, jedna s hrnkem a nápisem Hrnek, druhá s nápisem Koupit.">
+  <defs>
+    <pattern id="playwright-m02-l02-body" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.7" fill="var(--kresba-tecky)"/></pattern>
+    <pattern id="playwright-m02-l02-rastr" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.45" fill="var(--kresba-stin)"/></pattern>
+  </defs>
+  <path d="M22 124H66V58H198V14H374V58H440V256H396V300H330V366H88V322H22Z" fill="url(#playwright-m02-l02-body)"/>
+  <path transform="translate(30 201) scale(.86)" fill="var(--accent)" d="M0-23Q2-2 19 0Q2 3 0 23Q-3 3-19 0Q-3-3 0-23Z"/>
+  <g transform="translate(35 84) rotate(-13)">
+    <path d="M9 112Q3 87 30 87H326Q351 87 360 112L391 194Q402 224 372 224H67Q44 224 37 204Z" fill="url(#playwright-m02-l02-rastr)"/>
+    <g stroke="var(--klavesa-obrys)" stroke-width="4.5" stroke-linejoin="round">
+      <path fill="var(--kresba-hrana)" d="M2 23Q1 2 26 2H304Q326 2 332 23L366 144Q368 153 365 165L360 181Q356 197 336 197H61Q39 197 33 177L-4 50Q-6 44-4 38Z"/>
+      <path fill="var(--klavesa-bok)" d="M34 180Q40 197 61 197H336Q356 197 360 181L366 155H46Z"/>
+      <path fill="var(--klavesa)" d="M3 32Q-5 2 26 2H304Q326 2 332 23L365 139Q374 172 342 172H67Q43 172 37 151Z"/>
+      <path fill="var(--kresba-papir)" d="M6 43H337L365 139Q374 172 342 172H67Q43 172 37 151Z"/>
+    </g>
+    <path d="M13 29Q8 12 28 12H301Q317 12 321 26" stroke="var(--kresba-lesk)" stroke-width="4" stroke-linecap="round"/>
+    <path d="M57 183H338Q349 183 353 177" stroke="var(--klavesa)" stroke-width="3.5" stroke-linecap="round"/>
+    <g fill="var(--kresba-papir)" stroke="var(--klavesa-obrys)" stroke-width="4">
+      <circle cx="35" cy="27" r="6"/>
+      <circle cx="56" cy="27" r="6"/>
+      <circle cx="77" cy="27" r="6"/>
+    </g>
+    <g transform="translate(42 69) skewX(15)" stroke="var(--klavesa-obrys)" stroke-width="4.5" stroke-linejoin="round">
+      <path fill="var(--kresba-broskev)" d="M68 13Q106 5 103 34Q102 59 69 60V47Q90 47 90 33Q91 21 70 26Z"/>
+      <path fill="var(--kresba-oranzova)" d="M2 9H75L71 65Q70 79 55 79H23Q7 79 6 65Z"/>
+      <path fill="var(--kresba-hrana)" d="M2 9Q2-1 38-1Q75-1 75 9Q75 19 38 19Q2 19 2 9Z"/>
+      <path d="M15 30L17 58Q18 66 25 66" stroke="var(--kresba-jiskra)" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(160 79) skewX(15)" stroke="var(--klavesa-obrys)" stroke-width="4.5" stroke-linejoin="round">
+      <path fill="var(--klavesa-obrys)" transform="translate(3 6)" d="M14 0H142Q156 0 156 14V42Q156 56 142 56H14Q0 56 0 42V14Q0 0 14 0Z"/>
+      <path fill="var(--klavesa)" d="M14 0H142Q156 0 156 14V42Q156 56 142 56H14Q0 56 0 42V14Q0 0 14 0Z"/>
+      <text x="74" y="41" text-anchor="middle" stroke="none" fill="var(--klavesa-pismo)" font-family="var(--f-display)" font-size="37" font-weight="800" letter-spacing="-1">Koupit</text>
+    </g>
+    <path d="M90 191V301Q90 309 100 309H138M90 238H138" stroke="var(--kresba-voditko)" stroke-width="5" stroke-linecap="round"/>
+    <g transform="translate(112 210)" stroke="var(--klavesa-obrys)" stroke-width="4.5" stroke-linejoin="round">
+      <path fill="var(--klavesa-obrys)" transform="translate(3 6)" d="M29 0H184Q195 0 195 11V45Q195 56 184 56H29L0 28Z"/>
+      <path fill="var(--kresba-papir)" d="M29 0H184Q195 0 195 11V45Q195 56 184 56H29L0 28Z"/>
+      <circle cx="26" cy="28" r="5.5" fill="var(--klavesa-obrys)"/>
+      <path fill="var(--kresba-broskev)" d="M78 20Q97 16 96 29Q95 40 77 40V33Q89 33 89 28Q89 24 78 26Z" stroke-width="3.5"/>
+      <path fill="var(--kresba-oranzova)" d="M46 15H81L79 38Q78 44 71 44H56Q49 44 48 38Z" stroke-width="3.5"/>
+      <path fill="var(--kresba-hrana)" d="M46 15Q46 10 63 10Q81 10 81 15Q81 20 63 20Q46 20 46 15Z" stroke-width="3.5"/>
+      <text x="145" y="39" text-anchor="middle" stroke="none" fill="var(--klavesa-pismo)" font-family="var(--f-display)" font-size="30" font-weight="800" letter-spacing="-.5">Hrnek</text>
+    </g>
+    <g transform="translate(112 281)" stroke="var(--klavesa-obrys)" stroke-width="4.5" stroke-linejoin="round">
+      <path fill="var(--klavesa-obrys)" transform="translate(3 6)" d="M29 0H184Q195 0 195 11V45Q195 56 184 56H29L0 28Z"/>
+      <path fill="var(--kresba-hrana)" d="M29 0H184Q195 0 195 11V45Q195 56 184 56H29L0 28Z"/>
+      <circle cx="26" cy="28" r="5.5" fill="var(--klavesa-obrys)"/>
+      <text x="114" y="40" text-anchor="middle" stroke="none" fill="var(--klavesa-pismo)" font-family="var(--f-display)" font-size="36" font-weight="800" letter-spacing="-1">Koupit</text>
+    </g>
+    <path d="M138 238H122M138 309H122" stroke="var(--kresba-voditko)" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <path transform="translate(425 288)" fill="var(--kresba-oranzova)" d="M0-23Q2-2 19 0Q2 3 0 23Q-3 3-19 0Q-3-3 0-23Z"/>
+  <g transform="translate(376 136) rotate(-12) scale(.9)" stroke="var(--klavesa-obrys)" stroke-width="4.5" stroke-linejoin="round">
+    <path fill="var(--klavesa-obrys)" transform="translate(3 6)" d="M0 0 99 53 60 62 82 109 57 121 35 73 7 102Z"/>
+    <path fill="var(--kresba-oranzova)" d="M0 0 99 53 60 62 82 109 57 121 35 73 7 102Z"/>
+    <path d="M12 19 75 52" stroke="var(--kresba-papir)" opacity=".72" stroke-linecap="round"/>
+  </g>
+  <path d="M363 116l-4-10m-1 35-10 2m17-12-8-2" stroke="var(--kresba-jiskra)" stroke-width="4.5" stroke-linecap="round"/>
+</svg>

@@ -38,9 +38,9 @@ vzory:
   - |
     Trace obsahuje akce s call logem, snapshoty DOM, Network s hlavičkami a těly, Console a zdroj testu. Když odpověď serveru sedí a stránka ukazuje jiné, chyba je v zobrazení; když odpověď neodpovídá zadání, hledej v odeslaných datech a na serveru. V tělech požadavků je heslo čitelně a v hlavičkách cookie `sessionId`, proto trace nepatří do veřejného ticketu.
   - |
-    Projdi trace od první akce a u každé se ptej, jestli po ní stránka i odpovědi serveru odpovídají tomu, co test předpokládá. Dobrá odpověď rozlišuje krok příčiny od kroku projevu, vysvětlí, proč mezi nimi test pokračoval, a u každého zdroje (snapshoty, Network, Console) řekne, co prozradil.
+    Projdi trace od první akce a u každé se ptej, jestli po ní stránka i odpovědi serveru odpovídají tomu, co test předpokládá. Dobrá odpověď rozlišuje krok příčiny od kroku projevu, vysvětlí, proč mezi nimi test pokračoval, a u každého zdroje (snapshoty, Network, Console) řekne, co prozradil. Svůj rozbor porovnej s úvodním komentářem vzorového řešení `kurzy/playwright/reseni/m08/02-zahada.spec.ts`.
   - |
-    Zaměř se na to, co zelený běh dokazuje a co ne. Dobrá odpověď navrhne dvě zkoušky: dočasně vyvolat stejnou příčinu a zkontrolovat, na kterém řádku a s jakou hláškou test spadne, a zapnout bug na cenu a ověřit, že test dál zčervená.
+    Zaměř se na to, co zelený běh dokazuje a co ne. Dobrá odpověď navrhne dvě zkoušky: dočasně vyvolat stejnou příčinu a zkontrolovat, na kterém řádku a s jakou hláškou test spadne, a zapnout bug na cenu a ověřit, že test dál zčervená. Obě zkoušky porovnej s komentáři u aserce po přihlášení a u ceny ve vzorovém řešení `kurzy/playwright/reseni/m08/02-zahada.spec.ts`.
   - |
     Trace se hodí na už proběhlý test a na CI, `--debug` s Inspectorem na krokování živé stránky, breakpoint nebo `console.log` na hodnoty v kódu, například který řádek dat se zrovna zpracovává. Trace neukáže proměnné v testu a `console.log` neukáže, jak vypadala stránka.
   - |

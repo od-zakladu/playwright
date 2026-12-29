@@ -1,0 +1,50 @@
+<svg viewBox="0 0 480 370" fill="none" role="img" aria-label="Směrovka První vlevo ukazuje na levé ze tří stejných dveří, u jejichž kliky je kurzor, ale jmenovka Košík visí na pravých dveřích.">
+  <defs>
+    <pattern id="playwright-m05-l01-body" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.7" fill="var(--kresba-tecky)"/></pattern>
+    <pattern id="playwright-m05-l01-rastr" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.45" fill="var(--kresba-stin)"/></pattern>
+    <g id="playwright-m05-l01-dvere" stroke="var(--klavesa-obrys)" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M0 180V12Q0 0 12 0H92Q104 0 104 12V180Z" fill="var(--klavesa-bok)"/>
+      <path d="M8 180V15Q8 7 16 7H92Q104 7 104 17V180Z" fill="var(--klavesa)"/>
+      <path d="M22 75V52C22 11 90 11 90 52V75Q90 82 83 82H29Q22 82 22 75Z" fill="var(--kresba-hrana)"/>
+      <path d="M30 50Q30 34 47 30" stroke="var(--kresba-lesk)"/>
+      <path d="M29 139H83Q90 139 90 146V158Q90 165 83 165H29Q22 165 22 158V146Q22 139 29 139Z" fill="var(--kresba-hrana)"/>
+      <path d="M32 147H64" stroke="var(--kresba-lesk)"/>
+      <path transform="translate(3 6)" d="M68 113A11 11 0 1 0 90 113A11 11 0 1 0 68 113Z" fill="var(--klavesa-obrys)"/>
+      <path d="M68 113A11 11 0 1 0 90 113A11 11 0 1 0 68 113Z" fill="var(--kresba-papir)"/>
+      <path d="M73 112Q74 108 78 108" stroke="var(--kresba-ledova-bok)" stroke-width="3"/>
+    </g>
+  </defs>
+  <path d="M17 105H61V61H171V17H369V39H435V105H457V259H391V303H259V347H105V325H39V259H17Z" fill="url(#playwright-m05-l01-body)"/>
+  <g transform="translate(57 128) rotate(-13)" stroke="var(--klavesa-obrys)" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M-25 168Q-30 139 0 139H336Q371 139 379 168L390 223Q395 246 368 246H-3Q-25 246-25 225Z" fill="url(#playwright-m05-l01-rastr)" stroke="none"/>
+    <path d="M7 5H344Q365 5 365 25V181Q365 195 355 204L341 217Q333 224 317 224H-2Q-22 224-22 204V39Q-22 26-13 18Z" fill="var(--kresba-hrana)"/>
+    <path d="M-17 217 8 193H362Q360 200 353 206L341 217Q333 224 317 224H-2Q-12 224-17 217Z" fill="var(--klavesa-bok)"/>
+    <path d="M0 18Q0 0 18 0H347Q365 0 365 18V182Q365 202 345 202H20Q0 202 0 182Z" fill="var(--klavesa)"/>
+    <path d="M8 19Q8 8 20 8H345Q356 8 357 19" stroke="var(--kresba-lesk)" stroke-width="4"/>
+    <path d="M-12 43V65" stroke="var(--kresba-jiskra)" stroke-width="5"/>
+    <path d="M22 213H311Q329 213 335 207" stroke="var(--klavesa)" stroke-width="3.5"/>
+    <use href="#playwright-m05-l01-dvere" x="14" y="13"/>
+    <use href="#playwright-m05-l01-dvere" x="131" y="13"/>
+    <use href="#playwright-m05-l01-dvere" x="248" y="13"/>
+    <g transform="translate(300 33) rotate(6)">
+      <path d="M-43 27 0 0 43 27" stroke="var(--klavesa-pismo)" stroke-width="4"/>
+      <circle r="5" fill="var(--klavesa-obrys)"/>
+      <path transform="translate(3 6)" d="M-50 21H50Q61 21 61 32V58Q61 69 50 69H-50Q-61 69-61 58V32Q-61 21-50 21Z" fill="var(--klavesa-obrys)"/>
+      <path d="M-50 21H50Q61 21 61 32V58Q61 69 50 69H-50Q-61 69-61 58V32Q-61 21-50 21Z" fill="var(--kresba-papir)"/>
+      <text x="0" y="56" text-anchor="middle" fill="var(--klavesa-pismo)" stroke="none" font-family="var(--f-display)" font-weight="800" font-size="32" letter-spacing="-.5">Košík</text>
+    </g>
+    <path d="M58 120 42 116M66 106 54 97M101 104 108 94" stroke="var(--kresba-jiskra)" stroke-width="5"/>
+    <g transform="translate(91 126) rotate(72) scale(.76)" stroke-width="5.5">
+      <path transform="translate(3 6)" d="M0 0 99 53 60 62 82 109 57 121 35 73 7 102Z" fill="var(--klavesa-obrys)"/>
+      <path d="M0 0 99 53 60 62 82 109 57 121 35 73 7 102Z" fill="var(--kresba-oranzova)"/>
+      <path d="M12 19 75 52" stroke="var(--kresba-papir)" opacity=".72"/>
+    </g>
+  </g>
+  <g transform="translate(106 125) rotate(-26)" stroke="var(--klavesa-obrys)" stroke-width="4.5" stroke-linejoin="round">
+    <path transform="translate(3 6)" d="M0 0 52-41V-27H214Q226-27 226-15V15Q226 27 214 27H52V41Z" fill="var(--klavesa-obrys)"/>
+    <path d="M0 0 52-41V-27H214Q226-27 226-15V15Q226 27 214 27H52V41Z" fill="var(--kresba-broskev)"/>
+    <text x="138" y="11" text-anchor="middle" fill="var(--klavesa-pismo)" stroke="none" font-family="var(--f-display)" font-weight="800" font-size="32" letter-spacing="-.5">První vlevo</text>
+  </g>
+  <path transform="translate(39 86)" fill="var(--accent)" d="M0-23Q2-2 19 0Q2 3 0 23Q-3 3-19 0Q-3-3 0-23Z"/>
+  <path transform="translate(448 88) scale(.96)" fill="var(--kresba-oranzova)" d="M0-23Q2-2 19 0Q2 3 0 23Q-3 3-19 0Q-3-3 0-23Z"/>
+</svg>

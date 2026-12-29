@@ -137,6 +137,8 @@ cviceni:
     bug: kosik-soucet
 ---
 
+{{grafika m06-l02-kresba | Když čekáš na fajfku, web-first aserce kontroluje stránku znovu a znovu. Skončí, jakmile se fajfka objeví nebo vyprší časový limit.}}
+
 Lekce o [akcích](#/lekce/m06-l01) skončila radou: po akci ověř její viditelný výsledek. Tahle je
 o tom ověření. Právě na něm se rozhoduje, jestli test projde, nebo spadne, a jestli se jeho barvě
 dá věřit.

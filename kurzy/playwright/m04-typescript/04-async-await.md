@@ -158,6 +158,8 @@ cviceni:
     bug: nadpis-preklep
 ---
 
+{{grafika m04-l04-kresba | Pořadový lístek dostaneš hned, na výsledek si počkáš. S `await` se pozastaví jen tvoje funkce a ostatní práce běží dál.}}
+
 Od [M3](#/lekce/m03-l01/precti-co-vzniklo) stojí `await` na začátku skoro každého řádku testu. Dnes přijde
 důvod, co se při tom děje a hlavně co se stane, když `await` chybí. Hlášky a výsledky v lekci
 pocházejí z běhů na Playwrightu 1.65 proti e-shopu kurzu.

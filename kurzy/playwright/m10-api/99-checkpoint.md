@@ -13,7 +13,7 @@ otazky:
   - "Kdy použiješ `await expect(odpoved).toBeOK()` a kdy `expect(odpoved.status()).toBe(404)`? Co by se stalo s testem s `not.toBeOK()`, kdyby server začal vracet 500?"
   - "Jak se liší fixture `request`, `page.request` a `playwright.request.newContext()`? Co z toho sdílí cookies se stránkou a co dostane nastavení z configu (`baseURL`, bug hlavičku)?"
   - "Co je hybridní test a co v něm patří do API a co do UI? Proč se ověřuje odpověď každého přípravného kroku a proč by sada neměla mít hybridní všechny testy?"
-  - "Co je v souboru se `storageState` a proč patří do `.gitignore`? Co by se stalo s testy, které po restartu e-shopu načtou včerejší soubor?"
+  - "Co je v souboru se `storageState` a proč patří do `.gitignore`? Co by se stalo s testy, které po restartu e-shopu načtou dřív uložený soubor?"
   - "Vysvětli setup projekt s `dependencies`: co se spustí kdy a co se stane, když setup selže. Proč v kurzu v configu není a co ho nahrazuje?"
   - "Proč worker fixture `adminStav` dostává `baseURL` ručně?"
   - "Dva testy košíku sdílejí přihlášení přes `storageState` a občas si navzájem rozbijí výsledek. Proč a jak to opravit? Kdy je naopak sdílené přihlášení v pořádku?"
@@ -34,7 +34,7 @@ vzory:
   - |
     Soubor obsahuje cookies a `localStorage`, v našem případě `sessionId`, a platná cookie je přihlášený účet, proto do Gitu nepatří. O platnosti session rozhoduje server: po restartu e-shopu ji nezná, testy běží jako nepřihlášené a Playwright při načtení souboru nic nehlásí.
   - |
-    Setup projekt (soubory `*.setup.ts`) se přihlásí a uloží stav, závislý projekt začne až po něm; když setup selže, závislé testy se nespustí (`did not run`). V kurzu v configu není, protože `storageState` v `use` by zasáhl všechny testy včetně dřívějších cvičení. Nahrazuje ho worker fixture, která přepíše fixture `storageState`.
+    Setup projekt se přihlásí a uloží stav, závislý projekt začne až po něm; když setup selže, závislé testy se nespustí (`did not run`). V kurzu v configu není, protože `storageState` v `use` by zasáhl všechny testy včetně dřívějších cvičení. Nahrazuje ho worker fixture, která přepíše fixture `storageState`.
   - |
     Volby z `use` Playwright doplňuje až poté, co zná `storageState`, a tato worker fixture se chystá ještě před ním. `baseURL` proto musí dostat ručně, jinak požadavek s relativní adresou skončí chybou o neplatné URL.
   - |
@@ -44,11 +44,11 @@ vzory:
   - |
     Nález patří do bug reportu a test má popisovat správné chování; do opravy ho označ `test.fail()` s odkazem na chybu, až ověříš, že padá ze správného důvodu. Po `abort()` stránka nedostane žádnou odpověď a uživatel uvidí „Nepodařilo se načíst produkty.“. S podvrženým prázdným seznamem uvidí „Žádné produkty nenalezeny“ a „0 produktů“.
   - |
-    Zaměř se na to, odkud data v testu přicházejí a která část systému se tím vůbec nespustí. „Mock, který lže“ vysvětli na rozdílu mezi podvrženou a skutečnou odpovědí. U cvičení si u každého testu řekni, jestli řazení provádí server, nebo ho nahrazují tvoje data, a u parametru odděl, co dokládá odeslaný požadavek a co až vykreslená stránka.
+    Mock se hodí na stavy, které jinak spolehlivě nevyrobíš: chyby serveru, okrajová data a cizí služby; škodí tam, kde nahradí právě to, co má test ověřit. Mock, který lže, nemá tvar skutečné odpovědi, takže test prochází nad daty, která server neposílá. U cvičení si u každého testu řekni, jestli řazení provádí server, nebo ho nahrazují tvoje data, a závěr porovnej s komentáři u testu řazení ve vzorovém řešení `kurzy/playwright/reseni/m10/03-mock-produkty.spec.ts`. Parametr ověříš tak, že `page.waitForResponse` uložíš před výběrem kategorie a z adresy odpovědi ho přečteš přes `searchParams.get('category')`. O UI to neříká nic, vykreslené karty ověř zvlášť.
 ---
 
 M10 přidal do tvé sady patro pod UI: přímou práci s API. Tři lekce ukazují tři způsoby,
-jak API v testech využít.
+jak API v testech využít, a čtvrtá, jak více testům rozdat jedno přihlášení.
 
 ## Jak do sebe lekce zapadají
 
@@ -56,7 +56,7 @@ jak API v testech využít.
 flowchart TD
   A["L1 API testy<br/>request: testuješ API samotné"] --> B["L2 Hybridní testy<br/>page.request: API připraví stav,<br/>UI se ověří"]
   B --> C["L3 Mockování<br/>page.route: podvržené<br/>odpovědi pro UI"]
-  B --> S["storageState<br/>setup projekt / worker fixture"]
+  B --> S["L4 Sdílené přihlášení<br/>storageState: jedno přihlášení<br/>pro víc testů"]
   M2["M2 HTTP, cookies"] --> A
   M9["M9 fixtures"] --> B
   M9 --> S
@@ -67,10 +67,11 @@ flowchart TD
 - **[API testy](#/lekce/m10-l01)** ověřují server přímo: status, tvar odpovědi, pravidla a
   negativní scénáře. Rychle, stabilně a s dosahem, který UI nemá.
 - **[Hybridní testy](#/lekce/m10-l02)** zkracují cestu k předpokladům. Zásadní je rozdíl mezi
-  `request` (vlastní cookies) a `page.request` (cookies stránky). Sdílené přihlášení přes
-  `storageState` šetří čas, ale sdílí i session na serveru.
+  `request` (vlastní cookies) a `page.request` (cookies stránky).
 - **[Mockování](#/lekce/m10-l03)** vyvolá stavy, které na serveru nevyrobíš. Smí ale nahrazovat
   jen okolí testovaného chování a musí mít tvar skutečné odpovědi.
+- **[Sdílené přihlášení](#/lekce/m10-l04)** přes `storageState` šetří čas, ale sdílí i session na
+  serveru. Hodí se k testům, které jen čtou.
 
 ## Sebehodnocení
 
@@ -82,12 +83,12 @@ Projdi si seznam. Co nemůžeš zaškrtnout s jistotou, je téma k probrání.
 - [ ] Vím, jak `request` pracuje s cookies a co přebírá z configu.
 - [ ] Napíšu hybridní test přes `page.request` a vím, proč ne přes fixture `request`.
 - [ ] Vím, co je storageState, jak se ukládá a načítá a proč nepatří do Gitu.
-- [ ] Rozumím setup projektu s `dependencies` a umím sdílet přihlášení worker fixturou bez úpravy configu.
+- [ ] Vím, k čemu je setup projekt s `dependencies`, a umím sdílet přihlášení worker fixturou bez úpravy configu.
 - [ ] Vím, kdy sdílené přihlášení porušuje izolaci testů.
 - [ ] Umím podvrhnout, upravit i přerušit odpověď přes `page.route` a napsat správný vzor URL.
 - [ ] Ověřím odposlechem, jaké parametry UI poslalo na API.
 - [ ] Umím rozhodnout, kdy mockovat a kdy ne, a hlídat, aby mock odpovídal skutečnosti.
-- [ ] Všechna tři cvičení M10 mám ověřená v učebnici.
+- [ ] Všechna čtyři cvičení M10 mám ověřená v učebnici.
 
 :::tip Hon na bugy: chyby v API
 Po checkpointu se v [Honu na bugy](#/hon) odemkne poslední úroveň. Tajné chyby jsou v API a některé z UI vůbec neuvidíš. Zkus si i [zkoušku odolnosti](#/hon): ukáže, které testy z celé tvé sady jsou křehké.

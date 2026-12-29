@@ -162,6 +162,8 @@ cviceni:
     bug: refaktor-css
 ---
 
+{{grafika m05-l01-kresba | Když se změní pořadí, „První vlevo“ tě zavede ke špatným dveřím. Odkaz na košík hledej podle role a jména „Košík“.}}
+
 V [M3](#/lekce/m03-l01/vyber-lokatoru-bez-nahravani) lokátory psal Codegen a stačilo jim rozumět přibližně. Od téhle lekce
 je vybíráš: co lokátor v Playwrightu je, proč selektory zkopírované z DevTools snadno zkřehnou
 a podle čeho volit tak, aby test přežil změny, které uživatel nevidí.

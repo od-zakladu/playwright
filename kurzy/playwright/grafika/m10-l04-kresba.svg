@@ -1,0 +1,52 @@
+<svg viewBox="0 0 480 380" fill="none" role="img" aria-label="Propustka s nápisem Přihlášeno visí na šňůrce před třemi otevřenými dveřmi za sebou.">
+  <defs>
+    <pattern id="playwright-m10-l04-body" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.7" fill="var(--kresba-tecky)"/></pattern>
+    <pattern id="playwright-m10-l04-rastr" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.45" fill="var(--kresba-stin)"/></pattern>
+  </defs>
+  <path d="M25 121H91V57H218V23H417V66H461V217H421V276H362V344H99V313H25Z" fill="url(#playwright-m10-l04-body)"/>
+  <path d="M145 193 428 104 463 131 208 249Z" fill="url(#playwright-m10-l04-rastr)"/>
+  <g stroke="var(--klavesa-obrys)" stroke-linejoin="round" stroke-width="4.5">
+    <g transform="translate(370 17) scale(.73)" stroke-width="4.25">
+      <path d="M0 148V23Q0 17 6 16L90 0Q97-1 97 6V129L87 133 0 148Z" fill="var(--klavesa-obrys)" transform="translate(3 6)"/>
+      <path d="M0 148V23Q0 17 6 16L90 0Q97-1 97 6V129L87 133 0 148Z" fill="var(--kresba-papir)"/>
+      <path d="M13 146V28L84 14V133Z" fill="var(--kresba-ledova)"/>
+      <path d="M23 144V36L84 24V133Z" fill="var(--klavesa-obrys)"/>
+      <path d="M84 14 133 31Q138 33 138 39V153Q138 159 132 156L84 133Z" fill="var(--kresba-hrana)"/>
+      <circle cx="121" cy="91" r="8" fill="var(--kresba-papir)"/>
+    </g>
+    <g transform="translate(270 36) scale(.87)" stroke-width="4.5">
+      <path d="M0 148V23Q0 17 6 16L90 0Q97-1 97 6V129L87 133 0 148Z" fill="var(--klavesa-obrys)" transform="translate(3 6)"/>
+      <path d="M0 148V23Q0 17 6 16L90 0Q97-1 97 6V129L87 133 0 148Z" fill="var(--kresba-papir)"/>
+      <path d="M13 146V28L84 14V133Z" fill="var(--kresba-ledova)"/>
+      <path d="M23 144V36L84 24V133Z" fill="var(--klavesa-obrys)"/>
+      <path d="M84 14 133 31Q138 33 138 39V153Q138 159 132 156L84 133Z" fill="var(--kresba-oranzova)"/>
+      <circle cx="121" cy="91" r="8" fill="var(--kresba-papir)"/>
+    </g>
+    <g transform="translate(143 59)">
+      <path d="M0 148V23Q0 17 6 16L90 0Q97-1 97 6V129L87 133 0 148Z" fill="var(--klavesa-obrys)" transform="translate(3 6)"/>
+      <path d="M0 148V23Q0 17 6 16L90 0Q97-1 97 6V129L87 133 0 148Z" fill="var(--kresba-papir)"/>
+      <path d="M13 146V28L84 14V133Z" fill="var(--kresba-ledova)"/>
+      <path d="M23 144V36L84 24V133Z" fill="var(--klavesa-obrys)"/>
+      <path d="M84 14 133 31Q138 33 138 39V153Q138 159 132 156L84 133Z" fill="var(--kresba-hrana)"/>
+      <circle cx="121" cy="91" r="8" fill="var(--kresba-papir)"/>
+    </g>
+  </g>
+  <path d="M237 86l34 12m80-38 30 10m57-31 25 9" stroke="var(--kresba-jiskra)" stroke-linecap="round" stroke-width="4"/>
+  <path transform="translate(76 141) scale(.86)" fill="var(--accent)" d="M0-23Q2-2 19 0Q2 3 0 23Q-3 3-19 0Q-3-3 0-23Z"/>
+  <path transform="translate(395 220)" fill="var(--kresba-oranzova)" d="M0-23Q2-2 19 0Q2 3 0 23Q-3 3-19 0Q-3-3 0-23Z"/>
+  <g transform="translate(20 225) rotate(-13)">
+    <path d="M7 79Q0 59 25 59H264Q287 59 297 81L324 155Q333 178 307 178H65Q45 178 38 160Z" fill="url(#playwright-m10-l04-rastr)"/>
+    <g stroke="var(--klavesa-obrys)" stroke-width="4.5" stroke-linejoin="round">
+      <path d="M3 20Q1 2 24 2H242Q263 2 272 23L302 104Q306 113 303 123L299 139Q296 154 277 154H55Q34 154 27 136L-3 59Q-6 52-4 44Z" fill="var(--kresba-hrana)"/>
+      <path d="M30 142Q38 154 55 154H277Q296 154 299 139L304 114 42 114Z" fill="var(--klavesa-bok)"/>
+      <path d="M4 31Q-4 2 24 2H242Q263 2 272 23L302 104Q311 128 285 128H60Q40 128 33 110Z" fill="var(--klavesa)"/>
+    </g>
+    <path d="M14 32Q8 12 27 12H240Q255 12 263 28" stroke="var(--kresba-lesk)" stroke-width="4" stroke-linecap="round"/>
+    <path d="M53 140H282Q291 140 294 134" stroke="var(--klavesa)" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M107 26H168Q177 26 179 33Q181 40 172 40H111Q102 40 100 33Q98 26 107 26Z" fill="var(--klavesa-obrys)"/>
+    <text transform="translate(154 100) skewX(19)" text-anchor="middle" fill="var(--klavesa-pismo)" font-family="var(--f-display)" font-size="44" font-weight="800" letter-spacing="-1.5">Přihlášeno</text>
+    <path d="M239 42l10-12m-1 23 16-5m-38-11 1-13" stroke="var(--kresba-jiskra)" stroke-width="5" stroke-linecap="round"/>
+    <path d="M128 34C122-12 22-27 27-93C31-151 92-181 97-113C101-65 143-35 152 33" stroke="var(--klavesa-obrys)" stroke-width="13" stroke-linecap="round"/>
+    <path d="M128 34C122-12 22-27 27-93C31-151 92-181 97-113C101-65 143-35 152 33" stroke="var(--kresba-oranzova)" stroke-width="6" stroke-linecap="round"/>
+  </g>
+</svg>

@@ -17,7 +17,11 @@ export const IKONY = ['compass', 'link', 'triangle-alert', 'lightbulb', 'mouse-p
   'file-code', 'shield-alert',
   'key-round', 'trophy', 'lock-open', 'eye', 'crosshair', 'folder-open', 'message-square-warning', 'party-popper',
   // Portfolio (web/)
-  'layers', 'arrow-up', 'arrow-down', 'chevron-down'];
+  'layers', 'arrow-up', 'arrow-down', 'chevron-down',
+  // Přehled kurzu a stránka modulu
+  'chevron-right',
+  // Řazení řádků kódu (kurz Programování)
+  'grip-vertical'];
 
 export function sestavSprite(dir, ikony = IKONY) {
   const symboly = ikony.map((n) => {

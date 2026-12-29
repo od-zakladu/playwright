@@ -183,6 +183,8 @@ cviceni:
     bez_preskocenych: true
 ---
 
+{{grafika m13-l03-kresba | AI ti může navrhnout cestu, ale volant držíš ty. U každého testu ověř, co hlídá a jestli s chybou zčervená.}}
+
 AI asistent napíše Playwright test za pár sekund a výsledek vypadá přesvědčivě. Právě v tom
 je riziko. V téhle lekci ho použiješ tak, jak ho má smysl používat: jako rychlého pomocníka
 na rutinu, jehož práci kontroluješ stejně přísně jako kód kolegy. Navazuje na lekce

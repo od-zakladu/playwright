@@ -144,6 +144,8 @@ kviz:
           stejně slepý jako E2E test bez ověření.
 ---
 
+{{grafika m00-l02-kresba | Kurzor kliká na jedno tlačítko za druhým. Automatický test tuhle práci opakuje za tebe, ty se staráš o jeho údržbu.}}
+
 V minulé lekci šlo o to, jak poznat, že test něco hlídá. Teď o krok zpátky: proč testy
 automatizovat a kdy to raději nedělat. Tuhle otázku v týmu dřív nebo později někdo položí a
 odpověď „protože je to moderní“ neobstojí.

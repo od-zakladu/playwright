@@ -1,0 +1,44 @@
+<svg viewBox="0 0 480 398" fill="none" role="img" aria-label="Kouř ze zapálené sirky stoupá k hlásiči kouře, který spustil poplach.">
+  <defs>
+    <pattern id="playwright-m13-l02-body" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.7" fill="var(--kresba-tecky)"/></pattern>
+    <pattern id="playwright-m13-l02-rastr" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.45" fill="var(--kresba-stin)"/></pattern>
+  </defs>
+  <path d="M37 94H103V50H191V28H367V72H433V204H389V314H323V358H147V336H81V270H37Z" fill="url(#playwright-m13-l02-body)"/>
+  <g transform="translate(239 121) rotate(-13)" stroke="var(--klavesa-obrys)" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M-148 32C-148-18-77-58 15-58S179-18 179 32S106 121 15 121S-148 81-148 32Z" fill="url(#playwright-m13-l02-rastr)" stroke="none"/>
+    <path d="M-152 0V43C-152 90-84 128 0 128S152 90 152 43V0Z" fill="var(--kresba-hrana)"/>
+    <path d="M-112 100V53L152 0V43C152 90 84 128 0 128Q-66 128-112 100Z" fill="var(--klavesa-bok)"/>
+    <path d="M-139 46V60M-123 62V77M-101 75V93M-77 85V104M-52 92V111M-26 96V115M0 97V116M26 96V115M52 92V111M77 85V104M101 75V93M123 62V77M139 46V60" stroke-width="9"/>
+    <path d="M-152 0C-152-47-84-85 0-85S152-47 152 0S84 85 0 85S-152 47-152 0Z" fill="var(--klavesa)"/>
+    <path d="M-141-2C-137-44-74-75 0-75Q58-75 97-56" stroke="var(--kresba-lesk)" stroke-width="4"/>
+    <path d="M-118 0C-118-34-65-61 0-61S118-34 118 0S65 61 0 61S-118 34-118 0Z" fill="var(--kresba-papir)"/>
+    <path d="M-111 9C-111-25-61-51 0-51S111-25 111 9C113-23 65-61 0-61S-118-34-118 0Q-118 12-110 21Z" fill="var(--kresba-ledova)" stroke="none"/>
+    <path d="M-118 0C-118-34-65-61 0-61S118-34 118 0S65 61 0 61S-118 34-118 0Z"/>
+    <path d="M-78-21Q-110 0-78 21M-58-15Q-79 0-58 15M78-21Q110 0 78 21M58-15Q79 0 58 15" stroke-width="8"/>
+    <path d="M-35 0C-35-12-19-22 0-22S35-12 35 0S19 22 0 22S-35 12-35 0Z" transform="translate(3 6)" fill="var(--klavesa-obrys)"/>
+    <path d="M-35 0C-35-12-19-22 0-22S35-12 35 0S19 22 0 22S-35 12-35 0Z" fill="var(--klavesa)"/>
+    <path d="M-24-4Q-16-14 3-13" stroke="var(--kresba-lesk)" stroke-width="4"/>
+    <path d="M-9 43C-9 35 9 35 9 43S-9 51-9 43Z" fill="var(--kresba-oranzova)" stroke-width="4"/>
+    <path d="M-176-36Q-200 0-176 36M-202-52Q-234 0-202 52M176-36Q200 0 176 36M202-52Q234 0 202 52" stroke="var(--klavesa-bok)" stroke-width="9"/>
+    <path d="M-127 5l-8 9M-117 21l-7 12M125-14l9-11M130 1l12-3" stroke="var(--kresba-jiskra)" stroke-width="5"/>
+  </g>
+  <path transform="translate(77 56) scale(.9)" fill="var(--accent)" d="M0-23Q2-2 19 0Q2 3 0 23Q-3 3-19 0Q-3-3 0-23Z"/>
+  <path transform="translate(397 230) scale(1.12)" fill="var(--kresba-oranzova)" d="M0-23Q2-2 19 0Q2 3 0 23Q-3 3-19 0Q-3-3 0-23Z"/>
+  <g stroke="var(--klavesa-obrys)" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M204 261C189 241 229 229 213 207Q204 195 214 183" stroke="var(--kresba-voditko)" stroke-width="9"/>
+    <path d="M180 260C169 244 189 239 182 225" stroke="var(--kresba-voditko)" stroke-width="6"/>
+    <g transform="translate(4 23)">
+      <g transform="translate(207 304) rotate(23)">
+        <path d="M0-9H138Q143-9 143-4V4Q143 9 138 9H0Z" transform="translate(3 6)" fill="var(--klavesa-obrys)"/>
+        <path d="M0-9H138Q143-9 143-4V4Q143 9 138 9H0Z" fill="var(--kresba-broskev)"/>
+        <path d="M17 3H127" stroke="var(--kresba-broskev-bok)" stroke-width="4"/>
+      </g>
+      <path d="M184 308C152 286 172 276 155 263Q172 264 180 274C178 261 205 257 199 246Q225 257 218 276Q229 272 234 261C250 281 237 305 212 314Z" fill="var(--klavesa)"/>
+      <path d="M191 304Q172 289 188 277Q190 284 197 286Q194 274 208 266C206 278 229 283 212 305Z" fill="var(--kresba-lesk)" stroke="none"/>
+      <path d="M184 294C193 280 221 292 223 305Q226 319 211 324C197 329 173 311 184 294Z" transform="translate(3 6)" fill="var(--klavesa-obrys)"/>
+      <path d="M184 294C193 280 221 292 223 305Q226 319 211 324C197 329 173 311 184 294Z" fill="var(--kresba-oranzova)"/>
+      <path d="M192 299Q198 295 207 301" stroke="var(--kresba-jiskra)" stroke-width="4"/>
+      <path d="M141 271l-17-6M148 289l-18 6M251 270l15-9M253 288l18 3" stroke="var(--klavesa-bok)" stroke-width="5"/>
+    </g>
+  </g>
+</svg>

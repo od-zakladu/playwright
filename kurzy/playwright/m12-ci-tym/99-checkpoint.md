@@ -34,11 +34,11 @@ vzory:
   - |
     Vývojář dostane selhání s očekávanou a skutečnou hodnotou, trace a commit. Product owner stav klíčových toků, hlavně objednávky. Management odpověď, jestli se dá vydat, jaká jsou rizika a trend. Každý se rozhoduje o něčem jiném, proto nestačí všem poslat odkaz na report.
   - |
-    U každého ze tří nálezů ukaž, jaká chyba v aplikaci by kvůli němu prošla bez povšimnutí, a podle toho je seřaď. Dobré review uvádí důvod a návrh opravy a kosmetiku nechává na konec. Které nálezy se bez bug módu neukážou, ověř spuštěním souboru se zapnutými chybami.
+    U každého ze tří nálezů ukaž, jaká chyba v aplikaci by kvůli němu prošla bez povšimnutí, a podle toho je seřaď. Dobré review uvádí důvod a návrh opravy a kosmetiku nechává na konec. Které nálezy se bez bug módu neukážou, ověř spuštěním souboru se zapnutými chybami. Hotové review porovnej se vzorovým v `kurzy/playwright/reseni/m12/02-review.md`.
   - |
     Chybějící test je viditelná mezera, zelený test bez ověření dává falešnou jistotu: oblast se považuje za pokrytou a ručně se nekontroluje. Že umí zčervenat, doložíš dočasnou změnou očekávané hodnoty nebo zapnutým bugem.
   - |
-    Rozděl své nálezy na ty, které jdou poznat z tvaru kódu, a ty, ke kterým je potřeba znát požadavek na aplikaci. U `no-floating-promises` se zaměř na to, jestli z textu volání poznáš, co vrací. U chybějícího `await` popiš, jak by se mohl projevit v běhu testu.
+    Lintr najde chyby poznatelné z kódu: chybějící `await` a s pluginem pro Playwright i `waitForTimeout`, podmínky v testu, test bez aserce nebo `.skip`. Nepozná, jestli test ověřuje správnou věc a dost přesně, to zůstává na review; své nálezy rozděl podle téhle hranice. Z textu `page.goto('/x')` není vidět, že volání vrací Promise, proto se pravidlo ptá TypeScriptu na typy. Bez `await` test pokračuje dřív, než operace doběhne: může spadnout na matoucí hlášce, padat jen občas, nebo projít, aniž by něco ověřil. Co který nástroj hlásí, si ověř v oddílu [Lint: chybějící await](#/lekce/m12-l02/lint-chybejici-await).
   - |
     Chybí viditelnost, ticket, vlastník, termín a náhradní ověření. `test.fixme` s anotací odkazující na ticket test vůbec nespustí. Tag `@karantena` s `--grep-invert` v hlavním běhu a neblokujícím krokem ho nechá běžet stranou, takže je vidět, jestli padá dál. Když trace ukáže chybu aplikace, patří z toho bug report, ne karanténa.
   - |

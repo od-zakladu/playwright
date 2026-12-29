@@ -136,6 +136,8 @@ cviceni:
     bug: produkt-404
 ---
 
+{{grafika m10-l01-kresba | V API testu pošleš požadavek rovnou serveru, jako lístek zadním vchodem. Pak ověříš, co ti server vrátil.}}
+
 Stránka e-shopu si data o produktech bere ze serveru přes API. Dosud testy chodily k serveru
 oklikou přes prohlížeč. V téhle lekci ho budeš testovat napřímo: požadavek, odpověď a ověření,
 bez jediné otevřené stránky.

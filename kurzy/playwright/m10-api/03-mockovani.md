@@ -143,6 +143,8 @@ cviceni:
     bug: razeni-ceny
 ---
 
+{{grafika m10-l03-kresba | Za výlohou je jen trám. Když stránce místo serveru odpovíš ty, ověříš, jak na odpověď zareaguje, ale nezjistíš, co by vrátil server.}}
+
 Co uvidí uživatel e-shopu, když je katalog prázdný, server spadne nebo vypadne síť? Na
 testovacím prostředí tyhle stavy na povel nevyrobíš, a když ano, rozbiješ ho i ostatním. V téhle
 lekci je vyrobíš jen pro prohlížeč svého testu.
@@ -385,7 +387,7 @@ Tady je test hledání, který vypadá rozumně. Route zachytí jen dotaz s para
 ```ts
 test('hledání „playwright“ najde dva produkty', async ({ page }) => {
   const kniha = { id: 1, name: 'Playwright Handbook', price: 599, category: 'knihy',
-    image: '/images/products/playwright-handbook.svg', stock: 10, description: 'Průvodce' };
+    image: '/images/products/playwright-handbook.webp', stock: 10, description: 'Průvodce' };
   const plakat = { ...kniha, id: 7, name: 'Selenium vs Playwright Poster', price: 199 };
   await page.route('**/api/products?search=*', (route) =>
     route.fulfill({ json: { success: true, products: [kniha, plakat], total: 2 } }));

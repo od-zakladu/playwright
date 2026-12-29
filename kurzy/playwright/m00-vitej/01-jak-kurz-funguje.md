@@ -130,6 +130,8 @@ cviceni:
     overeni: rucni
 ---
 
+{{grafika m00-l01-kresba | První klávesa zapadá na místo, čeká tě dalších čtrnáct. Každá je jeden modul kurzu.}}
+
 Začíná kurz automatizace testů s Playwrightem a TypeScriptem. V téhle lekci se ještě nic
 neprogramuje: zorientuješ se v kurzu a v učebnici, aby pak pozornost mohla patřit obsahu,
 a ne ovládání.

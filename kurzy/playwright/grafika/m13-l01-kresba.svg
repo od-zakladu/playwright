@@ -1,0 +1,42 @@
+<svg viewBox="0 0 480 320" fill="none" role="img" aria-label="Zpod odlepeného rohu velké oranžové nálepky s fajfkou vylézá brouk.">
+  <defs>
+    <pattern id="playwright-m13-l01-body" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.7" fill="var(--kresba-tecky)"/></pattern>
+    <pattern id="playwright-m13-l01-rastr" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.45" fill="var(--kresba-stin)"/></pattern>
+  </defs>
+  <path d="M25 92H91V47H223V18H355V59H431V165H455V245H367V289H169V267H59V201H25Z" fill="url(#playwright-m13-l01-body)"/>
+  <path transform="translate(27 183) scale(.85)" fill="var(--accent)" d="M0-23Q2-2 19 0Q2 3 0 23Q-3 3-19 0Q-3-3 0-23Z"/>
+  <path transform="translate(420 94) scale(1.05)" fill="var(--kresba-oranzova)" d="M0-23Q2-2 19 0Q2 3 0 23Q-3 3-19 0Q-3-3 0-23Z"/>
+  <g transform="translate(33 104) rotate(-13)">
+    <path d="M6 105Q0 77 30 77H312Q347 77 354 107L387 204Q396 232 366 232H77Q47 232 38 205Z" fill="url(#playwright-m13-l01-rastr)"/>
+    <g stroke="var(--klavesa-obrys)" stroke-width="4.5" stroke-linejoin="round">
+      <path fill="var(--kresba-hrana)" d="M-1 26Q-4 2 25 2H296Q320 2 328 26L345 77Q352 100 336 119L256 195Q246 206 228 206H87Q61 206 53 182L-5 51Q-9 40-1 26Z"/>
+      <path fill="var(--klavesa-bok)" d="M62 197Q72 206 87 206H228Q246 206 256 195L336 119Q352 100 345 77L241 177H71Z"/>
+      <path fill="var(--klavesa)" d="M3 34Q-7 2 25 2H296Q320 2 328 26L345 77Q335 154 236 190H89Q64 190 56 166Z"/>
+    </g>
+    <path d="M14 37Q6 13 29 13H294Q312 13 318 31" stroke="var(--kresba-lesk)" stroke-width="4" stroke-linecap="round"/>
+    <path d="M82 198H226" stroke="var(--klavesa)" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M76 99Q72 95 76 90L92 72Q96 68 101 72L147 105 205 35Q209 30 215 34L234 49Q239 53 235 58L157 151Q153 156 147 152Z" fill="var(--klavesa-pismo)"/>
+    <path d="M60 69l-12-13m4 37-18-3m41 35-10 14" stroke="var(--kresba-jiskra)" stroke-width="5.5" stroke-linecap="round"/>
+    <g transform="translate(327 181) rotate(-18)" stroke="var(--klavesa-obrys)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M-25-25-42-34-49-25M25-25 42-34 49-25M-31-3-51 1-55 12M31-3 51 1 55 12M-26 20-42 31-40 43M26 20 42 31 40 43M-12 52Q-16 70-29 75M12 52Q16 70 29 75" stroke-width="5.5"/>
+      <path d="M-23 32Q-23 14 0 14Q23 14 23 32V42Q23 62 0 62Q-23 62-23 42Z" transform="translate(3 6)" fill="var(--klavesa-obrys)"/>
+      <path d="M-23 32Q-23 14 0 14Q23 14 23 32V42Q23 62 0 62Q-23 62-23 42Z" fill="var(--kresba-hrana)"/>
+      <path d="M0-48C-23-48-34-27-34-4Q-34 29-8 39L0 32 8 39Q34 29 34-4C34-27 23-48 0-48Z" transform="translate(3 6)" fill="var(--klavesa-obrys)"/>
+      <path d="M0-48C-23-48-34-27-34-4Q-34 29-8 39L0 32 8 39Q34 29 34-4C34-27 23-48 0-48Z" fill="var(--kresba-oranzova)"/>
+      <path d="M0-46V32"/>
+      <g fill="var(--klavesa-pismo)" stroke="none">
+        <circle cx="-16" cy="-13" r="7"/>
+        <circle cx="16" cy="-13" r="7"/>
+        <circle cx="-14" cy="13" r="6"/>
+        <circle cx="14" cy="13" r="6"/>
+        <circle cx="-29" cy="75" r="5.5" fill="var(--kresba-hrana)" stroke="var(--klavesa-obrys)" stroke-width="4"/>
+        <circle cx="29" cy="75" r="5.5" fill="var(--kresba-hrana)" stroke="var(--klavesa-obrys)" stroke-width="4"/>
+      </g>
+      <path d="M-26-12Q-25-24-17-31M-7 51Q-1 54 6 51" stroke="var(--kresba-jiskra)" stroke-width="4"/>
+    </g>
+    <path d="M236 190Q249 146 222 95Q215 81 231 80Q299 97 345 77Q335 154 236 190Z" fill="var(--klavesa-obrys)" transform="translate(3 6)" stroke="var(--klavesa-obrys)" stroke-width="4.5" stroke-linejoin="round"/>
+    <path d="M236 190Q249 146 222 95Q215 81 231 80Q299 97 345 77Q335 154 236 190Z" fill="var(--kresba-papir)" stroke="var(--klavesa-obrys)" stroke-width="4.5" stroke-linejoin="round"/>
+    <path d="M240 186Q269 137 241 100Q296 113 341 83Q327 153 240 186Z" fill="var(--kresba-ledova)"/>
+    <path d="M256 62l-5-13m26 13 8-17m11 25 17-8" stroke="var(--kresba-jiskra)" stroke-width="5.5" stroke-linecap="round"/>
+  </g>
+</svg>

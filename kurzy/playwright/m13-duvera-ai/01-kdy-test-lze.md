@@ -122,6 +122,8 @@ cviceni:
     od_ai: true
 ---
 
+{{grafika m13-l01-kresba | I když ti test projde, v aplikaci se může skrývat chyba. Zelená říká jen to, že prošlo, co test ověřuje.}}
+
 Zelený běh je příjemný, ale sám o sobě neříká, že aplikace funguje. Říká jen, že žádná aserce
 v testech nezačala selhávat. V téhle lekci se naučíš poznat testy, kterým se zelená ani červená
 nedá věřit, a jeden takový test opravíš.
