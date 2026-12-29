@@ -23,7 +23,7 @@ vzory:
   - |
     Bez Page Objectů každý z 50 testů čeká na pole, po vypršení limitu spadne a opravuje se soubor po souboru. S Page Objecty se mění jeden řádek v konstruktoru `LoginPage`. Drahá je zkopírovaná znalost stránky, ne volba `getByLabel`: kdyby se v testech opakovalo `id`, dopadlo by to stejně, až se změní.
   - |
-    Vysvětli, co patří třídě jako šabloně a co vzniká pro každou instanci zvlášť. Při rozbíjení testu přemýšlej, kde by musela být pole, aby je dvě instance sdílely, a změnu si vyzkoušej. U `druhy` si polož otázku, jestli přiřazení vytváří nový objekt.
+    Třída je šablona, instance je konkrétní objekt, který z ní vznikne přes `new` a má vlastní hodnoty vlastností. Přiřazení `const druhy = kosik;` žádné `new` neobsahuje, takže nový košík nevznikne: `druhy` je druhé jméno pro stejný objekt a položka přidaná přes něj je i v `kosik`. U rozbití testu přemýšlej, kde by pole položek muselo ležet, aby ho dvě instance sdílely. Změnu zkus ve svém řešení: když je správná, test na vlastní položky zčervená.
   - |
     `this` je instance, na které metoda právě běží, a určuje se při volání podle toho, co stojí před tečkou. Metoda uložená do proměnné a zavolaná samostatně skončí `TypeError: Cannot read properties of undefined`, a `tsc` na to neupozorní. Volej ji přes instanci, nebo ji zabal do šipkové funkce.
   - |
@@ -35,13 +35,13 @@ vzory:
   - |
     `textContent()` přečte text jednou a `toBe` nic neopakuje, takže po změně množství může porovnat starou cenu. Page Object má vystavit lokátor a test použije `toHaveText`. Čekání na dokončení kroku patří do metody, která krok dělá, očekávaná hodnota do testu.
   - |
-    Zaměř se na to, kdy se lokátor doopravdy vyhledá a kdo tuhle vlastnost v testech nákupu používá. Další slabé místo hledej v přípravných krocích vzorového řešení: u kterého se neověřuje, jak dopadl, a kde by se jeho selhání projevilo.
+    Lokátor je jen popis, prvek se podle něj hledá až ve chvíli, kdy ho použije akce nebo aserce. Testy nákupu na `cena` nesahají, takže špatné test id nikdo nepozná. Přijde se na to, až vlastnost některý test použije, třeba v aserci `await expect(productPage.cena).toHaveText('299 Kč')`. Další slabé místo hledej v přípravných krocích vzorového řešení: u kterého se neověřuje, jak dopadl, a kde by se jeho selhání projevilo? Odpověď si ověř v tabulce v oddílu [Po cvičení: vzorové Page Objecty pod lupou](#/lekce/m09-l02/po-cviceni-vzorove-page-objecty-pod-lupou).
   - |
     Připraví se jen vyžádané fixtures a jejich závislosti. Závislost se chystá dřív než fixture, která na ní stojí, a uklízí se v opačném pořadí; na pořadí nezávislých fixtures se nespoléhá. Teardown proběhne i po selhané aserci.
   - |
     `await use(…)` předá hodnotu testu a skončí až po něm: před ním je setup, za ním teardown. Bez `await` teardown běží už během testu, takže například odhlásí uživatele hned na začátku. Když fixture `use` nezavolá vůbec, Playwright ohlásí `use() was not called in fixture`.
   - |
-    Zaměř se na to, podle čeho Playwright rozhoduje, které fixtures pro test připraví, a co má každý test vlastní. U worker fixture porovnej, jak dlouho žije ona a jak dlouho stránka.
+    Fixtures jsou líné: Playwright připraví jen ty, o které si test řekne v parametrech. Druhý test si o přihlášenou stránku neřekl a každý test má vlastní context, takže začíná nepřihlášený. Worker fixture vzniká jednou za worker a sdílí ji víc testů, kdežto `page` patří jednomu testu. Proto smí záviset jen na jiných worker fixtures a pokus skončí chybou `cannot depend on a test fixture "page"`. Sdílené přihlášení řeší uložený stav, který vyloží [M10](#/lekce/m10-l04/storagestate-prihlaseni-ulozene-stranou).
   - |
     `beforeEach` stačí na krok, který potřebují všechny testy v souboru a nic nevrací. Fixture se vyplatí, když předpoklad sdílí víc souborů, vrací hodnotu, má úklid nebo ho chce jen část testů. Fixture, o kterou si řekne až test, běží po `beforeEach`: přihlášení z košíku odejde a test skončí na domovské stránce.
 ---

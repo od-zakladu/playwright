@@ -1,0 +1,46 @@
+<svg viewBox="0 0 480 374" fill="none" role="img" aria-label="Před oknem terminálu stojí recepční zvonek a za znakem &gt; bliká oranžový kurzor.">
+  <defs>
+    <pattern id="playwright-m01-l02-body" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.7" fill="var(--kresba-tecky)"/></pattern>
+    <pattern id="playwright-m01-l02-rastr" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.45" fill="var(--kresba-stin)"/></pattern>
+  </defs>
+  <path d="M17 105H83V61H215V17H413V61H457V281H413V347H149V325H61V281H17Z" fill="url(#playwright-m01-l02-body)"/>
+  <path transform="translate(30 76) scale(.93)" fill="var(--accent)" d="M0-23Q2-2 19 0Q2 3 0 23Q-3 3-19 0Q-3-3 0-23Z"/>
+  <g transform="translate(62 99) rotate(-13)" stroke="var(--klavesa-obrys)" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M-39 97Q-42 64-9 64H331Q363 64 365 97L373 221Q375 250 344 250H-11Q-39 250-39 222Z" fill="url(#playwright-m01-l02-rastr)" stroke="none"/>
+    <path d="M8 6H324Q347 6 347 30V190Q347 203 335 213L320 226Q313 232 297 232H-2Q-27 232-27 206V47Q-27 33-17 24Z" fill="var(--kresba-hrana)"/>
+    <path d="M-22 223 8 196H345Q343 206 335 213L320 226Q313 232 297 232H-2Q-16 232-22 223Z" fill="var(--klavesa-bok)"/>
+    <path d="M0 25Q0 0 25 0H322Q347 0 347 25V181Q347 206 322 206H25Q0 206 0 181Z" fill="var(--klavesa)"/>
+    <path d="M10 31V26Q10 10 28 10H320Q333 10 337 23" stroke="var(--kresba-lesk)" stroke-width="4"/>
+    <path d="M-16 48V71" stroke="var(--kresba-jiskra)" stroke-width="5"/>
+    <path d="M17 218H160" stroke="var(--klavesa)" stroke-width="4"/>
+    <path d="M28 48H319Q333 48 333 62V177Q333 192 318 192H29Q14 192 14 177V62Q14 48 28 48Z" fill="var(--klavesa-pismo)"/>
+    <g fill="var(--kresba-papir)" stroke-width="4">
+      <circle cx="33" cy="29" r="7"/>
+      <circle cx="58" cy="29" r="7"/>
+      <circle cx="83" cy="29" r="7"/>
+    </g>
+    <path d="M63 79 119 113 63 147" stroke="var(--kresba-papir)" stroke-width="18"/>
+    <path d="M146 74H189V152H146Z" fill="var(--klavesa)" stroke="none"/>
+    <path d="M155 142V84H178" stroke="var(--kresba-lesk)" stroke-width="4"/>
+    <path d="M203 77l12-12m-5 32 19-4m-19 25 15 7" stroke="var(--kresba-jiskra)" stroke-width="5.5"/>
+  </g>
+  <path transform="translate(446 74) scale(1.09)" fill="var(--kresba-oranzova)" d="M0-23Q2-2 19 0Q2 3 0 23Q-3 3-19 0Q-3-3 0-23Z"/>
+  <g transform="translate(351 311) rotate(-8)" stroke="var(--klavesa-obrys)" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M-85 7C-85-7-47-17 0-17S85-7 85 7V20C85 35 47 45 0 45S-85 35-85 20Z" fill="var(--klavesa-obrys)" transform="translate(3 6)"/>
+    <path d="M-85 7C-85-7-47-17 0-17S85-7 85 7V20C85 35 47 45 0 45S-85 35-85 20Z" fill="var(--klavesa-bok)"/>
+    <path d="M-85 7C-85-7-47-17 0-17S85-7 85 7 47 31 0 31-85 21-85 7Z" fill="var(--klavesa)"/>
+    <path d="M-69 27Q-42 39 1 38" stroke="var(--klavesa)" stroke-width="3.5"/>
+    <path d="M-10-112H10V-73H-10Z" fill="var(--kresba-ledova-bok)"/>
+    <path d="M-73 4C-73-42-43-83 0-83S73-42 73 4C73 16 40 23 0 23S-73 16-73 4Z" fill="var(--kresba-ledova)"/>
+    <path d="M-71 2C-61-48-34-79 0-80Q-35-67-40 12Q-60 10-71 2Z" fill="var(--kresba-papir)" stroke="none"/>
+    <path d="M22-78Q64-61 71 4Q68 15 20 20Q49-21 22-78Z" fill="var(--kresba-ledova-bok)" stroke="none"/>
+    <path d="M-70 2C-60 19 59 19 70 2" stroke="var(--kresba-voditko)" stroke-width="3.5"/>
+    <path d="M-30-28Q-23-50-7-61" stroke="var(--kresba-jiskra)" stroke-width="6"/>
+    <path d="M-22-118Q-22-129 0-129T22-118V-109Q22-99 0-99T-22-109Z" fill="var(--klavesa-obrys)" transform="translate(3 6)"/>
+    <path d="M-22-118Q-22-129 0-129T22-118V-109Q22-99 0-99T-22-109Z" fill="var(--kresba-oranzova)"/>
+    <path d="M-21-116Q0-105 21-116" stroke-width="4"/>
+    <path d="M-12-119Q-5-123 5-122" stroke="var(--kresba-jiskra)" stroke-width="4"/>
+    <path d="M-87-62Q-96-50-100-35M-102-71Q-114-56-119-38" stroke="var(--kresba-jiskra)" stroke-width="5.5"/>
+    <path d="M87-51Q96-39 100-24M102-60Q114-45 119-27" stroke="var(--kresba-oranzova)" stroke-width="5.5"/>
+  </g>
+</svg>

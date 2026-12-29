@@ -49,11 +49,11 @@ vzory:
   - |
     Prohlížeč je jiný proces, test s ním komunikuje zprávami a doba odpovědi závisí na síti, serveru a vykreslení; blokující čekání by zastavilo i příjem odpovědí a časové limity. Cesta vede od testu přes Playwright a prohlížeč k e-shopu a zpět. Volání `goto` vrátí Promise ve stavu *pending*, po načtení je *fulfilled* a test pokračuje. Když navigace selže, je *rejected* a `await` vyhodí chybu na svém řádku.
   - |
-    Projdi testy jeden po druhém a u každého pojmenuj, co chybějící `await` způsobil: co běželo dřív, než mělo, s čím se porovnávalo a kde to bylo vidět v hlášce. Dobrá odpověď pracuje s pojmem Promise a vychází z toho, co ukázal tvůj vlastní běh. U čtvrtého testu vysvětli, jakou hodnotu aserce doopravdy dostala a proč na ní obsah stránky nic nemění.
+    Projdi testy jeden po druhém a u každého pojmenuj, co chybějící `await` způsobil: co běželo dřív, než mělo, s čím se porovnávalo a kde to bylo vidět v hlášce. Dobrá odpověď pracuje s pojmem Promise a vychází z toho, co ukázal tvůj vlastní běh. U čtvrtého testu vysvětli, jakou hodnotu aserce doopravdy dostala a proč na ní obsah stránky nic nemění. Až budeš mít popis všech pěti testů, porovnej ho s komentáři u jednotlivých testů ve vzorovém řešení `kurzy/playwright/reseni/m04/04-chybejici-await.spec.ts`.
   - |
     Před `page.getByRole(…)` `await` nic nerozbije, protože lokátor vzniká hned, ale ukazuje nepochopení. Patří před navigaci, akce, web-first aserce, čtení ze stránky a vlastní `async` funkce. Zelený test chybějící `await` nevylučuje: může projít náhodou a chyba se může ukázat až jinde.
   - |
-    Zaměř se na rozdělení práce mezi pomocnou funkci a test: kdo dělá kroky a kdo rozhoduje o očekávaném výsledku. Dobrá odpověď vezme testy ze cvičení a u každého posoudí, jestli by funkci s asercí uvnitř mohl použít.
+    Pomocná funkce provede kroky, o správném výsledku rozhoduje test. Tutéž funkci pak použije pozitivní test, který čeká pozdrav, i negativní, který čeká chybovou hlášku. Kdyby `prihlas` uvnitř ověřovala pozdrav, negativní test se špatným heslem by spadl už v ní a ke své aserci na hlášku by se nedostal. Kroky přihlášení by si musel napsat znovu bez ní.
   - |
     Modul se našel, ale jméno `cenaSDopravou` neexportuje, takže import dodal `undefined` a to nejde zavolat. `Cannot find module` naopak znamená, že se nenašel soubor nebo balíček. `npx tsc --noEmit -p .` problém pojmenuje přesně: funkce je v modulu deklarovaná, ale není exportovaná (nebo takový export vůbec neexistuje).
   - |

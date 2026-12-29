@@ -144,6 +144,8 @@ cviceni:
     overeni: rucni
 ---
 
+{{grafika m02-l01-kresba | Stránka je v prohlížeči složená jako krabičky v krabičkách. Téhle stavbě se říká DOM a Playwright v ní hledá prvky.}}
+
 V [M1](#/lekce/m01-l04/prvni-spusteni) test ověřil nadpis domovské stránky. Takový krok začíná pokaždé stejně:
 Playwright musí prvek na stránce nejdřív najít. Tahle lekce ukazuje, v čem ho hledá a jak se do
 toho podívat v prohlížeči.

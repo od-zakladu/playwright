@@ -1,0 +1,50 @@
+<svg viewBox="0 0 480 366" fill="none" role="img" aria-label="Šatnový lístek má číslo 42 stejně jako štítek na věšáku s oranžovým kabátem.">
+  <defs>
+    <pattern id="playwright-m02-l03-body" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.7" fill="var(--kresba-tecky)"/></pattern>
+    <pattern id="playwright-m02-l03-rastr" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.45" fill="var(--kresba-stin)"/></pattern>
+  </defs>
+  <path d="M27 108H93V64H203V20H357V64H445V240H423V306H313V350H137V328H49V262H27Z" fill="url(#playwright-m02-l03-body)"/>
+  <g transform="translate(274 94) rotate(-13)" stroke="var(--klavesa-obrys)" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M-131 93Q-132 57-99 57H112Q142 57 146 92L155 190Q157 210 129 210H116V239Q116 259 94 259H-65Q-91 259-91 236V209H-117Q-139 209-138 186Z" fill="url(#playwright-m02-l03-rastr)" stroke="none"/>
+    <path d="M-25-48C-25-85 29-85 29-48C29-25 0-28 0-6V6" stroke-width="14"/>
+    <path d="M-25-48C-25-85 29-85 29-48C29-25 0-28 0-6V6" stroke="var(--kresba-ledova)" stroke-width="6"/>
+    <path d="M-83 43-12-5Q0-13 12-5L83 43Z" fill="var(--kresba-hrana)"/>
+    <path d="M-50 24Q0 41 50 24L19 91H-19Z" fill="var(--klavesa-bok)"/>
+    <path d="M-76 25Q-121 33-127 74L-145 174Q-148 191-132 194L-91 199-90 218Q-90 233-73 233H75Q91 233 96 217L102 193 124 193Q136 193 137 180L128 74Q126 44 99 34L64 22Z" fill="var(--kresba-hrana)"/>
+    <path d="M-88 225-78 207 79 198 92 174 124 164 137 180Q136 193 124 193H102L96 217Q91 233 75 233H-73Q-84 233-88 225Z" fill="var(--klavesa-bok)"/>
+    <path d="M-72 27Q-110 33-116 73L-133 162Q-136 179-119 182L-86 186-78 93Z" fill="var(--klavesa)"/>
+    <path d="M72 27Q112 32 117 69L130 158Q132 174 116 176L84 180 72 91Z" fill="var(--klavesa)"/>
+    <path d="M-75 29Q-94 32-88 68L-82 104-89 197Q-90 214-73 214H70Q88 214 87 197L82 104 88 68Q94 32 75 29L0 83Z" fill="var(--klavesa)"/>
+    <path d="M81 211 93 224M87 180 102 193"/>
+    <path d="M-91 43Q-103 52-106 72L-119 140M93 44Q104 51 107 71L117 137" stroke="var(--kresba-lesk)" stroke-width="4"/>
+    <path d="M-130 148-86 154M85 151 128 146"/>
+    <path d="M-75 145-32 157-35 171-77 159ZM32 157 74 144 77 158 35 171Z" fill="var(--kresba-hrana)"/>
+    <path d="M0 94V212"/>
+    <path d="M-63 223H63Q76 223 80 218" stroke="var(--klavesa)" stroke-width="3.5"/>
+    <path d="M-39 6Q-59 8-77 30L-52 60-67 68-7 112-14 68Q-37 37-39 6Z" fill="var(--kresba-hrana)"/>
+    <path d="M39 6Q59 8 77 30L52 60 67 68 7 112 14 68Q37 37 39 6Z" fill="var(--kresba-hrana)"/>
+    <path d="M-66 30Q-56 18-47 16M47 16Q57 18 66 30" stroke="var(--kresba-jiskra)" stroke-width="4"/>
+    <circle cx="-13" cy="130" r="7" fill="var(--klavesa-pismo)"/>
+    <circle cx="-13" cy="173" r="7" fill="var(--klavesa-pismo)"/>
+    <path d="M-12 0Q-12 16 0 38Q12 16 12 0" stroke="var(--kresba-voditko)"/>
+    <path transform="translate(3 6)" d="M-35 34H35Q45 34 45 44V96Q45 106 35 106H-35Q-45 106-45 96V44Q-45 34-35 34Z" fill="var(--klavesa-obrys)"/>
+    <path d="M-35 34H35Q45 34 45 44V96Q45 106 35 106H-35Q-45 106-45 96V44Q-45 34-35 34Z" fill="var(--kresba-papir)"/>
+    <circle cy="44" r="5" fill="var(--klavesa-obrys)"/>
+    <path d="M-12 0Q-12 22 0 44" stroke="var(--kresba-voditko)"/>
+    <text x="0" y="91" text-anchor="middle" fill="var(--klavesa-pismo)" stroke="none" font-family="var(--f-display)" font-size="48" font-weight="800" letter-spacing="-1">42</text>
+    <path d="M55 92 68 96M54 109 64 119" stroke="var(--kresba-jiskra)" stroke-width="5"/>
+  </g>
+  <path transform="translate(78 61) scale(.96)" fill="var(--accent)" d="M0-23Q2-2 19 0Q2 3 0 23Q-3 3-19 0Q-3-3 0-23Z"/>
+  <path transform="translate(435 94) scale(.92)" fill="var(--kresba-oranzova)" d="M0-23Q2-2 19 0Q2 3 0 23Q-3 3-19 0Q-3-3 0-23Z"/>
+  <g transform="translate(14 121) rotate(-16)" stroke="var(--klavesa-obrys)" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round">
+    <path transform="translate(3 6)" d="M12 0H142Q154 0 154 12V32C130 32 130 66 154 66V86Q154 98 142 98H12Q0 98 0 86V66C24 66 24 32 0 32V12Q0 0 12 0Z" fill="var(--klavesa-obrys)"/>
+    <path d="M12 0H142Q154 0 154 12V32C130 32 130 66 154 66V86Q154 98 142 98H12Q0 98 0 86V66C24 66 24 32 0 32V12Q0 0 12 0Z" fill="var(--kresba-papir)"/>
+    <path d="M30 14V84M124 14V84" stroke="var(--kresba-voditko)" stroke-width="3.5" stroke-dasharray="7 9"/>
+    <text x="77" y="71" text-anchor="middle" fill="var(--klavesa-pismo)" stroke="none" font-family="var(--f-display)" font-size="64" font-weight="800" letter-spacing="-2">42</text>
+  </g>
+  <g transform="translate(104 183) rotate(60) scale(.83)" stroke="var(--klavesa-obrys)" stroke-linejoin="round" stroke-width="5.3">
+    <path fill="var(--klavesa-obrys)" transform="translate(3 6)" d="M0 0 99 53 60 62 82 109 57 121 35 73 7 102Z"/>
+    <path fill="var(--kresba-oranzova)" d="M0 0 99 53 60 62 82 109 57 121 35 73 7 102Z"/>
+    <path d="M12 19 75 52" stroke="var(--kresba-papir)" opacity=".72" stroke-linecap="round"/>
+  </g>
+</svg>

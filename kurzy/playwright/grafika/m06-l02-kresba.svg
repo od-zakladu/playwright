@@ -1,0 +1,59 @@
+<svg viewBox="0 0 480 380" fill="none" role="img" aria-label="Dalekohled na trojnožce míří na fajfku, která se právě objevila na webové stránce.">
+  <defs>
+    <pattern id="playwright-m06-l02-body" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.7" fill="var(--kresba-tecky)"/></pattern>
+    <pattern id="playwright-m06-l02-rastr" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.45" fill="var(--kresba-stin)"/></pattern>
+  </defs>
+  <path d="M19 140H83V74H171V30H391V52H457V206H391V294H303V360H61V316H19Z" fill="url(#playwright-m06-l02-body)"/>
+  <path d="M53 324Q53 308 83 307L277 297Q305 297 318 320L327 338Q337 358 302 360L88 369Q60 370 53 353Z" fill="url(#playwright-m06-l02-rastr)"/>
+  <path transform="translate(80 113)" fill="var(--accent)" d="M0-23Q2-2 19 0Q2 3 0 23Q-3 3-19 0Q-3-3 0-23Z"/>
+  <path transform="translate(367 233) scale(1.12)" fill="var(--kresba-oranzova)" d="M0-23Q2-2 19 0Q2 3 0 23Q-3 3-19 0Q-3-3 0-23Z"/>
+  <g stroke="var(--klavesa-obrys)" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M151 201H175L174 330Q174 341 163 341Q152 341 152 330Z" fill="var(--klavesa-obrys)" transform="translate(3 6)"/>
+    <path d="M151 201H175L174 330Q174 341 163 341Q152 341 152 330Z" fill="var(--kresba-ledova-bok)"/>
+    <path d="M138 198L160 209 83 351Q78 360 67 354Q57 349 62 340Z" fill="var(--klavesa-obrys)" transform="translate(3 6)"/>
+    <path d="M138 198L160 209 83 351Q78 360 67 354Q57 349 62 340Z" fill="var(--kresba-ledova)"/>
+    <path d="M175 207L196 193 288 330Q294 340 284 346Q274 353 268 344Z" fill="var(--klavesa-obrys)" transform="translate(3 6)"/>
+    <path d="M175 207L196 193 288 330Q294 340 284 346Q274 353 268 344Z" fill="var(--kresba-ledova)"/>
+    <path d="M123 243L70 341M205 236L275 336" stroke="var(--kresba-papir)" stroke-width="4"/>
+    <path d="M132 177H203V208Q203 224 187 224H148Q132 224 132 208Z" fill="var(--klavesa-obrys)" transform="translate(3 6)"/>
+    <path d="M132 177H203V208Q203 224 187 224H148Q132 224 132 208Z" fill="var(--kresba-broskev-bok)"/>
+  </g>
+  <g transform="translate(38 195) rotate(-13)" stroke="var(--klavesa-obrys)" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M8-22H82V22H8Q0 22 0 0Q0-22 8-22Z" fill="var(--klavesa-obrys)" transform="translate(3 6)"/>
+    <path d="M8-22H82V22H8Q0 22 0 0Q0-22 8-22Z" fill="var(--kresba-ledova)"/>
+    <path d="M4 8H82V20H8Q5 20 4 8Z" fill="var(--kresba-ledova-bok)" stroke="none"/>
+    <path d="M16-12H50" stroke="var(--kresba-papir)" stroke-width="4"/>
+    <path d="M-9-31H13C27-31 27 31 13 31H-9C-23 31-23-31-9-31Z" fill="var(--klavesa-pismo)"/>
+    <path d="M-9-31C5-31 5 31-9 31C-23 31-23-31-9-31Z" fill="var(--kresba-ledova-bok)"/>
+    <path d="M5-21H13" stroke="var(--kresba-ledova)" stroke-width="4"/>
+    <path d="M66-37H103V37H66C47 37 47-37 66-37Z" fill="var(--kresba-hrana)"/>
+    <path d="M53 14H103V37H66Q56 37 53 14Z" fill="var(--klavesa-bok)"/>
+    <path d="M86-45H146Q158-45 169-49L223-68H260V68H223L169 49Q158 45 146 45H86C63 45 63-45 86-45Z" fill="var(--klavesa)"/>
+    <path d="M70 18H146Q159 18 170 20L223 29H260V68H223L169 49Q158 45 146 45H86Q74 45 70 18Z" fill="var(--klavesa-bok)"/>
+    <path d="M80-21Q82-34 91-34H145Q159-34 172-39L218-55" stroke="var(--kresba-lesk)" stroke-width="4"/>
+    <path d="M90 31H104" stroke="var(--klavesa)" stroke-width="4"/>
+    <path d="M235-73H263C304-73 304 73 263 73H235C194 73 194-73 235-73Z" fill="var(--kresba-hrana)"/>
+    <path d="M207 30H263V73H235Q215 73 207 30Z" fill="var(--klavesa-bok)"/>
+    <path d="M226-57Q233-65 244-63" stroke="var(--kresba-jiskra)" stroke-width="4"/>
+    <ellipse cx="263" rx="31" ry="73" fill="var(--klavesa-pismo)"/>
+    <ellipse cx="263" rx="21" ry="59" fill="var(--kresba-ledova-bok)"/>
+    <path d="M251-17L267-42M251 9L274-27" stroke="var(--kresba-papir)" stroke-width="5"/>
+  </g>
+  <g stroke="var(--klavesa-obrys)" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M139 191A28 28 0 1 0 195 191A28 28 0 1 0 139 191Z" fill="var(--klavesa-obrys)" transform="translate(3 6)"/>
+    <path d="M139 191A28 28 0 1 0 195 191A28 28 0 1 0 139 191Z" fill="var(--kresba-hrana)"/>
+    <circle cx="167" cy="191" r="13" fill="var(--klavesa-pismo)"/>
+    <path d="M148 183Q152 173 162 171" stroke="var(--kresba-jiskra)" stroke-width="4"/>
+  </g>
+  <g transform="translate(336 39) rotate(-5)" stroke="var(--klavesa-obrys)" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M13 0H104Q117 0 117 13V126Q117 139 104 139H13Q0 139 0 126V13Q0 0 13 0Z" fill="var(--klavesa-obrys)" transform="translate(3 6)"/>
+    <path d="M13 0H104Q117 0 117 13V126Q117 139 104 139H13Q0 139 0 126V13Q0 0 13 0Z" fill="var(--kresba-papir)"/>
+    <path d="M0 31V13Q0 0 13 0H104Q117 0 117 13V31Z" fill="var(--kresba-oranzova)"/>
+    <path d="M15 16h1M31 16h1M47 16h1" stroke-width="7"/>
+    <path d="M65 16H100" stroke="var(--kresba-papir)" stroke-width="6"/>
+    <path d="M21 88L34 75 49 90 84 50 99 63 50 119Z" fill="var(--klavesa-obrys)" transform="translate(3 6)"/>
+    <path d="M21 88L34 75 49 90 84 50 99 63 50 119Z" fill="var(--klavesa)"/>
+    <path d="M54 97L81 66" stroke="var(--kresba-lesk)" stroke-width="4"/>
+    <path d="M25 62L18 53M42 59L41 46M88 98L101 103" stroke="var(--kresba-oranzova)" stroke-width="5"/>
+  </g>
+</svg>

@@ -1,0 +1,33 @@
+<svg viewBox="0 0 480 340" fill="none" role="img" aria-label="Bílý kurzor míří na jmenovku Koupit připevněnou k velké oranžové klávese.">
+  <defs>
+    <pattern id="playwright-m05-l02-body" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.7" fill="var(--kresba-tecky)"/></pattern>
+    <pattern id="playwright-m05-l02-rastr" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.45" fill="var(--kresba-stin)"/></pattern>
+  </defs>
+  <path d="M20 102H103V58H234V19H389V69H453V257H387V298H281V326H91V282H20Z" fill="url(#playwright-m05-l02-body)"/>
+  <path transform="translate(48 87) scale(.94)" fill="var(--accent)" d="M0-23Q2-2 19 0Q2 3 0 23Q-3 3-19 0Q-3-3 0-23Z"/>
+  <g transform="translate(42 129) rotate(-13)">
+    <path d="M3 112Q-3 86 26 86H339Q367 86 377 114L412 207Q420 235 390 235H75Q53 235 44 216Z" fill="url(#playwright-m05-l02-rastr)"/>
+    <g stroke="var(--klavesa-obrys)" stroke-width="4.5" stroke-linejoin="round">
+      <path fill="var(--kresba-hrana)" d="M4 23Q2 2 31 2H310Q334 2 344 26L387 132Q391 142 388 155L382 181Q378 204 353 204H69Q45 204 36 183L-4 82Q-7 74-5 63Z"/>
+      <path fill="var(--klavesa-bok)" d="M40 190Q48 204 69 204H353Q378 204 382 181L388 148L55 148Z"/>
+      <path fill="var(--klavesa)" d="M5 38Q-4 2 31 2H310Q335 2 343 24L386 130Q398 159 364 159H76Q51 159 43 138Z"/>
+    </g>
+    <path d="M16 40Q8 13 34 13H309Q328 13 335 31" stroke="var(--kresba-lesk)" stroke-width="4" stroke-linecap="round"/>
+    <path d="M64 171H360Q372 171 376 165" stroke="var(--klavesa)" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M93 188h16" stroke="var(--kresba-lesk)" stroke-width="5" stroke-linecap="round"/>
+    <g transform="translate(48 29) skewX(20)" stroke="var(--klavesa-obrys)" stroke-width="4.5" stroke-linejoin="round">
+      <path transform="translate(3 6)" fill="var(--klavesa-obrys)" d="M14 0H250Q264 0 264 14V78Q264 92 250 92H14Q0 92 0 78V14Q0 0 14 0Z"/>
+      <path fill="var(--kresba-papir)" d="M14 0H250Q264 0 264 14V78Q264 92 250 92H14Q0 92 0 78V14Q0 0 14 0Z"/>
+      <circle cx="21" cy="46" r="5" fill="var(--kresba-ledova)"/>
+      <circle cx="243" cy="46" r="5" fill="var(--kresba-ledova)"/>
+    </g>
+    <text transform="translate(196 96) skewX(20)" text-anchor="middle" fill="var(--klavesa-pismo)" font-family="var(--f-display)" font-size="61" font-weight="800" letter-spacing="-2">Koupit</text>
+    <path d="M225 136l-17 5m37-5-7 13m57-14 12 13m9-17 20 1" stroke="var(--kresba-jiskra)" stroke-width="5.5" stroke-linecap="round"/>
+  </g>
+  <path transform="translate(432 103) scale(1.12)" fill="var(--kresba-oranzova)" d="M0-23Q2-2 19 0Q2 3 0 23Q-3 3-19 0Q-3-3 0-23Z"/>
+  <g transform="translate(325 187) rotate(6) scale(1.06)" stroke="var(--klavesa-obrys)" stroke-linejoin="round" stroke-width="4">
+    <path transform="translate(3 6)" fill="var(--klavesa-obrys)" d="M0 0 99 53 60 62 82 109 57 121 35 73 7 102Z"/>
+    <path fill="var(--kresba-papir)" d="M0 0 99 53 60 62 82 109 57 121 35 73 7 102Z"/>
+    <path d="M12 19 75 52" stroke="var(--klavesa-pismo)" opacity=".72" stroke-linecap="round"/>
+  </g>
+</svg>

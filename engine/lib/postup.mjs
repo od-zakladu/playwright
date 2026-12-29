@@ -14,11 +14,20 @@ export function normalizujPostup(data) {
   for (const k of ['lekce', 'kvizy', 'poznamky']) if (!jeObjekt(p[k])) p[k] = {};
   return p;
 }
-export function nactiPostup(file) {
+/** Chybějící soubor a neplatný JSON = prázdný postup. Soubor, který jen teď nejde přečíst (EBUSY, EPERM), vyhodí chybu. */
+function prectiPostup(file) {
   try {
     return normalizujPostup(JSON.parse(fs.readFileSync(file, 'utf8')));
-  } catch {
+  } catch (e) {
+    if (e.code !== 'ENOENT' && !(e instanceof SyntaxError)) throw e;
     return normalizujPostup(null);
+  }
+}
+export function nactiPostup(file) {
+  try {
+    return prectiPostup(file);
+  } catch {
+    return normalizujPostup(null); // jen pro zobrazení, zápis jde přes upravPostup
   }
 }
 /** Soubor, který existuje, ale nejde přečíst jako JSON, odložíme, ať ho přepsání nezničí. */
@@ -45,8 +54,9 @@ export function ulozPostup(file, postup) {
   fs.writeFileSync(tmp, JSON.stringify(postup, null, 2) + '\n');
   prejmenuj(tmp, file);
 }
+/** Když soubor nejde přečíst, zápis selže; jinak by celý postup přepsal prázdný. */
 export function upravPostup(file, fn) {
-  const p = nactiPostup(file);
+  const p = prectiPostup(file);
   fn(p);
   ulozPostup(file, p);
   return p;

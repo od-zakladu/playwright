@@ -127,25 +127,22 @@
   }
 
   /**
-   * Kde má čtenář pokračovat: v rozečteném kurzu s naposledy dokončenou lekcí. Nabídne nejbližší nehotovou
-   * lekci za ní; když tam žádná není, první přeskočenou. Bez rozečteného kurzu null.
+   * Kde má čtenář pokračovat: v rozečteném kurzu s naposledy dokončenou lekcí, na jeho první nedokončené
+   * lekci (stejně jako přehled kurzu, viz stavyObsahu). Bez rozečteného kurzu null.
    * @param {{slug: string|null, lekceIds: string[], postup?: object}[]} kurzy
    * @returns {{slug: string, lekce: string}|null}
    */
   function kdePokracovat(kurzy) {
-    let posledni = null;
+    let nejnovejsi = null;
     for (const k of kurzy) {
       const p = postupKarty(k.postup, k.lekceIds);
       if (!k.slug || p.hotovo === 0 || p.hotovo === p.celkem) continue;
       const hotova = (id) => Boolean(k.postup.lekce[id] && k.postup.lekce[id].hotovo);
-      k.lekceIds.forEach((id, i) => {
-        if (!hotova(id)) return;
-        const datum = Date.parse(k.postup.lekce[id].datum) || 0;
-        const novejsi = !posledni || datum > posledni.datum || (datum === posledni.datum && posledni.kurz === k);
-        if (novejsi) posledni = { datum, kurz: k, dalsi: [...k.lekceIds.slice(i), ...k.lekceIds].find((x) => !hotova(x)) };
-      });
+      const datum = Math.max(...k.lekceIds.filter(hotova).map((id) => Date.parse(k.postup.lekce[id].datum) || 0));
+      if (nejnovejsi && datum <= nejnovejsi.datum) continue;
+      nejnovejsi = { datum, slug: k.slug, lekce: k.lekceIds.find((id) => !hotova(id)) };
     }
-    return posledni && { slug: posledni.kurz.slug, lekce: posledni.dalsi };
+    return nejnovejsi && { slug: nejnovejsi.slug, lekce: nejnovejsi.lekce };
   }
 
   /**
@@ -207,18 +204,128 @@
 
   /**
    * Kde v kurzu čtenář je, poslední položka cesty v hlavičce. V lekci je to její modul, na stránce kurzu
-   * (slovníček, tahák, doplněk) její název, na přehledu a neznámé adrese null.
+   * (slovníček, tahák, doplněk) její název, na stránce modulu ten modul, na přehledu a neznámé adrese null.
    * @param {string} hash adresa bez „#“
    * @param {{id: string, modulCislo: number, modulNazev: string}[]} poradi
    * @param {{trasa: string, nazev: string}[]} stranky
+   * @param {{id: string, cislo: number, nazev: string}[]} moduly
    * @returns {{cislo?: number, nazev: string}|null}
    */
-  function mistoVKurzu(hash, poradi, stranky) {
+  function mistoVKurzu(hash, poradi, stranky, moduly = []) {
+    const modul = moduly.find((m) => m.id === trasaModulu(hash));
+    if (modul) return { cislo: modul.cislo, nazev: modul.nazev };
     const trasa = trasaLekce(hash);
     const lekce = trasa && poradi.find((l) => l.id === trasa.id);
     if (lekce) return { cislo: lekce.modulCislo, nazev: lekce.modulNazev };
     const stranka = stranky.find((s) => hash === '/' + s.trasa);
     return stranka ? { nazev: stranka.nazev } : null;
+  }
+
+  /** Id modulu z adresy jeho stránky `#/modul/<id>` (s „#“ i bez), jinak null. */
+  function trasaModulu(hash) {
+    const m = typeof hash === 'string' && hash.match(/^#?\/modul\/([^/?#]+)$/);
+    return m ? m[1] : null;
+  }
+
+  /**
+   * Která položka obsahu kurzu patří k adrese. V lekci její modul i lekce, na stránce modulu jen modul,
+   * jinde a na neznámé adrese nic.
+   * @param {string} hash
+   * @param {{id: string, lekce: {id: string}[]}[]} moduly
+   * @returns {{modul: string|null, lekce: string|null}}
+   */
+  function aktualniPolozka(hash, moduly) {
+    const trasa = trasaLekce(hash);
+    const vLekci = trasa && moduly.find((m) => m.lekce.some((l) => l.id === trasa.id));
+    if (vLekci) return { modul: vLekci.id, lekce: trasa.id };
+    const modul = moduly.find((m) => m.id === trasaModulu(hash));
+    return { modul: modul ? modul.id : null, lekce: null };
+  }
+
+  /**
+   * Stavy v obsahu kurzu podle uloženého postupu. Další je první nedokončená lekce povinných modulů;
+   * rozečtená je nedokončená lekce, ve které už čtenář něco uložil (kvíz, poznámku, sebehodnocení, cvičení).
+   * @param {{id: string, nepovinny?: boolean, lekce: {id: string, cviceni?: string[]}[]}[]} moduly
+   * @param {object|null} postup
+   * @returns {{dalsi: {modul: string, lekce: string}|null, lekce: Record<string, string>, moduly: Record<string, string>}}
+   */
+  function stavyObsahu(moduly, postup) {
+    const cast = (nazev) => (postup && jeObjekt(postup[nazev]) ? postup[nazev] : {});
+    const [lekce, kvizy, poznamky, sebehodnoceni, cviceni] = ['lekce', 'kvizy', 'poznamky', 'sebehodnoceni', 'cviceni'].map(cast);
+    const hotova = (l) => Boolean(lekce[l.id] && lekce[l.id].hotovo);
+    const zacata = (l) => Boolean(kvizy[l.id] || String(poznamky[l.id] || '').trim() || (sebehodnoceni[l.id] || []).length
+      || (l.cviceni || []).some((id) => cviceni[id]));
+    const vysledek = { dalsi: null, lekce: {}, moduly: {} };
+    for (const m of moduly) {
+      for (const l of m.lekce) {
+        const dalsi = !hotova(l) && !vysledek.dalsi && !m.nepovinny;
+        if (dalsi) vysledek.dalsi = { modul: m.id, lekce: l.id };
+        vysledek.lekce[l.id] = hotova(l) ? 'hotovo' : dalsi ? 'dalsi' : zacata(l) ? 'rozecteno' : 'nezacato';
+      }
+      vysledek.moduly[m.id] = !m.lekce.length ? 'prazdny' : m.lekce.every(hotova) ? 'hotovo'
+        : m.lekce.some((l) => hotova(l) || zacata(l)) ? 'rozecteno' : 'nezacato';
+    }
+    return vysledek;
+  }
+
+  /** „14 min“, „1 h 5 min“, „2 h“. */
+  function delka(min) {
+    const h = Math.floor(min / 60);
+    const m = min % 60;
+    return h ? `${h} h${m ? ` ${m} min` : ''}` : `${m} min`;
+  }
+
+  /** Celek po „Hotovo x“ ve druhém pádu: „z 5 lekcí“, „ze 4 lekcí“, „z 1 lekce“. */
+  function zCelku(n, jeden, vic) {
+    return `${/^([23467]|1[3467])$/.test(String(n)) ? 'ze' : 'z'} ${n} ${n === 1 ? jeden : vic}`;
+  }
+
+  /**
+   * Postup v modulu. Checkpoint se počítá zvlášť, takže dokončené lekce ho samy nesplní.
+   * `minut` je čas lekcí bez checkpointu, `dalsi` první nedokončená položka modulu (i nepovinného).
+   * @param {{lekce: {id: string, typ?: string, cas?: number}[]}} modul
+   * @param {ReturnType<typeof stavyObsahu>} stavy
+   */
+  function postupModulu(modul, stavy) {
+    const hotova = (l) => stavy.lekce[l.id] === 'hotovo';
+    const cas = (polozky) => polozky.reduce((soucet, l) => soucet + (Number(l.cas) || 0), 0);
+    const lekce = modul.lekce.filter((l) => l.typ !== 'checkpoint');
+    const checkpointy = modul.lekce.filter((l) => l.typ === 'checkpoint');
+    const zbyva = modul.lekce.filter((l) => !hotova(l));
+    return {
+      stav: stavy.moduly[modul.id], lekci: lekce.length, hotovo: lekce.filter(hotova).length, checkpointu: checkpointy.length,
+      zbyvaCheckpoint: checkpointy.some((l) => !hotova(l)), minut: cas(lekce), zbyvaMinut: cas(zbyva), dalsi: zbyva[0] || null,
+    };
+  }
+
+  /** Věta o postupu v modulu, vlastní pro modul bez postupu, rozečtený, s posledním checkpointem a hotový. */
+  function textModulu(p) {
+    const sCheckpointem = p.zbyvaCheckpoint && p.hotovo < p.lekci ? ' i s checkpointem' : '';
+    const cas = (slovo) => (p.zbyvaMinut ? ` · ${slovo} ${delka(p.zbyvaMinut)}${sCheckpointem}` : '');
+    if (p.stav === 'prazdny') return 'Zatím bez lekcí';
+    if (p.stav === 'hotovo') return 'Modul máš hotový';
+    if (p.stav === 'nezacato') return `Zatím nezačato${cas('celkem')}`;
+    if (p.hotovo === p.lekci) return `Lekce máš hotové, zbývá checkpoint${p.zbyvaMinut ? ` · ${delka(p.zbyvaMinut)}` : ''}`;
+    return `Hotovo ${p.hotovo} ${zCelku(p.lekci, 'lekce', 'lekcí')}${cas('zbývá')}`;
+  }
+
+  /**
+   * Postup v kurzu po modulech. Počítají se jen povinné moduly, které už mají lekce; hotový je modul i s checkpointem.
+   * `stav` je bezLekci | nezacato | rozecteno | hotovo, `navic` první nedokončený nepovinný modul,
+   * `piseSe` říká, že některý povinný modul lekce teprve dostane, takže ani „hotovo“ není konec kurzu.
+   */
+  function postupKurzu(moduly, stavy) {
+    const povinne = moduly.filter((m) => !m.nepovinny && m.lekce.length);
+    const casti = povinne.map((m) => postupModulu(m, stavy));
+    const soucet = (klic) => casti.reduce((celkem, c) => celkem + c[klic], 0);
+    const zacato = moduly.some((m) => ['hotovo', 'rozecteno'].includes(stavy.moduly[m.id]));
+    return {
+      stav: !povinne.length ? 'bezLekci' : !stavy.dalsi ? 'hotovo' : zacato ? 'rozecteno' : 'nezacato',
+      moduly: povinne.map((m) => m.id), hotovo: casti.filter((c) => c.stav === 'hotovo').length,
+      lekci: soucet('lekci'), checkpointu: soucet('checkpointu'), minut: soucet('minut'),
+      navic: moduly.find((m) => m.nepovinny && m.lekce.length && stavy.moduly[m.id] !== 'hotovo') || null,
+      piseSe: moduly.some((m) => !m.nepovinny && !m.lekce.length),
+    };
   }
 
   /** Text pro porovnání při hledání: bez diakritiky a malými písmeny („Lokátor“ i „lokator“ -> „lokator“). */
@@ -256,5 +363,25 @@
     return postup;
   }
 
-  globalThis.Lhub = { ulozSebehodnoceni, neoznacovanePojmy, bezDiakritiky, anglickyNavic, napovedaSlovnicku, trasaLekce, kdePokracovat, stavKurzu, mistoVKurzu, adresaRozcestniku, poradiMoznosti, jeTrasa, najdiTrasuDoplnku, najdiLokalniTrasu, trasyKurzu, stavDat, slugZCesty, klicPostupu, prazdnyPostup, nactiPostup, presmerovaniStareAdresy, prevedStaryPostup, postupKarty };
+  /**
+   * Oddělí kresbu lekce (figure `<id>-kresba` na úplném začátku textu) od zbytku, aby šla dát do hlavičky lekce.
+   * Diagram ani kresba uprostřed textu se nepřesouvá; bez kresby je `kresba` prázdná a `telo` beze změny.
+   */
+  function oddelKresbu(html, id) {
+    const text = String(html == null ? '' : html);
+    const zacatek = `<figure class="grafika" data-grafika="${id}-kresba">`;
+    const od = text.length - text.trimStart().length;
+    const konec = text.indexOf('</figure>', od);
+    if (!text.startsWith(zacatek, od) || konec < 0) return { kresba: '', telo: text };
+    const za = konec + '</figure>'.length;
+    return { kresba: text.slice(od, za), telo: text.slice(za) };
+  }
+
+  /** Index možnosti kvízu, na kterou šipka posune fokus (dokola). Jiná klávesa vrací null. */
+  function moznostPoSipce(klavesa, index, pocet) {
+    const krok = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[klavesa];
+    return krok ? (index + krok + pocet) % pocet : null;
+  }
+
+  globalThis.Lhub = { trasaModulu, aktualniPolozka, stavyObsahu, delka, zCelku, postupModulu, textModulu, postupKurzu, oddelKresbu, ulozSebehodnoceni, neoznacovanePojmy, bezDiakritiky, anglickyNavic, napovedaSlovnicku, trasaLekce, kdePokracovat, stavKurzu, mistoVKurzu, adresaRozcestniku, poradiMoznosti, moznostPoSipce, jeTrasa, najdiTrasuDoplnku, najdiLokalniTrasu, trasyKurzu, stavDat, slugZCesty, klicPostupu, prazdnyPostup, nactiPostup, presmerovaniStareAdresy, prevedStaryPostup, postupKarty };
 })();

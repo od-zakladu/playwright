@@ -159,6 +159,8 @@ cviceni:
     overeni: rucni
 ---
 
+{{grafika m12-l01-kresba | Po každé změně testy proběhnou samy na GitHubu. Fajfka u pull requestu znamená, že prošly. Před sloučením ještě přijde na řadu review.}}
+
 Sada testů už umí hodně, ale běží jen tehdy, když ji někdo spustí. V téhle lekci ji
 dostaneš i na GitHub: po každém pushi do hlavní větve a u každého pull requestu se testy
 spustí samy a výsledek bude vidět u změny. Na konci to bude fungovat ve tvém repozitáři.

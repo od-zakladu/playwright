@@ -128,6 +128,8 @@ cviceni:
     bug: nadpis-preklep
 ---
 
+{{grafika m03-l01-kresba | Ty klikáš v prohlížeči a Codegen za tebou píše test. Kliknutí na tlačítko zapíše jako `.click()`.}}
+
 Web máš prozkoumaný zevnitř, od DOM po HTTP, a teď vznikne tvůj první vlastní test. Nebudeš
 ho psát: proklikáš e-shop a Playwright z tvých kroků průběžně sestaví kód. Na tobě zůstane to
 podstatné, totiž říct, co má po těch krocích platit.

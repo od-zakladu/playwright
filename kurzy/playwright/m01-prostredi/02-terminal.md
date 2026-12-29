@@ -157,6 +157,8 @@ cviceni:
     overeni: rucni
 ---
 
+{{grafika m01-l02-kresba | Terminál čeká na tvůj příkaz. Místo zazvonění napiš `pwd`, stiskni Enter a vypíše se složka, ve které jsi.}}
+
 V [M0](#/lekce/m00-l01/ucebnice-a-aplikace-pod-testem) stačil k učebnici jeden příkaz a
 [minulá lekce](#/lekce/m01-l01) jich pár přidala, aniž by rozebírala, jak terminál funguje.
 Teď to doženeme: kde v něm jsi, z čeho se skládá příkaz a jak číst odpověď. Na konci

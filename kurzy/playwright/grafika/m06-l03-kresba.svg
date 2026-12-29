@@ -1,0 +1,31 @@
+<svg viewBox="0 0 480 354" fill="none" role="img" aria-label="Ve vzduchu se otáčí oranžová mince s fajfkou a vedle ní letí křížek.">
+  <defs>
+    <pattern id="playwright-m06-l03-body" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.7" fill="var(--kresba-tecky)"/></pattern>
+    <pattern id="playwright-m06-l03-rastr" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.45" fill="var(--kresba-stin)"/></pattern>
+  </defs>
+  <path d="M27 89H71V45H181V23H357V67H445V265H401V309H313V331H115V309H49V221H27Z" fill="url(#playwright-m06-l03-body)"/>
+  <ellipse cx="249" cy="329" rx="123" ry="15" fill="url(#playwright-m06-l03-rastr)"/>
+  <path transform="translate(58 252) scale(1.05)" fill="var(--accent)" d="M0-23Q2-2 19 0Q2 3 0 23Q-3 3-19 0Q-3-3 0-23Z"/>
+  <path transform="translate(426 68) scale(.92)" fill="var(--kresba-oranzova)" d="M0-23Q2-2 19 0Q2 3 0 23Q-3 3-19 0Q-3-3 0-23Z"/>
+  <g stroke="var(--klavesa-obrys)" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M33 164C5 78 96 5 205 42M25 73Q50 35 94 22" stroke="var(--kresba-oranzova)"/>
+    <path d="M51 181C9 105 90 21 196 54" stroke="var(--accent)"/>
+    <g transform="translate(84 94) rotate(-13)">
+      <path transform="translate(3 6)" fill="var(--klavesa-obrys)" d="M-31-16Q-36-21-31-26L-26-31Q-21-36-16-31L0-15 16-31Q21-36 26-31L31-26Q36-21 31-16L15 0 31 16Q36 21 31 26L26 31Q21 36 16 31L0 15-16 31Q-21 36-26 31L-31 26Q-36 21-31 16L-15 0Z"/>
+      <path fill="var(--kresba-oranzova)" d="M-31-16Q-36-21-31-26L-26-31Q-21-36-16-31L0-15 16-31Q21-36 26-31L31-26Q36-21 31-16L15 0 31 16Q36 21 31 26L26 31Q21 36 16 31L0 15-16 31Q-21 36-26 31L-31 26Q-36 21-31 16L-15 0Z"/>
+    </g>
+    <g transform="translate(261 165) rotate(-13)">
+      <path fill="var(--kresba-hrana)" d="M-154 0C-154-59-85-106 0-106S154-59 154 0V34C154 93 85 140 0 140S-154 93-154 34Z"/>
+      <path fill="var(--klavesa-bok)" d="M-127 94V60L154 0V34A154 106 0 0 1-127 94Z"/>
+      <path d="M-111 82V100M-95 91V109M-77 100V118M-58 106V124M-38 111V129M-18 113V131M3 114V132M24 113V131M45 109V127M65 104V122M84 97V115M102 87V105M118 76V94M132 63V81M143 48V66" stroke="var(--klavesa)" stroke-width="4"/>
+      <ellipse rx="154" ry="106" fill="var(--klavesa)"/>
+      <ellipse rx="132" ry="86" fill="var(--kresba-hrana)"/>
+      <path d="M-119-54C-70-106 52-112 111-61" stroke="var(--kresba-lesk)" stroke-width="4"/>
+      <path d="M-119 53A142 96 0 0 0-12 95" stroke="var(--kresba-lesk)" stroke-width="4"/>
+      <path transform="translate(3 6)" fill="var(--klavesa-obrys)" d="M-84 3Q-90-3-84-9L-70-23Q-64-29-58-23L-24 8 51-54Q58-60 64-53L80-36Q85-30 78-24L-16 53Q-24 60-32 52Z"/>
+      <path fill="var(--kresba-papir)" d="M-84 3Q-90-3-84-9L-70-23Q-64-29-58-23L-24 8 51-54Q58-60 64-53L80-36Q85-30 78-24L-16 53Q-24 60-32 52Z"/>
+      <path d="M-101-15l-12-9m14 29-17 2M90 1l17-4m-12 22 13 7" stroke="var(--kresba-jiskra)" stroke-width="5.5"/>
+    </g>
+    <path d="M444 149Q447 238 358 285M459 207Q451 240 421 266" stroke="var(--kresba-oranzova)"/>
+  </g>
+</svg>

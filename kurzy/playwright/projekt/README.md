@@ -107,7 +107,8 @@ Sada testů ve složce `kurzy/playwright/projekt/` (dál jen `projekt/`), která
   (`getByRole('checkbox', { name: /Souhlasím/ }).check()`), ne klikáním na text.
 - Přihlášení v testech, které netestují přihlašovací formulář, dělej přes API (fixtures
   probrala M9, přihlášení přes API M10).
-- Pokud použiješ setup projekt se `storageState` (popsala ho M10), musí být v `dependencies` projektu
+- Pokud použiješ setup projekt se `storageState` (představila ho M10, zápis
+  ukázala M11), musí být v `dependencies` projektu
   `chromium`, jinak ho ověření nespustí.
 
 ## Definition of Done

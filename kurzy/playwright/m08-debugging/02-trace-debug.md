@@ -156,6 +156,8 @@ cviceni:
     bug: kosik-soucet
 ---
 
+{{grafika m08-l02-kresba | V Trace Vieweru si projdi záznam testu políčko po políčku. Hledej první krok, ve kterém se výsledek liší od toho, co čekáš.}}
+
 Chybová hláška ukazuje místo, kde se problém projevil, a to nemusí být místo, kde vznikl.
 Tahle lekce přidává dva způsoby, jak se dostat k příčině: trace, ze kterého projdeš proběhlý
 test zpětně, a krokování, při kterém běžící test zastavíš.

@@ -153,6 +153,8 @@ cviceni:
     bug: refaktor-css
 ---
 
+{{grafika m11-l02-kresba | Vizuální test porovná nový snímek se schváleným pixel po pixelu. Na pravém snímku hrnku chybí ouško.}}
+
 Funkční testy ověřují, co stránka dělá: že cena sedí a tlačítko vede do košíku. Neřeknou ti,
 jestli cena neleží přes obrázek nebo jestli se nová verze CSS nerozsypala. V téhle lekci to
 necháš porovnávat se schváleným snímkem a naučíš se poznat, kdy tomu výsledku věřit.
@@ -279,21 +281,7 @@ s posuvníkem. Ptej se: **kde** jsou červené pixely (souvislé místo, nebo hr
 je změna **záměrná** a není náhodou špatně sama **baseline**? Když má prvek jiný rozměr než
 baseline, hláška začne `Expected an image …px by …px, received …`.
 
-:::zkus Vyrob si diff
-1. V `kurzy/playwright/reseni/m11/02-vizualni.spec.ts` přidej do druhého testu před aserci
-   `await page.getByLabel('Uživatelské jméno').fill('tester');`.
-2. Spusť `$env:KURZ_RESENI="1"; npx playwright test reseni/m11/02-vizualni.spec.ts --project=chromium`
-   a potom `Remove-Item Env:KURZ_RESENI`. Přepínač `-u` nepoužívej.
-3. Otevři diff. Čím dalším kromě textu se pole liší?
-4. Přidaný řádek smaž. Selže-li test i bez něj, vykresluje tvůj počítač jinak než ten, na
-   kterém baseline vznikla.
-
-:::odpoved
-Liší se i rámeček. `fill()` pole zaměřilo a zaměřené pole má v CSS jinou barvu okraje.
-Snímek zachytí i stav, na který by tě aserce nenapadla, proto foť vždy ve stejném, záměrně
-připraveném stavu. Totéž platí pro myš: prvek pod kurzorem se vyfotí s hover efektem.
-:::
-:::
+Diff z vlastního testu si vyrobíš na konci lekce, až budeš mít hotové cvičení.
 
 ## Stabilní ještě není načtené
 
@@ -452,6 +440,23 @@ Ověření v učebnici spouští test **bez** `-u`, takže baseline musí existo
 5. Složku se snímky commitni spolu s testem.
 
 Nepovinně přidej do prvního testu ARIA snapshot karty a porovnej, co která aserce prozradí.
+
+:::zkus Vyrob si diff
+Pracuj se svým hotovým cvičením, jehož baseline už máš zkontrolovanou.
+
+1. V `kurzy/playwright/cviceni/m11/02-vizualni.spec.ts` přidej do druhého testu před aserci
+   `await page.getByLabel('Uživatelské jméno').fill('tester');`.
+2. Spusť `npx playwright test cviceni/m11/02-vizualni.spec.ts --project=chromium`.
+   Přepínač `-u` nepoužívej, přepsal by ti baseline.
+3. Otevři diff. Čím dalším kromě textu se pole liší?
+4. Přidaný řádek smaž a spusť test znovu. Musí projít.
+
+:::odpoved
+Liší se i rámeček. `fill()` pole zaměřilo a zaměřené pole má v CSS jinou barvu okraje.
+Snímek zachytí i stav, na který by tě aserce nenapadla, proto foť vždy ve stejném, záměrně
+připraveném stavu. Totéž platí pro myš: prvek pod kurzorem se vyfotí s hover efektem.
+:::
+:::
 
 :::omyly
 - **`A snapshot doesn't exist at … writing actual.`**: první běh. Zkontroluj PNG a spusť znovu.

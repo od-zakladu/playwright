@@ -30,7 +30,7 @@ vzory:
   - |
     Zkontroluj, jestli oprava nezměnila očekávanou hodnotu na to, co aplikace právě dělá, nezměkčila nebo nesmazala aserci a nepřidala `test.skip` či `test.fixme`. Potom test spusť s bugem, musí zčervenat. Kódu, kterému nerozumíš, commit nepatří.
   - |
-    Zaměř se na nálezy, které zůstanou i po tom, co test přestane padat: co by po opravě lokátorů bylo zelené, a přesto by požadavek nikdo nehlídal? Dobrá odpověď u padajícího kroku popíše postup diagnostiky (z čeho čteš a v jakém pořadí) a o opravě testu, nebo bug reportu rozhodne podle specifikace.
+    Hledej nálezy, které zůstanou i po tom, co test přestane padat: co by po opravě lokátorů bylo zelené, a přesto by požadavek nikdo nehlídal? Porovnej je s úvodním komentářem vzorového řešení `kurzy/playwright/reseni/m13/03-ai-test.spec.ts`. U padajícího kroku přečti nejdřív hlášení a call log, potom otevři trace, případně Console. Rozhoduje specifikace: když jí stránka odpovídá, oprav test, když ne, patří nález do bug reportu. Očekávanou hodnotu neměň na tu, kterou aplikace právě vrací, takový test by chybu schvaloval.
   - |
     Nezlepšila: úspěšnost vyšla jen proto, že 30 testů přestalo hlídat. Každý test v karanténě má mít ticket, vlastníka, termín a trace, blokující běh ho vynechá přes `--grep-invert` a vedlejší ho dál spouští. Pravidla pro AI: neoslabuj a nemaž aserce, při chybě aplikace neupravuj test, nepřidávej `skip` ani `fixme` bez vysvětlení a lokátory ber z aktuální stránky. Nic z toho se nevynucuje samo, review zůstává.
 ---

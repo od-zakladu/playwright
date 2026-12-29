@@ -168,6 +168,8 @@ cviceni:
     reseni: reseni/m04/01-hodnoty.spec.ts
 ---
 
+{{grafika m04-l01-kresba | Hranol kulatým otvorem neprojde. Když do proměnné typu `number` přiřadíš text, TypeScript tě na chybu upozorní ještě před spuštěním.}}
+
 Testy z [M3](#/lekce/m03-l03) umíš přečíst a upravit. M4 vysvětluje, proč se píšou zrovna
 takhle. Začíná se u základů: jak počítač vykonává program, co jsou hodnoty a typy a k čemu je
 TypeScript. Většinou bez prohlížeče, jen s hodnotami v paměti.

@@ -128,6 +128,8 @@ cviceni:
     bez_preskocenych: true
 ---
 
+{{grafika m09-l02-kresba | Page Object ti v testu slouží jako ovládací panel. Zavoláš `pridejDoKosiku(3)` a metoda vyplní množství, klikne na tlačítko a počká na odpověď serveru.}}
+
 V [minulé lekci](#/lekce/m09-l01/trida-se-strankou-prvni-page-object) vznikla třída `LoginPage`, která drží stránku a tři lokátory.
 Teď z ní bude hotový Page Object: přibude metoda `prihlas` a s ní pravidla, co do takové třídy
 patří. Na konci napíšeš tři vlastní a postavíš na nich test, který hlídá cenu v košíku.

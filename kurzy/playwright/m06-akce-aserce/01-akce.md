@@ -140,6 +140,8 @@ cviceni:
     bug: kontakt-kratka-zprava
 ---
 
+{{grafika m06-l01-kresba | Když zavoláš `click()`, Playwright počká, až poklop přestane překážet v místě kliknutí. Pokud do té doby vyprší časový limit, akce selže.}}
+
 Prvek už umíš [najít](#/lekce/m05-l01/hierarchie-lokatoru). Teď s ním budeš něco dělat: klikat, psát, zaškrtávat a
 vybírat. Zápis akcí je krátký. Důležitější je, co Playwright udělá **před** akcí a kdy neudělá
 nic.

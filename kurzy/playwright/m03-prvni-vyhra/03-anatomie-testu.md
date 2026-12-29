@@ -153,6 +153,8 @@ cviceni:
     bez_preskocenych: true
 ---
 
+{{grafika m03-l03-kresba | Když rozkrojíš test jako dort, uvidíš tři vrstvy. Nejdřív připravíš výchozí stav, pak provedeš akci a nakonec ověříš výsledek.}}
+
 Test už máš nahraný z [Codegenu](#/lekce/m03-l01/cviceni-nahraj-svuj-prvni-test) a umíš ho zkoumat v
 [UI Mode](#/lekce/m03-l02). Teď přijde na řadu kód samotný: co která část znamená a v jakém
 pořadí se provede. Na konci lekce napíšeš test ručně.

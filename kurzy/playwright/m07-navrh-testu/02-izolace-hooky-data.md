@@ -155,6 +155,8 @@ cviceni:
     bug: vyhledavani-velikost-pismen
 ---
 
+{{grafika m07-l02-kresba | V prohlížeči má každý test vlastní pískoviště, server ale sdílí s ostatními. Připrav mu proto vlastní data, ať nespoléhá na kyblík od souseda.}}
+
 [Minulá lekce](#/lekce/m07-l01/od-radku-test-casu-k-radku-kodu) řekla, že předpoklady test nesmí jen předpokládat, ale musí je
 zajistit. Teď jde o to, co má test jen pro sebe, co sdílí s ostatními, kam patří opakovaná
 příprava a jak jeden postup spustit pro celou tabulku dat.
@@ -377,7 +379,7 @@ Error: "context" and "page" fixtures are not supported in "beforeAll" since they
 ```
 
 Přihlásit se jednou pro všechny testy touhle cestou nejde. Sdílené přihlášení řeší
-`storageState` v [M10 · Hybridní testy](#/lekce/m10-l02/storagestate-prihlaseni-ulozene-stranou).
+`storageState` v [M10 · Sdílené přihlášení](#/lekce/m10-l04/storagestate-prihlaseni-ulozene-stranou).
 
 **Běží v každém workeru znovu.** Soubor se čtyřmi testy a `beforeAll`, který vypíše číslo
 workera, dal s `--workers=1` jeden řádek a s `--workers=2` dva:

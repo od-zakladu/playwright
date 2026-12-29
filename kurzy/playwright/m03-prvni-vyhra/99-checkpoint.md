@@ -33,7 +33,7 @@ vzory:
   - |
     Action ukazuje okamžik kliknutí, kdy stránka ještě nepřešla dál; výsledek uvidíš v After nebo u dalšího kroku. Snapshot je uložený stav DOM, který se znovu vykreslí, proto v něm jdou vybírat prvky podle role a jména. Snímek obrazovky jsou jen pixely.
   - |
-    Zaměř se na to, co v HTML určuje roli prvku a jestli ji mění to, co se stane po kliknutí. Dobrá odpověď odlišuje značku, roli a chování a uvádí nástroj, ve kterém skutečnou roli přečteš přímo ze stránky.
+    Roli určuje HTML, ne to, co se stane po kliknutí. Prvek je sice odkaz `<a>`, ale má `role="button"` a explicitní role přepíše tu, kterou by měl podle značky. V accessibility tree je proto tlačítko a najde ho `getByRole('button', { name: 'Prohlédnout produkty' })`; chování odkazu s adresou se tím nemění. Bez Codegenu roli přečteš v DevTools v záložce **Accessibility** nebo nástrojem **Pick locator** v UI Mode.
   - |
     `page` je fixture: nová karta v novém browser contextu bez cookies a uložených dat. Test, který jde rovnou na `/cart.html`, uvidí výzvu k přihlášení, ať předchozí test proběhl, nebo ne. Přihlášení si musí připravit sám.
   - |
@@ -41,7 +41,7 @@ vzory:
   - |
     Test a prohlížeč jsou dva programy a `await` počká na dokončení kroku, než se pokračuje; patří před akce i aserce nad `page` nebo lokátorem. `Test ended.` v call logu znamená, že test doběhl dřív, než ověření dokončilo práci. Když se chybějící `await` neprojeví, test vypadá zeleně, ale nic nezaručuje.
   - |
-    Zaměř se na to, jak s řetězcem zachází aserce na titulek a jak parametr `name` v `getByRole`: celý text, nebo jeho část, a jak je to s velikostí písmen a diakritikou. Opravu poznáš podle toho, že projde, když titulek název obchodu obsahuje, a nevyžaduje nic navíc.
+    `toHaveTitle` s řetězcem porovnává celý titulek včetně velikosti písmen, a ten na stránce Kontakt zní „Kontakt | QA E-Shop“. U `name` v `getByRole` stačí část jména a na velikosti písmen nezáleží, proto `'odeslat'` najde „Odeslat zprávu“; diakritika ale musí sedět a přísné porovnání zapíná `exact: true`. Titulek opravíš regulárním výrazem `toHaveTitle(/QA E-Shop/)`, který znamená „obsahuje“ a velikost písmen rozlišuje.
   - |
     `describe` je sada, do `beforeEach` patří předpoklady (přihlášení si test musí udělat sám), kroky jsou akce a očekávané výsledky `expect`. Když v jednom testu selže druhá aserce, třetí se neprovede a o třetím výsledku nevíš nic. Nezávislé věci proto patří do samostatných testů.
 ---

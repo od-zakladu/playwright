@@ -142,6 +142,8 @@ cviceni:
     bez_preskocenych: true
 ---
 
+{{grafika m09-l03-kresba | Fixture ti pro test prostře stůl. Připraví, co si test vyžádá, a po jeho skončení uklidí, i když test selže.}}
+
 V [minulém cvičení](#/lekce/m09-l02/cviceni-nakup-pres-page-objecty) začínal každý test třemi řádky `new …Page(page)` a
 pokračoval dvěma řádky přihlášení. Page Objecty odstranily opakované lokátory, ale přípravu
 testu ne. Tu převezmou fixtures: test jen řekne, co potřebuje, a dostane to hotové.
@@ -391,7 +393,7 @@ rozebere [M10](#/lekce/m10-l02/page-request-api-se-stejnymi-cookies-jako-stranka
 
 Přihlašování přes formulář v každém testu stojí čas. Playwright umí stav přihlášení uložit
 do souboru (`storageState`) a testům ho rovnou nahrát. To vyloží
-[M10 · Hybridní testy](#/lekce/m10-l02/storagestate-prihlaseni-ulozene-stranou) a nastavení v configu
+[M10 · Sdílené přihlášení](#/lekce/m10-l04/storagestate-prihlaseni-ulozene-stranou) a nastavení v configu
 [M11 · Konfigurace](#/lekce/m11-l01/kam-patri-storagestate). Tady zůstáváme u formuláře.
 
 ## Rozsah: test, nebo worker

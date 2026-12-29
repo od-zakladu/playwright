@@ -56,7 +56,7 @@ vzory:
   - |
     Jednu hodnotu ověř cílenou asercí (má nejčitelnější hlášku), strukturu a texty ARIA snapshotem, rozložení a vzhled snímkem. ARIA snapshot nevidí barvy ani polohu prvků, zato nezávisí na vykreslení a nepotřebuje tag `@vizualni`.
   - |
-    Projdi soubor s otázkami z lekce: přežijí lokátory změnu CSS tříd, má každé nastavení nějaký účinek, je před snímkem stránka v konečném stavu a co přesně snímek hlídá na jiném systému? U každého nálezu napiš, co test kvůli němu hlídá špatně nebo nehlídá. Bez tohoto důsledku je to jen poznámka ke stylu.
+    Kartu hledá přes `.product-card`, takže ji shodí přejmenování CSS třídy, které uživatel nepozná. Maskuje `.dynamic-date` a `.random-content`, které v e-shopu nejsou, a test to neohlásí: maska nic nezakrývá. Styl z `addStyleTag` vkládá před `page.goto`, takže navigací zmizí a nemá účinek; animace by aserce vypnula sama. Čeká také na `networkidle`, od kterého dokumentace odrazuje; stačí aserce na obsah, které má hned pod ním. Snímky celé stránky navíc shodí jakákoli změna kdekoli na ní a baseline existuje jen pro `win32`.
 ---
 
 M11 je modul o tom, co obklopuje jednotlivé testy: **jak, kde a v čem** sada běží.

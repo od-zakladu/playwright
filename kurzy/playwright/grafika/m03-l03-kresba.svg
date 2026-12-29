@@ -1,0 +1,36 @@
+<svg viewBox="0 0 480 393" fill="none" role="img" aria-label="Kurzor ukazuje na špičku dortu s nápisem test, v jehož řezu jsou tři vrstvy oddělené krémem.">
+  <defs>
+    <pattern id="playwright-m03-l03-body" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.7" fill="var(--kresba-tecky)"/></pattern>
+    <pattern id="playwright-m03-l03-rastr" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.45" fill="var(--kresba-stin)"/></pattern>
+  </defs>
+  <path d="M22 105H88V39H242V17H396V83H462V281H418V347H286V369H88V325H22Z" fill="url(#playwright-m03-l03-body)"/>
+  <path transform="translate(36 113) scale(.93)" fill="var(--accent)" d="M0-23Q2-2 19 0Q2 3 0 23Q-3 3-19 0Q-3-3 0-23Z"/>
+  <g transform="translate(38 91) rotate(-13)" stroke="var(--klavesa-obrys)" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M7 242Q0 216 27 208L324 219Q352 220 359 250L366 284Q370 304 345 305H37Q12 305 9 282Z" fill="url(#playwright-m03-l03-rastr)" stroke="none"/>
+    <path fill="var(--klavesa-bok)" d="M0 113Q3 29 82-25Q90-31 99-26L322 108Q330 113 330 124V266Q330 280 316 280H14Q0 280 0 266Z"/>
+    <path fill="var(--kresba-hrana)" d="M6 121H324V266Q324 274 315 274H15Q6 274 6 266Z" stroke="none"/>
+    <path fill="var(--klavesa)" d="M6 174H324V227H6Z" stroke="none"/>
+    <path fill="var(--kresba-papir)" d="M0 162C27 155 43 170 73 163S117 157 143 163S187 169 213 162S257 157 283 163Q307 168 330 161V177Q306 184 282 178T213 177Q183 185 144 178T74 178Q42 186 0 177Z"/>
+    <path fill="var(--kresba-papir)" d="M0 213Q33 220 66 213T132 213Q166 221 200 213T266 213Q299 221 330 212V228Q300 236 265 228T201 228Q165 236 132 228T66 228Q32 235 0 229Z"/>
+    <path d="M0 114H330V127Q317 130 307 126C291 120 291 145 277 145C259 145 273 123 248 126Q223 131 203 126C184 121 190 151 172 151C152 151 168 123 141 126Q120 129 103 126C87 123 90 140 76 140C62 140 66 124 48 126Q22 130 0 122Z" fill="var(--klavesa-bok)"/>
+    <path fill="var(--klavesa)" d="M0 113Q3 29 82-25Q90-31 99-26L322 108Q331 115 320 115H10Q0 115 0 113Z"/>
+    <path d="M12 101Q20 33 86-13Q91-17 98-13L231 67" stroke="var(--kresba-lesk)" stroke-width="4"/>
+    <path d="M15 267H83M260 267H311" stroke="var(--kresba-lesk)" stroke-width="4"/>
+    <path d="M23 144l8 3m73 1 11-4m97 2 7 3m84-7 6 3M43 198l11-3m51 3 8 4m78-8 9 2m64 5 12-4M23 248l9-3m66 5 8 4m62-11 10 3m46 4 9-4m60 5 7 3" stroke="var(--klavesa-bok)" stroke-width="5.5"/>
+    <path d="M23 195l7-1m102 2 9-3m96-6 7 3m62 9 6-2M63 253l7-4m62 12 9-2m108-2 6 2" stroke="var(--kresba-lesk)" stroke-width="5"/>
+    <text transform="translate(153 81) skewX(20)" text-anchor="middle" fill="var(--klavesa-pismo)" stroke="none" font-family="var(--f-display)" font-size="60" font-weight="800" letter-spacing="-2">test</text>
+    <path d="M265 104l-17-3m22-9-10-7" stroke="var(--kresba-jiskra)" stroke-width="5.5"/>
+    <g transform="translate(54 94)">
+      <path d="M-24 0Q-34-4-27-15Q-22-21-13-22Q-24-36-7-40Q7-44 10-58Q19-49 14-38Q29-35 22-21Q40-9 26 0Q2 6-24 0Z" fill="var(--klavesa-obrys)" transform="translate(3 6)"/>
+      <path d="M-24 0Q-34-4-27-15Q-22-21-13-22Q-24-36-7-40Q7-44 10-58Q19-49 14-38Q29-35 22-21Q40-9 26 0Q2 6-24 0Z" fill="var(--kresba-papir)"/>
+      <path d="M-12-22Q-1-18 10-27M-11-9Q7-5 21-20M-4-33Q7-33 13-38" stroke="var(--kresba-ledova-bok)" stroke-width="4"/>
+    </g>
+  </g>
+  <path transform="translate(449 242) scale(1.05)" fill="var(--kresba-oranzova)" d="M0-23Q2-2 19 0Q2 3 0 23Q-3 3-19 0Q-3-3 0-23Z"/>
+  <path d="M336 98l-8-14" stroke="var(--kresba-oranzova)" stroke-width="5.5" stroke-linecap="round"/>
+  <g transform="translate(349 127) rotate(-114) scale(.91)" stroke="var(--klavesa-obrys)" stroke-linejoin="round" stroke-width="4.5">
+    <path fill="var(--klavesa-obrys)" transform="translate(3 6)" d="M0 0 99 53 60 62 82 109 57 121 35 73 7 102Z"/>
+    <path fill="var(--kresba-papir)" d="M0 0 99 53 60 62 82 109 57 121 35 73 7 102Z"/>
+    <path d="M12 19 75 52" stroke="var(--klavesa-pismo)" opacity=".72" stroke-linecap="round"/>
+  </g>
+</svg>

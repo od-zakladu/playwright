@@ -312,6 +312,34 @@ export function vlozGrafiky(html, nactiSvg) {
     }))).join('');
 }
 
+const PNG_PODPIS = Buffer.from('89504e470d0a1a0a', 'hex');
+
+/** Šířka a výška z hlavičky PNG; jiný nebo chybějící soubor → null (chybějící hlásí validátor). */
+function rozmeryPng(file) {
+  if (!fs.existsSync(file) || !fs.statSync(file).isFile()) return null;
+  const hlavicka = Buffer.alloc(24);
+  const fd = fs.openSync(file, 'r');
+  try {
+    if (fs.readSync(fd, hlavicka, 0, 24, 0) < 24 || !hlavicka.subarray(0, 8).equals(PNG_PODPIS)) return null;
+  } finally {
+    fs.closeSync(fd);
+  }
+  return { sirka: hlavicka.readUInt32BE(16), vyska: hlavicka.readUInt32BE(20) };
+}
+
+/**
+ * Obrázkům z obrazky/ doplní width a height. Načítají se až při dorolování a bez rozměrů by stránka
+ * pod čtenářem poskočila a skok na oddíl by skončil jinde. Cesta mimo obrazky/ kurzu se nečte.
+ */
+function doplnRozmery(html, dir) {
+  const koren = path.resolve(dir, 'obrazky') + path.sep;
+  return html.replace(/<img src="(obrazky\/[\w./-]+)"/g, (img, src) => {
+    const file = path.resolve(dir, src);
+    const r = file.startsWith(koren) ? rozmeryPng(file) : null;
+    return r ? `${img} width="${r.sirka}" height="${r.vyska}"` : img;
+  });
+}
+
 /** {{widget nazev}} → místo pro interaktivní widget (doplní ho klient, viz public/widgety.js). */
 function renderInlineDirectives(html) {
   const out = html
@@ -414,8 +442,10 @@ export function modulyProOsnovu(dir) {
     lekce: modul.lekce.map((l) => {
       if (l.typ === 'chyba') return l;
       const full = path.join(ROOT, l.soubor);
-      const oddily = oddilyLekce(parseFrontmatter(fs.readFileSync(full, 'utf8'), full).body);
-      return oddily.length ? { ...l, oddily } : l;
+      const { meta, body } = parseFrontmatter(fs.readFileSync(full, 'utf8'), full);
+      const oddily = oddilyLekce(body);
+      const cviceni = (Array.isArray(meta.cviceni) ? meta.cviceni : []).map((c) => c && c.id).filter(Boolean);
+      return { ...l, ...(oddily.length ? { oddily } : {}), ...(cviceni.length ? { cviceni } : {}) };
     }),
   }));
 }
@@ -465,10 +495,10 @@ export function loadLekce(dir, id) {
       otazky: (meta.otazky || []).map((q) => md(String(q))),
       // Vzorové odpovědi k otázkám checkpointu; klíč se nepřidává, když ve frontmatter není.
       ...(Array.isArray(meta.vzory) ? { vzory: meta.vzory.map((v) => md(String(v || ''))) } : {}),
-      souvislostiHtml: vizualni ? mdTela(vyjmute) : '',
+      souvislostiHtml: vizualni ? doplnRozmery(mdTela(vyjmute), dir) : '',
       uvodniOtazka: vizualni ? String(meta.uvodni_otazka || '') : '',
     },
-    html: vlozGrafiky(mdTela(zbytek), nactiSvg),
+    html: doplnRozmery(vlozGrafiky(mdTela(zbytek), nactiSvg), dir),
     modul: { id: found.modul.id, cislo: found.modul.cislo, nazev: found.modul.nazev },
   };
 }
@@ -626,7 +656,7 @@ export function loadStranka(dir, nazev) {
   const full = path.join(dir, 'stranky', `${ciste}.md`);
   if (!fs.existsSync(full)) return null;
   const { meta, body } = parseFrontmatter(fs.readFileSync(full, 'utf8'), full);
-  return { nazev: meta.nazev || ciste, html: renderMarkdown(body, loadKurz(dir).bloky.titulky) };
+  return { nazev: meta.nazev || ciste, html: doplnRozmery(renderMarkdown(body, loadKurz(dir).bloky.titulky), dir) };
 }
 
 /**
@@ -634,6 +664,7 @@ export function loadStranka(dir, nazev) {
  * `doplnky` (cesty k serveru, port e-shopu) a `web` jsou jen pro lokální verzi. Jediné, co z `doplnky` projde,
  * je seznam tras (`doplnky.trasy`) jako `lokalniTrasy`: klient doplňku se nenačítá, engine u těchto tras ukáže
  * hlášku, že jsou jen v lokální verzi. Kurz bez `doplnky.trasy` klíč `lokalniTrasy` nemá.
+ * Klienta kurzu s `doplnky.web` přidá do osnovy až sestavit-web.mjs.
  * `osloveni` patří konkrétnímu čtenáři lokální verze, jinému se neukáže.
  */
 export function osnovaBezDoplnku(dir) {

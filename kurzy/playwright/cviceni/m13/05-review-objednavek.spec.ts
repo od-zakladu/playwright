@@ -28,6 +28,30 @@
  *     přes API (POST /api/cart/add, POST /api/orders s adresou a platbou).
  *   - Číslo objednávky je unikátní, hledej podle něj.
  *
+ * API OBJEDNÁVEK
+ *   POST /api/cart/add – tělo:
+ *     { productId: 6, quantity: 1 }        (6 je Bug Mug)
+ *   POST /api/orders – tělo (adresa je vnořená, všechna čtyři pole jsou povinná):
+ *     {
+ *       shippingAddress: { name: '…', street: '…', city: '…', zip: '…' },
+ *       paymentMethod: 'card'
+ *     }
+ *     Pokladna posílá paymentMethod 'card' (karta), 'transfer' (převod)
+ *     nebo 'cod' (dobírka). Server kontroluje jen to, že není prázdný.
+ *     Odpověď:
+ *     {
+ *       success: true,
+ *       order: {
+ *         id: 'ORD-…', userId, status, createdAt,
+ *         items: [{ productId, name, price, image, quantity }],
+ *         total, shippingAddress, paymentMethod
+ *       }
+ *     }
+ *     Při prázdném košíku nebo neúplných datech vrátí stav 400
+ *     a { success: false, message: '…' }.
+ *   GET /api/orders – odpověď:
+ *     { success: true, orders: [ … ] }     (objednávky ve stejném tvaru jako order)
+ *
  * JAK SPUSTIT
  *   npx playwright test cviceni/m13/05-review-objednavek.spec.ts
  *
@@ -52,7 +76,7 @@ test.describe('API objednávek', () => {
 
   // TODO: nový test podle požadavku.
   // RE: vytvoř objednávku (1× Bug Mug, 299 Kč): nejdřív POST /api/cart/add,
-  //     pak POST /api/orders s adresou (name, street, city, zip) a paymentMethod.
+  //     pak POST /api/orders se shippingAddress a paymentMethod (tvar těla je nahoře).
   // RE: načti GET /api/orders a ověř, že vytvořená objednávka v seznamu je.
   // RE: ověř obsah nalezené objednávky, ne jen její existenci.
 });

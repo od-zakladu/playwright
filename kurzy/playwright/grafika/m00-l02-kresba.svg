@@ -1,0 +1,50 @@
+<svg viewBox="0 0 480 366" fill="none" role="img" aria-label="Běžící pás přiváží jedno oranžové tlačítko za druhým a kurzor na každé postupně klikne.">
+  <defs>
+    <pattern id="playwright-m00-l02-body" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.7" fill="var(--kresba-tecky)"/></pattern>
+    <pattern id="playwright-m00-l02-rastr" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.45" fill="var(--kresba-stin)"/></pattern>
+  </defs>
+  <path d="M17 149H83V83H193V39H369V61H435V127H457V259H391V303H281V347H105V325H61V281H17Z" fill="url(#playwright-m00-l02-body)"/>
+  <path transform="translate(107 101) scale(.93)" fill="var(--accent)" d="M0-23Q2-2 19 0Q2 3 0 23Q-3 3-19 0Q-3-3 0-23Z"/>
+  <g transform="translate(22 174) rotate(-13)" stroke="var(--klavesa-obrys)" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M9 115Q-2 93 29 93H351Q384 93 396 119L433 195Q444 221 410 221H86Q57 221 45 196Z" fill="url(#playwright-m00-l02-rastr)" stroke="none"/>
+    <path d="M3 30Q-3 2 38 2H337Q366 2 377 28L410 103Q416 117 415 140L414 156Q412 195 373 195H89Q61 195 49 171L7 80Q-2 61 3 30Z" fill="var(--kresba-ledova)"/>
+    <path d="M54 179Q44 164 44 145Q44 116 78 116H373Q403 116 410 103Q416 117 415 140L414 156Q412 195 373 195H89Q65 195 54 179Z" fill="var(--kresba-ledova-bok)"/>
+    <path d="M4 37Q-8 2 38 2H337Q366 2 377 28L410 103Q417 120 381 120H85Q48 120 37 97Z" fill="var(--kresba-papir)"/>
+    <path d="M14 37Q5 13 39 13H336Q357 13 366 32" stroke="var(--kresba-ledova)" stroke-width="4"/>
+    <path d="M17 72 31 102M133 132H328M133 183H328" stroke="var(--kresba-ledova)" stroke-width="4"/>
+    <g fill="var(--kresba-ledova)">
+      <circle cx="91" cy="157" r="27"/>
+      <circle cx="367" cy="157" r="27"/>
+    </g>
+    <path d="M73 151Q77 139 90 138M349 151Q353 139 366 138" stroke="var(--kresba-papir)"/>
+    <g fill="var(--klavesa-obrys)">
+      <circle cx="91" cy="157" r="9"/>
+      <circle cx="367" cy="157" r="9"/>
+    </g>
+    <path d="M177 143 194 157 177 171M224 143 241 157 224 171M271 143 288 157 271 171" stroke="var(--klavesa-obrys)" stroke-width="7"/>
+    <g transform="translate(37 19)">
+      <path d="M16 0H69Q83 0 88 14L105 61Q110 76 94 76H41Q26 76 21 62L3 15Q-2 0 16 0Z" fill="var(--klavesa-obrys)" transform="translate(3 6)"/>
+      <path d="M16 0H69Q83 0 88 14L105 61Q110 76 94 76H41Q26 76 21 62L3 15Q-2 0 16 0Z" fill="var(--klavesa-bok)"/>
+      <path d="M16 0H69Q83 0 88 14L101 47Q106 62 90 62H37Q22 62 17 48L3 15Q-2 0 16 0Z" fill="var(--klavesa)"/>
+      <path d="M13 21Q8 10 20 10H67Q75 10 78 17" stroke="var(--kresba-lesk)" stroke-width="4"/>
+    </g>
+    <g transform="translate(153 29)">
+      <path d="M16 0H69Q83 0 88 14L101 47Q106 62 90 62H37Q22 62 17 48L3 15Q-2 0 16 0Z" fill="var(--klavesa-obrys)" transform="translate(3 6)"/>
+      <path d="M16 0H69Q83 0 88 14L101 47Q106 62 90 62H37Q22 62 17 48L3 15Q-2 0 16 0Z" fill="var(--klavesa)"/>
+      <path d="M13 21Q8 10 20 10H31" stroke="var(--kresba-lesk)" stroke-width="4"/>
+    </g>
+    <g transform="translate(269 19)">
+      <path d="M16 0H69Q83 0 88 14L105 61Q110 76 94 76H41Q26 76 21 62L3 15Q-2 0 16 0Z" fill="var(--klavesa-obrys)" transform="translate(3 6)"/>
+      <path d="M16 0H69Q83 0 88 14L105 61Q110 76 94 76H41Q26 76 21 62L3 15Q-2 0 16 0Z" fill="var(--klavesa-bok)"/>
+      <path d="M16 0H69Q83 0 88 14L101 47Q106 62 90 62H37Q22 62 17 48L3 15Q-2 0 16 0Z" fill="var(--klavesa)"/>
+      <path d="M13 21Q8 10 20 10H67Q75 10 78 17" stroke="var(--kresba-lesk)" stroke-width="4"/>
+    </g>
+    <path d="M193 56 179 49M192 70 181 78M217 73 222 83M226 61 240 65" stroke="var(--kresba-jiskra)" stroke-width="5"/>
+    <g transform="translate(208 61) rotate(-126) scale(1.08)" stroke-width="4.1">
+      <path fill="var(--klavesa-obrys)" transform="translate(3 6)" d="M0 0 99 53 60 62 82 109 57 121 35 73 7 102Z"/>
+      <path fill="var(--kresba-papir)" d="M0 0 99 53 60 62 82 109 57 121 35 73 7 102Z"/>
+      <path d="M12 19 75 52" stroke="var(--klavesa-pismo)" opacity=".72"/>
+    </g>
+  </g>
+  <path transform="translate(395 321) scale(1.12)" fill="var(--kresba-oranzova)" d="M0-23Q2-2 19 0Q2 3 0 23Q-3 3-19 0Q-3-3 0-23Z"/>
+</svg>
