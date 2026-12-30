@@ -5,7 +5,7 @@ nazev: "Checkpoint: Pracovní prostředí"
 cas: 45
 cil: |
   Ověřit, že rozumíš tomu, z čeho se pracovní prostředí skládá a kde hledat, když některá
-  vrstva selže, že se orientuješ v terminálu a v Gitu natolik, kolik kurz potřebuje, a že
+  vrstva selže, že se orientuješ v terminálu a v Gitu tolik, kolik kurz potřebuje, a že
   umíš spustit test, přečíst jeho výsledek a rozhodnout, kde je chyba.
 otazky:
   - Vysvětli vlastními slovy, proč Playwright potřebuje Node.js, když testuje web v prohlížeči. Co dalšího v projektu na Node.js běží a co by se stalo, kdyby na počítači chyběl?

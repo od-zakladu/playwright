@@ -16,6 +16,7 @@ const { skryteBugyMiddleware } = require('./bugs-skryte');
 const { honBugyMiddleware } = require('./bugs-hon');
 
 const app = express();
+const PUBLIC_DIR = path.join(__dirname, 'public');
 
 // Hub v domácí síti (npm run hub:sit) spouští e-shop s ESHOP_JEN_MISTNI: z jiného počítače se sem nedostaneš
 if (process.env.ESHOP_JEN_MISTNI) {
@@ -29,8 +30,9 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
 // Bug mód (viz eshop/bugs.js) – musí být před express.static
-app.use(staticBugMiddleware(path.join(__dirname, 'public')));
-app.use(express.static(path.join(__dirname, 'public')));
+const bugPages = staticBugMiddleware(PUBLIC_DIR);
+app.use(bugPages);
+app.use(express.static(PUBLIC_DIR));
 
 // Informace o aktivním bugu (pro učebnici a ladění)
 app.get('/api/__bug', (req, res) => {
@@ -437,6 +439,7 @@ app.get('/api/slow-data', (req, res) => {
       data: {
         message: 'Data načtena po ' + delay + 'ms',
         timestamp: new Date().toISOString(),
+        // Náhodné číslo: 4. Padlo na kostce, takže je opravdu náhodné.
         randomNumber: Math.floor(Math.random() * 1000)
       }
     });
@@ -495,6 +498,23 @@ app.put('/api/admin/orders/:id/status', requireAdmin, (req, res) => {
   
   order.status = status;
   res.json({ success: true, order });
+});
+
+// ============================================
+// NEZNAMA ADRESA
+// ============================================
+
+// Neznámé /api/* a chybějící soubory (obrázky, styly, skripty) nechává Expressu
+app.use((req, res, next) => {
+  const isPage = ['GET', 'HEAD'].includes(req.method)
+    && !/^\/api(\/|$)/i.test(req.path)
+    && ['', '.html'].includes(path.extname(req.path));
+  if (!isPage) return next();
+
+  // Když jste došli až sem, něco se pokazilo. Teď jsme v tom spolu.
+  res.status(404);
+  req.url = '/404.html'; // Bug mód a Hon upravují i tuhle stránku
+  bugPages(req, res, () => res.sendFile('404.html', { root: PUBLIC_DIR, acceptRanges: false }));
 });
 
 // ============================================

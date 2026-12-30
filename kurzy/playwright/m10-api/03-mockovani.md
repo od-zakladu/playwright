@@ -439,7 +439,7 @@ console.log(await page.evaluate(() => document.documentElement.scrollWidth));
 ```
 
 S mezerami se název zalomí a stránka zůstane široká 390 bodů. Jedno dlouhé slovo ji u nás
-roztáhlo na 1364 bodů, takže se na telefonu posouvá do stran. Další nález, ke kterému vedla
+roztáhlo na 1665 bodů, takže se na telefonu posouvá do stran. Další nález, ke kterému vedla
 data, jaká v katalogu nejsou.
 :::
 :::

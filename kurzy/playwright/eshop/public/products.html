@@ -41,12 +41,14 @@
         </div>
         <h1>Produkty</h1>
 
+        <!-- Tester přijde do obchodu a objedná jedno pivo, nula piv, 999999999 piv a ještěrku. Pivo nevedeme. -->
+        <div class="catalog">
         <!-- Filtry -->
         <section class="filters" aria-labelledby="filter-heading">
             <h2 id="filter-heading" class="visually-hidden">Filtry produktů</h2>
             
-            <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 2rem; align-items: flex-end;">
-                <div class="form-group" style="margin-bottom: 0; flex: 1; min-width: 200px;">
+            <div class="filter-fields">
+                <div class="form-group filter-wide">
                     <label for="search">Hledat</label>
                     <input 
                         type="search" 
@@ -57,7 +59,7 @@
                     >
                 </div>
 
-                <div class="form-group" style="margin-bottom: 0;">
+                <div class="form-group filter-wide">
                     <label for="category">Kategorie</label>
                     <select id="category" name="category">
                         <option value="">Všechny kategorie</option>
@@ -68,7 +70,7 @@
                     </select>
                 </div>
 
-                <div class="form-group" style="margin-bottom: 0;">
+                <div class="form-group filter-wide">
                     <label for="sort">Řadit podle</label>
                     <select id="sort" name="sort">
                         <option value="">Výchozí</option>
@@ -78,7 +80,7 @@
                     </select>
                 </div>
 
-                <div class="form-group" style="margin-bottom: 0;">
+                <div class="form-group">
                     <label for="minPrice">Cena od</label>
                     <input 
                         type="number" 
@@ -86,11 +88,10 @@
                         name="minPrice" 
                         placeholder="0"
                         min="0"
-                        style="width: 100px;"
                     >
                 </div>
 
-                <div class="form-group" style="margin-bottom: 0;">
+                <div class="form-group">
                     <label for="maxPrice">Cena do</label>
                     <input 
                         type="number" 
@@ -98,11 +99,10 @@
                         name="maxPrice" 
                         placeholder="∞"
                         min="0"
-                        style="width: 100px;"
                     >
                 </div>
 
-                <button id="reset-filters" class="btn btn-secondary btn-small">
+                <button id="reset-filters" class="btn btn-secondary btn-small filter-wide">
                     Resetovat
                 </button>
             </div>
@@ -110,11 +110,9 @@
 
         <!-- Výsledky -->
         <section aria-labelledby="results-heading">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
-                <h2 id="results-heading">
-                    <span id="results-count">0</span> produktů
-                </h2>
-            </div>
+            <h2 id="results-heading">
+                <span id="results-count">0</span> produktů
+            </h2>
 
             <div id="products-grid" class="product-grid">
                 <div class="loading-spinner" aria-label="Načítání...">
@@ -123,12 +121,14 @@
                 </div>
             </div>
         </section>
+        </div>
     </main>
 
     <!-- PATIČKA -->
     <footer class="footer" role="contentinfo">
         <div class="footer-bottom">
-            <p>&copy; 2024 QA E-Shop | Vytvořeno pro Playwright kurz</p>
+            <p>&copy; QA E-Shop. Cvičný obchod, nic se neodesílá.</p>
+            <p>V pátek odpoledne nenasazujeme.</p>
         </div>
     </footer>
 
@@ -202,7 +202,7 @@
                             <h3 class="product-name">${product.name}</h3>
                             <p class="product-description">${product.description}</p>
                             <p class="product-price" data-testid="product-price">${formatPrice(product.price)}</p>
-                            <p style="font-size: 0.75rem; color: var(--color-text-light); margin-bottom: 0.5rem;">
+                            <p class="product-group">
                                 Kategorie: ${product.category}
                             </p>
                             <div class="product-actions">

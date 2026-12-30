@@ -464,8 +464,8 @@ Přepínače `--reporter=json --project=chromium --output=<dočasná složka>` a
 ### Bug mód v ověření
 
 Test dělá dvě věci: **provádí akce** a **ověřuje stav proti očekávání**. Když druhá část chybí,
-test spadne jen tehdy, když některý krok vůbec nejde provést. Špatnou cenu, špatný text ani
-chybějící hlášku si nevšimne a zůstane zelený.
+test spadne jen tehdy, když některý krok vůbec nejde provést. Špatné ceny, špatného textu ani
+chybějící hlášky si nevšimne a zůstane zelený.
 
 Jak to poznat? Aplikaci schválně pokazíš a sleduješ, jestli test zčervená. Stejnou myšlenku má
 **mutační testování**: nástroj drobně změní kód a spustí testy, a pokud neselžou, změnu

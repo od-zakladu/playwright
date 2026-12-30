@@ -35,9 +35,10 @@
     <main class="main-content" role="main">
         <h1>Kontaktujte nás</h1>
         
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 2rem;">
+        <!-- Nejlepší zpráva začíná slovy „kroky k reprodukci“. -->
+        <div class="contact-layout">
             <!-- Kontaktní formulář -->
-            <div class="form-container" style="max-width: none;">
+            <div class="form-container">
                 <h2>Napište nám</h2>
                 
                 <!-- Úspěšná zpráva -->
@@ -115,7 +116,7 @@
             
             <!-- Kontaktní informace -->
             <div>
-                <div class="form-container" style="max-width: none; margin-bottom: 1.5rem;">
+                <div class="form-container" style="margin-bottom: 1.5rem;">
                     <h2>Kontaktni udaje</h2>
                     
                     <div style="margin-top: 1rem;">
@@ -144,20 +145,20 @@
                     </div>
                 </div>
                 
-                <div class="form-container" style="max-width: none;">
+                <div class="form-container">
                     <h2>Caste dotazy</h2>
                     
-                    <details style="margin-top: 1rem; cursor: pointer;">
-                        <summary style="font-weight: 500; padding: 0.5rem 0;">
+                    <details>
+                        <summary>
                             Jak mohu sledovat svou objednávku?
                         </summary>
                         <p style="padding: 0.5rem 0; color: var(--color-text-light);">
-                            Po přihlášení najdete své objednávky v sekci "Moje objednávky".
+                            Po přihlášení najdete své objednávky v sekci "<a href="/orders.html">Moje objednávky</a>".
                         </p>
                     </details>
                     
-                    <details style="cursor: pointer;">
-                        <summary style="font-weight: 500; padding: 0.5rem 0;">
+                    <details>
+                        <summary>
                             Jaké jsou podmínky vrácení zboží?
                         </summary>
                         <p style="padding: 0.5rem 0; color: var(--color-text-light);">
@@ -165,8 +166,8 @@
                         </p>
                     </details>
                     
-                    <details style="cursor: pointer;">
-                        <summary style="font-weight: 500; padding: 0.5rem 0;">
+                    <details>
+                        <summary>
                             Jak dlouho trvá doručení?
                         </summary>
                         <p style="padding: 0.5rem 0; color: var(--color-text-light);">
@@ -181,7 +182,8 @@
     <!-- PATIČKA -->
     <footer class="footer" role="contentinfo">
         <div class="footer-bottom">
-            <p>&copy; 2024 QA E-Shop | Vytvořeno pro Playwright kurz</p>
+            <p>&copy; QA E-Shop. Cvičný obchod, nic se neodesílá.</p>
+            <p>V pátek odpoledne nenasazujeme.</p>
         </div>
     </footer>
 

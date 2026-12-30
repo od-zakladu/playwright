@@ -7,6 +7,8 @@
     <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
+    <!-- Zdrojový kód čtou testeři a lidé, kteří v komentářích hledají heslo. Heslo tu není. -->
+
     <!-- ============================================ -->
     <!-- NAVIGACE -->
     <!-- ============================================ -->
@@ -39,17 +41,20 @@
     <!-- HERO SEKCE -->
     <!-- ============================================ -->
     <header class="hero" role="banner">
-        <div class="hero-content">
-            <h1>Vítejte v QA E-Shopu</h1>
-            <p class="hero-subtitle">Testovací aplikace pro kurz Playwright automatizace</p>
-            <div class="hero-buttons">
-                <a href="/products.html" class="btn btn-primary" role="button">
-                    Prohlédnout produkty
-                </a>
-                <a href="/register.html" class="btn btn-secondary" role="button">
-                    Registrace
-                </a>
+        <div class="hero-content hero-split">
+            <div class="hero-text">
+                <h1>Vítejte v QA E-Shopu</h1>
+                <p class="hero-subtitle">Vybavení pro lidi, kteří testují software. Na stůl, do tašky i na tělo.</p>
+                <div class="hero-buttons">
+                    <a href="/products.html" class="btn btn-primary" role="button">
+                        Prohlédnout produkty
+                    </a>
+                    <a href="/register.html" class="btn btn-secondary" role="button">
+                        Registrace
+                    </a>
+                </div>
             </div>
+            <img class="hero-photo" src="/images/products/bug-mug.webp" alt="" width="1200" height="900">
         </div>
     </header>
 
@@ -62,19 +67,19 @@
             <h2 id="categories-heading">Kategorie produktů</h2>
             <div class="category-grid">
                 <a href="/products.html?category=knihy" class="category-card" data-testid="category-books">
-                    <span class="category-icon"><svg class="category-svg" width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><path d="M6 2h12a2 2 0 012 2v16a2 2 0 01-2 2H6a2 2 0 01-2-2V4a2 2 0 012-2z"/></svg></span>
+                    <span class="category-icon"><img src="/images/products/typescript-masterclass.webp" alt="" width="1200" height="900"></span>
                     <span class="category-name">Knihy</span>
                 </a>
                 <a href="/products.html?category=elektronika" class="category-card" data-testid="category-electronics">
-                    <span class="category-icon"><svg class="category-svg" width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><path d="M3 6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V6zm2 0v8h14V6H5zm-1 12h16v2H4v-2z"/></svg></span>
+                    <span class="category-icon"><img src="/images/products/usbc-hub.webp" alt="" width="1200" height="900"></span>
                     <span class="category-name">Elektronika</span>
                 </a>
                 <a href="/products.html?category=oblečení" class="category-card" data-testid="category-clothing">
-                    <span class="category-icon"><svg class="category-svg" width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L8 6H4v4l-2 2 2 2v4h4l4 4 4-4h4v-4l2-2-2-2V6h-4l-4-4z"/></svg></span>
+                    <span class="category-icon"><img src="/images/products/qa-tshirt.webp" alt="" width="1200" height="900"></span>
                     <span class="category-name">Oblečení</span>
                 </a>
                 <a href="/products.html?category=doplňky" class="category-card" data-testid="category-accessories">
-                    <span class="category-icon"><svg class="category-svg" width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><path d="M3 8h18v12a2 2 0 01-2 2H5a2 2 0 01-2-2V8zm0 0V6a2 2 0 012-2h14a2 2 0 012 2v2M12 4v18M3 12h18"/></svg></span>
+                    <span class="category-icon"><img src="/images/products/testing-poster.webp" alt="" width="1200" height="900"></span>
                     <span class="category-name">Doplňky</span>
                 </a>
             </div>
@@ -150,7 +155,8 @@
         <div class="footer-content">
             <div class="footer-section">
                 <h3>QA E-Shop</h3>
-                <p>Testovací aplikace pro výuku Playwright automatizace.</p>
+                <p>Vybavení pro testery a jejich stoly.</p>
+                <p>Reklamaci s popisem „u mě to funguje“ neuznáváme.</p>
             </div>
             <div class="footer-section">
                 <h3>Rychlé odkazy</h3>
@@ -167,7 +173,8 @@
             </div>
         </div>
         <div class="footer-bottom">
-            <p>&copy; 2024 QA E-Shop | Vytvořeno pro Playwright kurz</p>
+            <p>&copy; QA E-Shop. Cvičný obchod, nic se neodesílá.</p>
+            <p>V pátek odpoledne nenasazujeme.</p>
         </div>
     </footer>
 
@@ -199,7 +206,7 @@
                             <div class="product-image"><img src="${product.image}" alt="${product.name}" loading="lazy"></div>
                             <h3 class="product-name">${product.name}</h3>
                             <p class="product-description">${product.description}</p>
-                            <p class="product-price">${product.price} Kč</p>
+                            <p class="product-price">${formatPrice(product.price)}</p>
                             <div class="product-actions">
                                 <a href="/product.html?id=${product.id}" class="btn btn-secondary">
                                     Detail
@@ -224,6 +231,9 @@
                 grid.innerHTML = '<p class="error">Nepodařilo se načíst produkty.</p>';
             }
         }
+
+        console.info('Vítejte v konzoli. Zákazníci sem nechodí, testeři tu bydlí.');
+        console.info('Znám vtip o UDP, ale možná k vám nedorazí.');
 
         // Newsletter form
         document.getElementById('newsletter-form').addEventListener('submit', (e) => {

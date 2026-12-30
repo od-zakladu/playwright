@@ -12,7 +12,7 @@ export const IKONY = ['compass', 'link', 'triangle-alert', 'lightbulb', 'mouse-p
   'circle-dot', 'diamond', 'rotate-ccw', 'external-link', 'info',
   'zoom-in', 'zoom-out', 'maximize-2', 'scan', 'cpu', 'memory-stick', 'hard-drive', 'network', 'globe',
   'server', 'database', 'cloud', 'shield-check', 'lock', 'terminal', 'git-branch', 'brain-circuit', 'map', 'play',
-  'sparkles', 'flask-conical', 'layout-grid', 'plus', 'pause',
+  'sparkles', 'flask-conical', 'layout-grid', 'plus', 'pause', 'square',
   'ruler', 'sliders-horizontal', 'tag', 'map-pin',
   'file-code', 'shield-alert',
   'key-round', 'trophy', 'lock-open', 'eye', 'crosshair', 'folder-open', 'message-square-warning', 'party-popper',

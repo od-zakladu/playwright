@@ -36,7 +36,7 @@ test.describe('Katalog produktů', () => {
     // toHaveText s polem = „prvků je přesně tolik a mají tyto texty v tomto
     // pořadí“. Projde, až když je v seznamu jediná karta USB-C Hub. Mezistavy
     // (0 karet během načítání, 8 karet z prvního načtení, které ještě
-    // nestihlo doběhnout) aserce přečká – jen je opakuje.
+    // nestihlo doběhnout) aserce přečká – jen se opakuje.
     await expect(page.getByRole('article').getByRole('heading')).toHaveText(['USB-C Hub']);
   });
 });

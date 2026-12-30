@@ -11,8 +11,8 @@
  *     worker s jiným prohlížečem). Pixel 7 používá Chromium, takže test
  *     poběží i tam, kde je nainstalované jen Chromium. iPhone by si vynutil
  *     WebKit (viz lekce).
- *   - Ověřujeme to, co se na mobilu v e-shopu OPRAVDU mění (CSS media query
- *     max-width: 768px a mřížka produktů), ne „že se stránka načte“.
+ *   - Ověřujeme to, co se na mobilu v e-shopu OPRAVDU mění (CSS media queries
+ *     max-width: 900px a 768px a mřížka produktů), ne „že se stránka načte“.
  *   - Rozložení měříme přes boundingBox(). Je to jednorázové čtení (ne
  *     web-first), proto před ním vždy počkáme web-first asercí, až je prvek
  *     vidět – stejný princip jako v M6 u textContent().
@@ -69,7 +69,7 @@ test('produkty jsou pod sebou v jednom sloupci', async ({ page }) => {
   const prvni = await obdelnik(karty.nth(0));
   const druha = await obdelnik(karty.nth(1));
   // Jeden sloupec = druhá karta začíná pod první a má stejný levý okraj.
-  // (Na desktopu 1280 px jsou vedle sebe 4 karty.) nth() je tu v pořádku:
+  // (Na desktopu 1280 px jsou vedle sebe 2 karty.) nth() je tu v pořádku:
   // neptáme se na konkrétní produkt, ale na pořadí v mřížce.
   expect(druha.x).toBe(prvni.x);
   expect(druha.y).toBeGreaterThanOrEqual(prvni.y + prvni.height);

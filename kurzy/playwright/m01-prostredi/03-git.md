@@ -434,7 +434,7 @@ Do souboru `README.md` v kořeni projektu připiš libovolný řádek a ulož. S
 a `git diff`. Potom spusť `git restore README.md` a `git status` znovu. Co zmizelo?
 
 :::odpoved
-Připsaný řádek zmizel ze souboru a vrátit z Gitu nejde, protože v žádném commitu nebyl.
+Připsaný řádek zmizel ze souboru a vrátit ho z Gitu nejde, protože v žádném commitu nebyl.
 Git vzal podobu souboru ze stagingu, a protože v něm změna nebyla, odpovídá poslednímu
 commitu. `README.md` už ve výpisu není.
 :::

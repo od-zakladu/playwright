@@ -8,7 +8,7 @@
  *         TypeScript ani typ p). Zmizí s touž opravou.
  *   běh:  import dodal undefined, tedy „Cannot read properties of undefined (reading 'filter')“.
  *
- * Přesun: `ucty` sem přišly z testu, také s export.
+ * Přesun: `ucty` sem přišly z testu, také s exportem.
  */
 
 export type Produkt = {

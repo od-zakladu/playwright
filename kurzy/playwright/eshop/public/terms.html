@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Obchodní podmínky | QA E-Shop</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- NAVIGACE -->
+    <nav class="navbar" role="navigation" aria-label="Hlavní navigace">
+        <div class="nav-brand">
+            <a href="/">
+                <span class="logo">QA</span>
+                <span class="brand-name">QA E-Shop</span>
+            </a>
+        </div>
+        
+        <ul class="nav-menu">
+            <li><a href="/" class="nav-link">Domů</a></li>
+            <li><a href="/products.html" class="nav-link">Produkty</a></li>
+            <li><a href="/contact.html" class="nav-link">Kontakt</a></li>
+            <li><a href="/about.html" class="nav-link">O nás</a></li>
+        </ul>
+        
+        <div class="nav-actions">
+            <a href="/cart.html" class="cart-link" aria-label="Košík">
+                <svg class="cart-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6"/></svg> <span id="cart-count" class="cart-badge" data-testid="cart-count">0</span>
+            </a>
+            <div id="auth-section"></div>
+        </div>
+    </nav>
+
+    <!-- HLAVNÍ OBSAH -->
+    <main class="main-content terms" role="main">
+        <h1>Obchodní podmínky</h1>
+
+        <section class="about-text">
+            <h2>Cvičný obchod</h2>
+            <p>
+                QA E-Shop slouží k nácviku testování. Objednávku tu dokončíte jako v běžném
+                obchodě, ale nic se neplatí, nic se neodesílá a žádný balík nedorazí.
+            </p>
+        </section>
+
+        <section class="about-text">
+            <h2>Objednávka a platba</h2>
+            <p>
+                Vybrat si můžete platbu kartou, bankovní převod nebo dobírku. Dobírka stojí 50 Kč navíc.
+                Ať zvolíte cokoli, peníze zůstanou u vás.
+            </p>
+            <p>
+                Odesláním objednávky nám přenecháváte svou duši. Vrátíme ji do 14 dnů,
+                nepoškozenou a v původním obalu.
+            </p>
+        </section>
+
+        <section class="about-text">
+            <h2>Doprava</h2>
+            <p>
+                Doprava stojí 99 Kč. Při nákupu zboží od 1&nbsp;000&nbsp;Kč včetně je zdarma.
+            </p>
+            <p>
+                V případě zombie apokalypsy se dodací lhůta prodlužuje o dva pracovní dny.
+            </p>
+        </section>
+
+        <section class="about-text">
+            <h2>Kvalita služeb</h2>
+            <p>Rychle, levně, spolehlivě. Vyberte dvě, třetí je v backlogu.</p>
+        </section>
+
+        <section class="about-text">
+            <h2>Reklamace</h2>
+            <p>U vás to nefunguje, u nás ano. Pošleme vám náš počítač.</p>
+            <p>Kdo dočetl až sem, má talent na testování. Odměna: další odstavec.</p>
+        </section>
+
+        <section class="about-text">
+            <h2>Vaše údaje</h2>
+            <p>
+                Účty, košíky a objednávky drží server jen v paměti. Jakmile se restartuje,
+                zůstanou jen zkušební účty a obchod začíná znovu. Skutečné údaje sem nepište,
+                vymyšlené poslouží stejně dobře.
+            </p>
+            <a href="/products.html" class="btn btn-primary terms-action">Prohlédnout produkty</a>
+        </section>
+    </main>
+
+    <!-- PATIČKA -->
+    <footer class="footer" role="contentinfo">
+        <div class="footer-bottom">
+            <p>&copy; QA E-Shop. Cvičný obchod, nic se neodesílá.</p>
+            <p>V pátek odpoledne nenasazujeme.</p>
+        </div>
+    </footer>
+
+    <!-- Toast container -->
+    <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+    <script src="js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            await updateAuthSection();
+            await updateCartCount();
+        });
+    </script>
+</body>
+</html>

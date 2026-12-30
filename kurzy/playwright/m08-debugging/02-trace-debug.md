@@ -50,8 +50,8 @@ kviz:
         proc: |
           Záznam se nezahodil kvůli času, ale proto, že test prošel.
   - otazka: |
-      Test košíku se dvěma kusy za 799 Kč čeká „1598 Kč“ (doprava je zdarma), stránka ukazuje
-      „1697 Kč“. V trace v záložce Network vidíš, že `GET /api/cart` vrátil `"total": 1598`.
+      Test košíku se dvěma kusy za 799 Kč čeká „1 598 Kč“ (doprava je zdarma), stránka ukazuje
+      „1 697 Kč“. V trace v záložce Network vidíš, že `GET /api/cart` vrátil `"total": 1598`.
       Kde budeš hledat chybu?
     moznosti:
       - text: Na serveru, protože špatná cena na stránce znamená, že API poslalo špatná data.

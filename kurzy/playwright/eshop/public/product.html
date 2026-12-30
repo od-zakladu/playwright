@@ -59,7 +59,8 @@
     <!-- PATIČKA -->
     <footer class="footer" role="contentinfo">
         <div class="footer-bottom">
-            <p>&copy; 2024 QA E-Shop | Vytvořeno pro Playwright kurz</p>
+            <p>&copy; QA E-Shop. Cvičný obchod, nic se neodesílá.</p>
+            <p>V pátek odpoledne nenasazujeme.</p>
         </div>
     </footer>
 
@@ -130,12 +131,25 @@
 
                 container.innerHTML = `
                     <div class="product-detail-layout" data-testid="product-detail">
-                        <div class="product-detail-image">
-                            <img 
-                                src="${product.image}" 
-                                alt="${product.name}"
-                                data-testid="product-detail-image"
-                            >
+                        <div class="product-gallery">
+                            <div class="product-detail-image">
+                                <img 
+                                    src="${product.image}" 
+                                    alt="${product.name}"
+                                    data-testid="product-detail-image"
+                                >
+                            </div>
+                            <div class="product-thumbs" role="group" aria-label="Výběr fotky">
+                                <button type="button" class="product-thumb" aria-label="Fotka: celek" aria-current="true">
+                                    <img src="${product.image}" alt="">
+                                </button>
+                                <button type="button" class="product-thumb" aria-label="Fotka: zblízka">
+                                    <img src="${getPhotoUrl(product.image, 'detail')}" alt="">
+                                </button>
+                                <button type="button" class="product-thumb" aria-label="Fotka: v použití">
+                                    <img src="${getPhotoUrl(product.image, 'pouziti')}" alt="">
+                                </button>
+                            </div>
                         </div>
 
                         <div class="product-detail-info">
@@ -223,6 +237,8 @@
                         </div>
                     </div>
                 `;
+
+                initGallery(container);
 
                 // Event listenery pro množství
                 const qtyInput = document.getElementById('quantity');

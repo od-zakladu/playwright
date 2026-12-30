@@ -1,0 +1,3 @@
+# Zombie mají zákaz vstupu do /mozky.
+User-agent: *
+Disallow: /mozky

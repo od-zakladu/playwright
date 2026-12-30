@@ -25,11 +25,13 @@ async function updateAuthSection() {
         if (data.success) {
             authSection.innerHTML = `
                 <div class="user-menu">
-                    <span class="user-greeting">Ahoj, ${data.user.name}!</span>
+                    <span class="user-greeting"></span>
                     ${data.user.role === 'admin' ? '<a href="/admin.html" class="btn btn-small">Admin</a>' : ''}
                     <button id="logout-btn" class="btn btn-secondary btn-small">Odhlásit</button>
                 </div>
             `;
+            // Jméno si uživatel volí při registraci, proto ho vkládáme jako text, ne jako HTML
+            authSection.querySelector('.user-greeting').textContent = `Ahoj, ${data.user.name}!`;
             document.getElementById('logout-btn').addEventListener('click', logout);
         } else {
             authSection.innerHTML = `
@@ -328,6 +330,90 @@ function showProductSkeletons(container, count = 4) {
             <div class="skeleton" style="height: 32px; width: 80px;"></div>
         </div>
     `).join('');
+}
+
+// ============================================
+// FOTKY PRODUKTŮ
+// ============================================
+
+/**
+ * Cesta k další fotce produktu, odvozená z hlavní ("detail" nebo "pouziti")
+ */
+function getPhotoUrl(image, variant) {
+    return String(image).replace(/\.webp$/, `-${variant}.webp`);
+}
+
+/**
+ * Připraví druhou fotku karty. Stahuje se až při prvním najetí nebo fokusu, ukáže ji CSS.
+ */
+async function prepareCardPhoto(target) {
+    const photo = target.closest('article')?.querySelector('.product-image img');
+    if (!photo || photo.dataset.prepared) return;
+
+    photo.dataset.prepared = 'true';
+    const second = new Image();
+    second.alt = '';
+    second.src = getPhotoUrl(photo.getAttribute('src'), 'pouziti');
+    try {
+        await second.decode();
+    } catch {
+        return; // Druhá fotka se nenačetla, na kartě zůstane první
+    }
+    const layer = document.createElement('span');
+    layer.className = 'photo-second';
+    layer.append(second);
+    photo.after(layer);
+    layer.getBoundingClientRect(); // Vykreslí průhlednou vrstvu, aby se první zobrazení prolnulo
+    layer.classList.add('is-ready');
+}
+
+document.addEventListener('pointerover', (e) => {
+    if (e.pointerType !== 'touch') prepareCardPhoto(e.target);
+});
+
+document.addEventListener('focusin', (e) => {
+    if (e.target.matches(':focus-visible')) prepareCardPhoto(e.target);
+});
+
+/**
+ * Přepínání fotek na detailu produktu
+ */
+function initGallery(container) {
+    const box = container.querySelector('.product-detail-image');
+    const photo = box.querySelector('img');
+    const thumbs = container.querySelectorAll('.product-thumb');
+    photo.decoding = 'sync';
+    let shown = thumbs[0];
+
+    const select = (thumb) => {
+        thumbs.forEach(t => t.removeAttribute('aria-current'));
+        thumb.setAttribute('aria-current', 'true');
+    };
+
+    thumbs.forEach(thumb => {
+        thumb.addEventListener('click', async () => {
+            if (thumb.getAttribute('aria-current') === 'true') return;
+            select(thumb);
+
+            // Čeká na načtení, aby se při výměně neukázala prázdná plocha
+            const next = thumb.querySelector('img');
+            const loaded = await next.decode().then(() => true, () => false);
+            // Mezitím mohl uživatel vybrat jinou fotku
+            if (thumb.getAttribute('aria-current') !== 'true' || thumb === shown) return;
+            if (!loaded) {
+                select(shown); // Fotka se nenačetla, zůstane ta předchozí
+                return;
+            }
+            shown = thumb;
+
+            // Předchozí fotka zůstane nahoře a zprůhlední
+            box.style.setProperty('--photo', `url("${photo.getAttribute('src')}")`);
+            photo.src = next.getAttribute('src');
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                box.animate({ opacity: [1, 0] }, { duration: 250, easing: 'ease', pseudoElement: '::after' });
+            }
+        });
+    });
 }
 
 // ============================================

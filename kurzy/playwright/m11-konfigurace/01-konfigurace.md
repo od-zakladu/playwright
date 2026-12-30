@@ -522,17 +522,17 @@ nenechávej: učebnice ověřuje v `chromium` a soubor cvičení m11-c01 by v n�
 ### Co se v e-shopu na mobilu mění
 
 Test „na mobilu to funguje“ nemá očekávaný výsledek. Nejdřív zjisti, co se má stát. V
-`kurzy/playwright/eshop/public/css/styles.css` jsou pravidla
-`@media (max-width: 768px)` a mřížka produktů se přizpůsobuje šířce sama. Změřeno na Desktop
+`kurzy/playwright/eshop/public/css/styles.css` jsou pravidla `@media (max-width: …)` pro
+několik šířek: hlavička se láme od 900 px, detail produktu od 768 px. Změřeno na Desktop
 Chrome a Pixel 7:
 
 | Kde | Šířka 1280 | Šířka 412 |
 |---|---|---|
 | Hlavička na úvodní stránce | logo a menu v jednom řádku | menu až pod logem |
 | Menu na úvodní stránce | 4 odkazy | stále 4 viditelné odkazy, žádný „hamburger“ |
-| `/products.html` | 4 karty vedle sebe | 1 karta na řádek |
+| `/products.html` | 2 karty vedle sebe | 1 karta na řádek |
 | Detail produktu | obrázek vlevo od informací | obrázek nad informacemi |
-| Nadpis na úvodní stránce | 48 px | 32 px |
+| Nadpis na úvodní stránce | 80 px | 44 px |
 
 To je tvůj testovací základ. Test ověřuje, co je vidět a co je pod čím, ne hodnoty CSS.
 
@@ -556,9 +556,9 @@ Co je špatně a jak by zněl bug report? A chytil by to některý test, který 
 texty?
 
 :::odpoved
-Košík i pokladna mají ve stylu přímo v HTML dva sloupce, na které pravidla pro úzké okno
-nemyslí. V košíku se sloupec s položkami smrskne na úzký pruh. Pokladna je širší než displej
-(607 px při okně 412 px) a souhrn objednávky se nevejde.
+Košík i pokladna mají i v úzkém okně dva sloupce a souhrn v nich drží pevnou šířku. Položky
+košíku i pole pokladny se smrsknou na úzký pruh a stránka je širší než displej (pokladna
+585 px při okně 412 px), takže se souhrn objednávky nevejde.
 
 Aserce na text částky by prošla, protože prvek i text na stránce jsou. Chybu zachytí test
 rozložení, vizuální test nebo explorace.

@@ -1,10 +1,10 @@
 /* ============================================
-   Animované diagramy
-   - diagram se při prvním zobrazení postupně „nakreslí“ (uzly, šipky, zprávy),
-     pak zůstane jako statický obrázek,
+   Diagramy
+   - vývojový (flowchart) a sekvenční diagram dostane vzhled kláves a po „Přehrát“ se projde po krocích: ve směru
+     šipek, u sekvenčního po zprávách shora dolů (pořadí počítá diagram-kroky.js),
+   - ostatní typy se po „Přehrát“ jen plynule objeví,
    - kliknutím se otevře zvětšený (lightbox) s přibližováním a posouváním.
-   Funguje nad SVG, které vykreslí Mermaid (flowchart, sequenceDiagram);
-   ostatní typy diagramů se jen plynule objeví.
+   Funguje nad SVG, které vykreslí Mermaid.
    ============================================ */
 (function () {
   'use strict';
@@ -13,19 +13,16 @@
   const ik = (n) => `<svg class="i" aria-hidden="true"><use href="/ikony.svg#${n}"/></svg>`;
   const SVG_NS = 'http://www.w3.org/2000/svg';
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
-  const ease = {
-    out: (t) => 1 - Math.pow(1 - t, 3),
-    inOut: (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2),
-    back: (t) => { const c1 = 1.5, c3 = c1 + 1; return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2); },
-  };
+  const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
   // ---------------------------------------------------------------
   // Časovač: seznam „tweenů“ { at, dur, run(p), done() } přehraný přes rAF
   // ---------------------------------------------------------------
   const aktivni = new WeakMap(); // svg -> { tweens, token }
 
-  /** Okamžitě dokončí běžící animaci (všechny prvky do konečného stavu). */
+  /** Okamžitě ukončí běžící animaci (všechny prvky do konečného stavu). */
   function dokonci(svg) {
+    zastavKroky(svg);
     const a = aktivni.get(svg);
     if (!a) return;
     aktivni.delete(svg);
@@ -64,297 +61,320 @@
   // Stavební kameny animací
   // ---------------------------------------------------------------
 
-  /** Prvek se objeví: průhlednost + posun + mírné zvětšení. Prvek nesmí mít atribut transform. */
-  function objeveni(el, at, dur, { y = 0, s = 1, zpruzne = false } = {}) {
-    const puvodni = { o: el.style.opacity, t: el.style.transform, tb: el.style.transformBox, to: el.style.transformOrigin };
-    const pohyb = y !== 0 || s !== 1;
-    return {
-      at, dur,
-      run(p) {
-        el.style.opacity = String(clamp(p * 1.6, 0, 1));
-        if (pohyb) {
-          const e = zpruzne ? ease.back(p) : ease.out(p);
-          el.style.transformBox = 'fill-box';
-          el.style.transformOrigin = 'center';
-          el.style.transform = `translate(0px, ${(y * (1 - e)).toFixed(2)}px) scale(${(s + (1 - s) * e).toFixed(4)})`;
-        }
-      },
-      done() {
-        el.style.opacity = puvodni.o;
-        el.style.transform = puvodni.t;
-        el.style.transformBox = puvodni.tb;
-        el.style.transformOrigin = puvodni.to;
-      },
-    };
+  /** Prvek se plynule objeví. */
+  function objeveni(el, at, dur) {
+    const puvodni = el.style.opacity;
+    return { at, dur, run(p) { el.style.opacity = String(clamp(p * 1.6, 0, 1)); }, done() { el.style.opacity = puvodni; } };
   }
 
-  /** Obsah skupiny s atributem transform zabalí do vnitřní <g>, aby šel animovat transform. */
-  function obal(g) {
-    const prvni = g.firstElementChild;
-    if (prvni && prvni.classList.contains('dg-obal') && g.children.length === 1) return prvni;
-    const w = document.createElementNS(SVG_NS, 'g');
-    w.setAttribute('class', 'dg-obal');
-    while (g.firstChild) w.appendChild(g.firstChild);
-    g.appendChild(w);
-    return w;
-  }
+  // ---------------------------------------------------------------
+  // Vývojový diagram (flowchart) jako klávesy
+  // ---------------------------------------------------------------
+  const typDiagramu = (svg) => svg.dataset.typ || svg.getAttribute('aria-roledescription') || '';
+  const jeVyvojovy = (svg) => typDiagramu(svg).startsWith('flowchart');
+  const jeSekvencni = (svg) => typDiagramu(svg) === 'sequence';
+  const posunPrvku = (el) => {
+    const m = /translate\(\s*([-\d.e]+)[ ,]+([-\d.e]+)/.exec(el.getAttribute('transform') || '');
+    return { x: m ? +m[1] : 0, y: m ? +m[2] : 0 };
+  };
+  const svgPrvek = (nazev, atributy) => {
+    const el = document.createElementNS(SVG_NS, nazev);
+    Object.entries(atributy).forEach(([k, v]) => el.setAttribute(k, v));
+    return el;
+  };
+  const BOK = 7; // výška boku klávesy; vejde se do místa, které bloku vyměřil Mermaid, takže šipky končí na jejím okraji
 
-  /** Odhalí přerušovanou čáru do délky v (zachová původní vzor čárek). */
-  function vzorDo(vzor, v, L) {
-    const out = [];
-    let s = 0, i = 0;
-    while (s < v && out.length < 6000) {
-      const seg = vzor[i % vzor.length];
-      if (i % 2 === 0) {
-        const d = Math.min(seg, v - s);
-        out.push(d);
-        if (d < seg) break;
-      } else out.push(seg);
-      s += seg;
-      i++;
+  /**
+   * Tvar bloku jako dvě stejné plochy pod sebou: horní `plocha(dy)` a bok. Rozměry se čtou z atributů, ne z getBBox(),
+   * který je ve sbaleném bloku nulový. Neznámý tvar vrátí null a zůstane, jak ho nakreslil Mermaid.
+   */
+  function tvarKlavesy(tvar) {
+    const cislo = (a) => parseFloat(tvar.getAttribute(a)) || 0;
+    const { x: px, y: py } = posunPrvku(tvar);
+    if (tvar.tagName === 'rect') {
+      const r = { x: cislo('x'), y: cislo('y'), width: cislo('width'), height: cislo('height') - BOK };
+      return { plocha: (dy) => svgPrvek('rect', { ...r, y: r.y + dy }) };
     }
-    if (out.length % 2 === 0) out.push(0);
-    out.push(L + 10);
-    return out.map((n) => +n.toFixed(2)).join(' ');
-  }
-
-  /** Čára (path/line) se „nakreslí“ od začátku ke konci, volitelně s putující tečkou. */
-  function kresba(el, at, dur, { tecka = true } = {}) {
-    let L = 0;
-    try { L = el.getTotalLength(); } catch (e) { L = 0; }
-    if (!L) return objeveni(el, at, dur);
-    const puvodni = {
-      da: el.style.strokeDasharray, dof: el.style.strokeDashoffset, o: el.style.opacity,
-      me: el.getAttribute('marker-end'), ms: el.getAttribute('marker-start'),
-    };
-    const cs = getComputedStyle(el).strokeDasharray;
-    let vzor = cs && cs !== 'none' ? cs.split(/[\s,]+/).map(parseFloat).filter((n) => !isNaN(n)) : [];
-    if (vzor.length % 2) vzor = vzor.concat(vzor);
-    const plna = !vzor.length || vzor.every((n) => n === 0) || vzor.reduce((a, b) => a + b, 0) <= 0;
-    let kruh = null;
+    if (tvar.tagName === 'polygon') { // kosočtverec = rozhodnutí
+      const body = tvar.getAttribute('points').trim().split(/\s+/).map((b) => b.split(',').map(Number));
+      if (body.length !== 4) return null;
+      const xs = body.map((b) => b[0] + px), ys = body.map((b) => b[1] + py);
+      const [l, p, n, d] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys) - BOK];
+      return { plocha: (dy) => svgPrvek('path', { d: `M${(l + p) / 2},${n + dy} L${p},${(n + d) / 2 + dy} L${(l + p) / 2},${d + dy} L${l},${(n + d) / 2 + dy} Z` }) };
+    }
+    // válec = úložiště dat: „M0,ry a rx,ry 0,0,0 šířka,0 … l0,výška“
+    const v = /^M0,([\d.]+) a([\d.]+),[\d.]+ 0,0,0 ([\d.]+),0 .*? l0,([\d.]+)/.exec(tvar.getAttribute('d') || '');
+    if (!v) return null;
+    const [ry, rx, sirka, vyska] = v.slice(1).map(Number);
     return {
-      at, dur,
-      run(p) {
-        const e = ease.inOut(p);
-        const v = L * e;
-        if (puvodni.me) el.removeAttribute('marker-end');
-        if (puvodni.ms) el.removeAttribute('marker-start');
-        el.style.opacity = p <= 0 ? '0' : puvodni.o;
-        el.style.strokeDashoffset = '0';
-        el.style.strokeDasharray = plna ? `${v.toFixed(2)} ${(L + 10).toFixed(2)}` : vzorDo(vzor, v, L);
-        if (tecka && p > 0 && p < 1) {
-          if (!kruh) {
-            kruh = document.createElementNS(SVG_NS, 'circle');
-            kruh.setAttribute('class', 'dg-tecka');
-            kruh.setAttribute('r', '4.5');
-            el.parentNode.appendChild(kruh);
-          }
-          const bod = el.getPointAtLength(v);
-          kruh.setAttribute('cx', bod.x.toFixed(2));
-          kruh.setAttribute('cy', bod.y.toFixed(2));
-          kruh.style.opacity = String(Math.min(1, p / 0.12, (1 - p) / 0.18));
-        }
-      },
-      done() {
-        if (kruh) { kruh.remove(); kruh = null; }
-        el.style.strokeDasharray = puvodni.da;
-        el.style.strokeDashoffset = puvodni.dof;
-        el.style.opacity = puvodni.o;
-        if (puvodni.me) el.setAttribute('marker-end', puvodni.me);
-        if (puvodni.ms) el.setAttribute('marker-start', puvodni.ms);
-      },
+      plocha: (dy) => svgPrvek('path', { d: `M${px},${py + ry + dy} a${rx},${ry} 0 0 1 ${sirka},0 v${vyska - BOK} a${rx},${ry} 0 0 1 ${-sirka},0 Z` }),
+      viko: () => svgPrvek('path', { d: `M${px},${py + ry} a${rx},${ry} 0 0 0 ${sirka},0`, class: 'dg-hrana-viko' }),
     };
   }
 
-  const stred = (r) => ({ x: r.left + r.width / 2, y: r.top + r.height / 2 });
-  const vzdalenostOdObdelniku = (r, b) => {
-    const dx = Math.max(r.left - b.x, 0, b.x - r.right);
-    const dy = Math.max(r.top - b.y, 0, b.y - r.bottom);
-    return Math.hypot(dx, dy);
-  };
-  const naObrazovku = (el, len) => {
-    const p = el.getPointAtLength(len);
-    const m = el.getScreenCTM();
-    return m ? new DOMPoint(p.x, p.y).matrixTransform(m) : { x: p.x, y: p.y };
-  };
+  /** Z obsahu prvku udělá popisek klávesy a dá pod něj plochu s bokem. */
+  function slozKlavesu(prvek, tvar) {
+    const popisek = svgPrvek('g', { transform: `translate(0, ${-BOK / 2})` });
+    popisek.append(...prvek.childNodes);
+    const [plocha, bok] = [tvar.plocha(0), tvar.plocha(BOK)];
+    plocha.setAttribute('class', 'dg-plocha');
+    bok.setAttribute('class', 'dg-bok');
+    const stisk = svgPrvek('g', { class: 'dg-stisk' });
+    stisk.append(plocha, ...(tvar.viko ? [tvar.viko()] : []), popisek);
+    prvek.append(bok, stisk);
+  }
 
-  // ---------------------------------------------------------------
-  // Vývojový diagram (flowchart): uzly v pořadí toku, šipky se kreslí mezi nimi
-  // ---------------------------------------------------------------
-  function osaFlowchart(svg) {
-    const uzly = [...svg.querySelectorAll('g.node')];
-    const hrany = [...new Set(svg.querySelectorAll('.edgePaths > path, path.flowchart-link'))];
+  /** Vlastní hroty: hrot z Mermaidu má barvu natvrdo a nejde rozsvítit. */
+  function pridejHroty(svg) {
+    const defs = svgPrvek('defs', {});
+    for (const [nazev, trida] of [['klid', 'dg-hrot'], ['ted', 'dg-hrot-ted']]) {
+      const hrot = svgPrvek('marker', { id: `${svg.id}-${nazev}`, viewBox: '0 0 10 10', refX: 7, refY: 5, markerWidth: 11, markerHeight: 11, markerUnits: 'userSpaceOnUse', orient: 'auto-start-reverse' });
+      hrot.append(svgPrvek('path', { d: 'M0 0L10 5L0 10z', class: trida }));
+      defs.append(hrot);
+    }
+    svg.prepend(defs);
+  }
+
+  function oblekniKlavesy(svg) {
+    if (svg.classList.contains('dg-klavesy')) return;
+    svg.classList.add('dg-klavesy');
+
+    svg.querySelectorAll('g.node').forEach((uzel) => {
+      if (uzel.querySelector('.dg-prikaz')) uzel.classList.add('dg-blok-prikaz');
+      const puvodni = uzel.querySelector('.label-container');
+      const tvar = puvodni && tvarKlavesy(puvodni);
+      if (!tvar) return;
+      puvodni.remove();
+      slozKlavesu(uzel, tvar);
+    });
+
+    svg.querySelectorAll('g.cluster').forEach((skupina) => {
+      const ram = skupina.querySelector(':scope > rect');
+      if (!ram) return;
+      ram.setAttribute('class', 'dg-skupina');
+      const nazev = skupina.querySelector('.cluster-label');
+      if (!nazev) return;
+      nazev.setAttribute('transform', `translate(${+ram.getAttribute('x') + 16}, ${+ram.getAttribute('y') + 8})`);
+      // mezi popisky šipek: šipka vedoucí přes název ho pak nepřeškrtne
+      skupina.closest('.root')?.querySelector(':scope > .edgeLabels')?.append(nazev);
+    });
+
+    pridejHroty(svg);
+    svg.querySelectorAll('path.flowchart-link').forEach((cara) => {
+      cara.classList.add('dg-cara');
+      cara.style.strokeDasharray = ''; // Mermaid do vzoru čárek schovává mezeru pro svůj hrot; tečkovaná čára má vzor ve třídě
+      nastavHroty(cara, cara, `${svg.id}-klid`);
+    });
+    odsunPopisky(svg);
+  }
+
+  const VYSKA_UCASTNIKA = 54; // i s bokem, stejně jako jednořádkový blok vývojového diagramu
+
+  /** Sekvenční diagram: účastníci jsou klávesy, bloky `par`, `loop` a `alt` mají rám jako skupina. */
+  function oblekniSekvenci(svg) {
+    if (svg.classList.contains('dg-klavesy')) return;
+    svg.classList.add('dg-klavesy', 'dg-sekvence');
+    pridejHroty(svg);
+
+    let ubrano = 0;
+    svg.querySelectorAll('rect.actor').forEach((ram) => {
+      const ucastnik = ram.parentNode;
+      ucastnik.classList.add('dg-ucastnik');
+      ucastnik.dataset.id = ram.getAttribute('name'); // spodní účastník ho od Mermaidu nemá
+      // Mermaid kreslí účastníka vyššího než blok vývojového diagramu: ubere se na straně od zpráv odvrácené
+      const [y, vyska] = [+ram.getAttribute('y'), +ram.getAttribute('height')];
+      const horni = ram.classList.contains('actor-top');
+      const noveY = horni ? y + vyska - VYSKA_UCASTNIKA : y;
+      ram.setAttribute('y', noveY);
+      ram.setAttribute('height', VYSKA_UCASTNIKA);
+      ucastnik.querySelector('text.actor').setAttribute('y', noveY + VYSKA_UCASTNIKA / 2);
+      ubrano = vyska - VYSKA_UCASTNIKA;
+      const tvar = tvarKlavesy(ram);
+      ram.remove();
+      slozKlavesu(ucastnik, tvar);
+    });
+    const vyrez = svg.viewBox.baseVal;
+    svg.setAttribute('viewBox', `${vyrez.x} ${vyrez.y + ubrano} ${vyrez.width} ${vyrez.height - 2 * ubrano}`);
+    svg.querySelectorAll('.messageLine0, .messageLine1').forEach((cara) => {
+      cara.classList.add('dg-cara');
+      cara.style.strokeDasharray = ''; // čárky odpovědi má třída .messageLine1
+      nastavHroty(cara, cara, `${svg.id}-klid`);
+    });
+    svg.querySelectorAll('[data-et="control-structure"]').forEach((blok) => {
+      const cary = [...blok.querySelectorAll('.loopLine')];
+      const souradnice = (osa) => cary.flatMap((c) => [+c.getAttribute(`${osa}1`), +c.getAttribute(`${osa}2`)]);
+      const [xs, ys] = [souradnice('x'), souradnice('y')];
+      const [x, y] = [Math.min(...xs), Math.min(...ys)];
+      cary.slice(0, 4).forEach((c) => c.remove()); // čtyři strany rámu, zbytek dělí jeho části
+      blok.prepend(svgPrvek('rect', { x, y, width: Math.max(...xs) - x, height: Math.max(...ys) - y, class: 'dg-skupina' }));
+      blok.querySelector('.labelBox')?.remove();
+      const nazev = blok.querySelector('.labelText');
+      nazev?.setAttribute('x', x + 16);
+      nazev?.setAttribute('y', y + 18); // na řádku s podmínkou
+      nazev?.setAttribute('text-anchor', 'start');
+      nazev?.removeAttribute('dominant-baseline');
+      nazev?.removeAttribute('alignment-baseline');
+    });
+  }
+
+  function odsunPopisky(svg) {
+    const obdelnik = (prvek, tvar, bok) => ({ ...posunPrvku(prvek), w: +tvar.getAttribute('width'), h: +tvar.getAttribute('height') + bok });
+    svg.querySelectorAll('.root').forEach((koren) => {
+      const bloky = [...koren.querySelectorAll(':scope > .nodes > g.node')].map((u) => [u, u.querySelector('rect.dg-plocha')])
+        .filter(([, tvar]) => tvar).map(([u, tvar]) => obdelnik(u, tvar, BOK));
+      const popisky = [...koren.querySelectorAll(':scope > .edgeLabels > g.edgeLabel')].map((p) => [p, p.querySelector('foreignObject')])
+        .filter(([, text]) => +text?.getAttribute('width'));
+      window.DiagramKroky.rozestupPopisky(popisky.map(([p, text]) => obdelnik(p, text, 0)), bloky)
+        .forEach(({ x, y }, i) => popisky[i][0].setAttribute('transform', `translate(${x}, ${y})`));
+    });
+  }
+
+  /** Hroty na stejných koncích, jako je má `vzor` (čára bez šipky zůstane bez nich). */
+  function nastavHroty(cara, vzor, id) {
+    for (const konec of ['marker-start', 'marker-end']) if (vzor.hasAttribute(konec)) cara.setAttribute(konec, `url(#${id})`);
+  }
+
+  /** Zprávy, poznámky a bloky vykresleného sekvenčního diagramu ve stejném tvaru jako grafDiagramu(). */
+  function grafSekvence(svg) {
+    const uzly = new Map(), hrany = new Map(), doplnky = new Map();
+    svg.querySelectorAll('.dg-ucastnik').forEach((el) => uzly.set(el.dataset.id, [...(uzly.get(el.dataset.id) || []), el]));
+    const zpravy = [...svg.querySelectorAll('.dg-cara')].map((cara) => {
+      const popisky = []; // text zprávy kreslí Mermaid těsně před její čáru, každý řádek zvlášť
+      for (let t = cara.previousElementSibling; t?.matches('.messageText'); t = t.previousElementSibling) popisky.push(t);
+      hrany.set(cara.dataset.id, { cara, popisky });
+      const r = cara.getBBox();
+      return { id: cara.dataset.id, y: r.y + r.height / 2, do: cara.dataset.to };
+    });
+    const doplnek = (prvky, y) => {
+      const id = `d${doplnky.size}`;
+      doplnky.set(id, prvky);
+      return { id, y };
+    };
+    const poznamky = [...svg.querySelectorAll('rect.note')].map((r) => doplnek([r.parentNode], +r.getAttribute('y')));
+    const bloky = [...svg.querySelectorAll('[data-et="control-structure"]')].flatMap((blok) => {
+      const ram = blok.querySelector('.dg-skupina');
+      const nadpisy = [...blok.querySelectorAll('.sectionTitle')];
+      return [
+        doplnek([ram, ...blok.querySelectorAll('.labelText, .loopText')], +ram.getAttribute('y')),
+        ...[...blok.querySelectorAll('.loopLine')].map((cara, i) => doplnek([cara, nadpisy[i]].filter(Boolean), +cara.getAttribute('y1'))),
+      ];
+    });
+    return { uzly, hrany, doplnky, kroky: window.DiagramKroky.krokySekvence({ zpravy, poznamky, bloky }) };
+  }
+
+  /** Bloky, šipky a skupiny vykresleného diagramu pro DiagramKroky.kroky(). */
+  function grafDiagramu(svg) {
+    const uzly = new Map(), hrany = new Map();
+    svg.querySelectorAll('g.node').forEach((el) => {
+      const m = /flowchart-(.+)-\d+$/.exec(el.id);
+      if (m) uzly.set(m[1], [el]);
+    });
+    const skupiny = [...svg.querySelectorAll('g.cluster')].map((el) => {
+      const r = el.querySelector('.dg-skupina').getBoundingClientRect();
+      const uvnitr = ([, [uzel]]) => {
+        const u = uzel.getBoundingClientRect();
+        const x = u.left + u.width / 2, y = u.top + u.height / 2;
+        return x > r.left && x < r.right && y > r.top && y < r.bottom;
+      };
+      return { id: el.id.slice(svg.id.length + 1), uzly: [...uzly].filter(uvnitr).map(([id]) => id) };
+    });
+    const znama = [...uzly.keys(), ...skupiny.map((s) => s.id)];
     const popisky = [...svg.querySelectorAll('g.edgeLabel')];
-    const clustery = [...svg.querySelectorAll('g.cluster')];
-    if (!uzly.length) return osaObecna(svg);
-
-    const rect = uzly.map((u) => u.getBoundingClientRect());
-    const stredy = rect.map(stred);
-    const xs = stredy.map((c) => c.x), ys = stredy.map((c) => c.y);
-    const vodorovne = Math.max(...xs) - Math.min(...xs) >= Math.max(...ys) - Math.min(...ys);
-    const osa = (i) => (vodorovne ? stredy[i].x : stredy[i].y);
-    const napric = (i) => (vodorovne ? stredy[i].y : stredy[i].x);
-    const nejblizsi = (b) => {
-      let best = 0, d = Infinity;
-      rect.forEach((r, i) => { const x = vzdalenostOdObdelniku(r, b); if (x < d) { d = x; best = i; } });
-      return best;
-    };
-
-    // Hrany -> (odkud, kam) podle geometrie (koncové body cesty)
-    const info = hrany.map((h) => {
-      let L = 0;
-      try { L = h.getTotalLength(); } catch (e) { /* prázdná cesta */ }
-      if (!L) return { h, u: -1, v: -1, zpet: true, L: 0 };
-      return { h, L, u: nejblizsi(naObrazovku(h, 0)), v: nejblizsi(naObrazovku(h, L)), zpet: false, stred: naObrazovku(h, L / 2) };
+    const seznam = [];
+    svg.querySelectorAll('.dg-cara').forEach((cara) => {
+      const konce = window.DiagramKroky.konceHrany(cara.dataset.id, znama);
+      if (!konce) return;
+      hrany.set(cara.dataset.id, { cara, popisky: popisky.filter((p) => p.querySelector(`[data-id="${CSS.escape(cara.dataset.id)}"]`)) });
+      seznam.push({ id: cara.dataset.id, ...konce });
     });
-
-    // DFS: hrany vedoucí zpět (cykly) se nakreslí až nakonec
-    const n = uzly.length;
-    const ven = Array.from({ length: n }, () => []);
-    const vstup = new Array(n).fill(0);
-    info.forEach((e, k) => {
-      if (e.u < 0 || e.u === e.v) { e.zpet = true; return; }
-      ven[e.u].push(k);
-      vstup[e.v]++;
-    });
-    const stav = new Array(n).fill(0);
-    const dfs = (i) => {
-      stav[i] = 1;
-      for (const k of ven[i]) {
-        const v = info[k].v;
-        if (stav[v] === 1) info[k].zpet = true;
-        else if (stav[v] === 0) dfs(v);
-      }
-      stav[i] = 2;
-    };
-    [...Array(n).keys()]
-      .sort((a, b) => (vstup[a] === 0 ? 0 : 1) - (vstup[b] === 0 ? 0 : 1) || osa(a) - osa(b))
-      .forEach((i) => { if (!stav[i]) dfs(i); });
-
-    // Pořadí = nejdelší cesta od začátku (bez zpětných hran)
-    const dovnitr = Array.from({ length: n }, () => []);
-    info.forEach((e) => { if (!e.zpet) dovnitr[e.v].push(e.u); });
-    const rank = new Array(n).fill(-1);
-    const spoctiRank = (i) => {
-      if (rank[i] >= 0) return rank[i];
-      rank[i] = 0;
-      rank[i] = dovnitr[i].reduce((m, u) => Math.max(m, spoctiRank(u) + 1), 0);
-      return rank[i];
-    };
-    for (let i = 0; i < n; i++) spoctiRank(i);
-    const maxRank = Math.max(...rank);
-
-    const S = clamp(3800 / (maxRank + 1), 300, 640);
-    const cas = new Array(n);
-    for (let r = 0; r <= maxRank; r++) {
-      const vRanku = [...Array(n).keys()].filter((i) => rank[i] === r).sort((a, b) => napric(a) - napric(b));
-      vRanku.forEach((i, j) => { cas[i] = r * S + j * 70; });
-    }
-
-    const tweens = [];
-    let konecUzlu = 0;
-    uzly.forEach((u, i) => {
-      tweens.push(objeveni(obal(u), cas[i], 540, { y: vodorovne ? 0 : -6, s: 0.8, zpruzne: true }));
-      konecUzlu = Math.max(konecUzlu, cas[i] + 540);
-    });
-
-    // Skupiny (subgraph) se objeví těsně před svým prvním uzlem
-    clustery.forEach((c) => {
-      const r = c.getBoundingClientRect();
-      const uvnitr = stredy.map((s, i) => (s.x >= r.left && s.x <= r.right && s.y >= r.top && s.y <= r.bottom ? cas[i] : Infinity));
-      const at = Math.max(0, Math.min(...uvnitr) - 220);
-      tweens.push(objeveni(c, Number.isFinite(at) ? at : 0, 600));
-    });
-
-    let zpetI = 0;
-    info.forEach((e) => {
-      if (!e.L) { e.at = konecUzlu; e.dur = 300; tweens.push(objeveni(e.h, e.at, e.dur)); return; }
-      if (e.zpet || cas[e.v] <= cas[e.u]) {
-        e.at = konecUzlu + zpetI++ * S * 0.4;
-        e.dur = Math.max(650, S);
-      } else {
-        e.at = cas[e.u] + S * 0.35;
-        e.dur = Math.max(220, cas[e.v] + S * 0.08 - e.at);
-      }
-      tweens.push(kresba(e.h, e.at, e.dur));
-    });
-
-    // Popisky hran: v půlce kreslení své hrany
-    popisky.forEach((l) => {
-      const c = stred(l.getBoundingClientRect());
-      let best = null, d = Infinity;
-      info.forEach((e) => { if (e.stred) { const x = Math.hypot(e.stred.x - c.x, e.stred.y - c.y); if (x < d) { d = x; best = e; } } });
-      const at = best ? best.at + best.dur * 0.45 : konecUzlu;
-      const cil = l.hasAttribute('transform') ? obal(l) : l;
-      tweens.push(objeveni(cil, at, 380, { s: 0.85 }));
-    });
-
-    return tweens;
+    return { uzly, hrany, doplnky: new Map(), kroky: window.DiagramKroky.kroky({ uzly: [...uzly.keys()], hrany: seznam, skupiny }) };
   }
 
-  // ---------------------------------------------------------------
-  // Sekvenční diagram: účastníci, jejich čáry života, pak zprávy shora dolů
-  // ---------------------------------------------------------------
-  function osaSequence(svg) {
-    const tweens = [];
-    const sloupce = [], spodni = [], zpravy = [], texty = [], ostatni = [];
-    const PRESKOCIT = new Set(['style', 'defs', 'marker', 'title', 'desc', 'symbol']);
+  const prehravane = new Map(); // svg -> značka běhu; jiná nebo žádná značka = běh skončil
+  const pauza = (ms) => new Promise((hotovo) => { setTimeout(hotovo, ms); });
 
-    [...svg.children].forEach((c) => {
-      const tag = c.tagName.toLowerCase();
-      if (PRESKOCIT.has(tag)) return;
-      const cls = c.getAttribute('class') || '';
-      if (c.querySelector && c.querySelector('line.actor-line')) { sloupce.push(c); return; }
-      if (c.querySelector && c.querySelector('.actor-bottom')) { spodni.push(c); return; }
-      if (/\bmessageLine[01]\b/.test(cls)) { zpravy.push(c); return; }
-      if (/\bmessageText\b/.test(cls)) { texty.push(c); return; }
-      const r = c.getBoundingClientRect();
-      if (!r.width && !r.height) return;
-      ostatni.push(c);
+  /** Vrátí diagram do klidu, ať přehrávání doběhlo, nebo ne. */
+  function zastavKroky(svg) {
+    if (!prehravane.delete(svg)) return;
+    svg.querySelectorAll('.dg-ceka, .dg-ted').forEach((el) => el.classList.remove('dg-ceka', 'dg-ted'));
+    svg.querySelectorAll('.dg-svetlo').forEach((el) => el.remove());
+  }
+
+  /** Nakreslí přes šipku oranžovou čáru od začátku ke konci; při omezeném pohybu ji ukáže rovnou. */
+  function rozsvitCaru(svg, cara, trvani, plati) {
+    const svetlo = cara.cloneNode();
+    ['id', 'style', 'marker-start', 'marker-end'].forEach((a) => svetlo.removeAttribute(a));
+    svetlo.setAttribute('class', 'dg-svetlo');
+    cara.after(svetlo);
+    if (reduceMotion) { nastavHroty(svetlo, cara, `${svg.id}-ted`); return pauza(trvani); }
+    const L = svetlo.getTotalLength();
+    return new Promise((hotovo) => {
+      let t0 = null;
+      const snimek = (cas) => {
+        if (!plati()) return hotovo();
+        t0 ??= cas;
+        const p = Math.min(1, (cas - t0) / trvani);
+        svetlo.style.strokeDasharray = p < 1 ? `${L * easeInOut(p)} ${L + 10}` : '';
+        if (p < 1) return requestAnimationFrame(snimek);
+        nastavHroty(svetlo, cara, `${svg.id}-ted`);
+        hotovo();
+      };
+      svetlo.style.strokeDasharray = `0 ${L + 10}`;
+      requestAnimationFrame(snimek);
     });
+  }
 
-    const x = (el) => el.getBoundingClientRect().left;
-    sloupce.sort((a, b) => x(a) - x(b));
-    spodni.sort((a, b) => x(a) - x(b));
+  /** Projde diagram po krocích: šipky se nakreslí, jejich cíle se stisknou a svítí do dalšího kroku. */
+  async function prehrajKroky(svg) {
+    const { uzly, hrany, doplnky, kroky } = jeSekvencni(svg) ? grafSekvence(svg) : grafDiagramu(svg);
+    const beh = {};
+    prehravane.set(svg, beh);
+    const plati = () => prehravane.get(svg) === beh && svg.isConnected;
+    svg.querySelectorAll('.node, .dg-cara, g.edgeLabel, .messageText').forEach((el) => el.classList.add('dg-ceka'));
+    doplnky.forEach((prvky) => prvky.forEach((el) => el.classList.add('dg-ceka')));
+    const trvani = window.DiagramKroky.trvaniKroku(kroky.length);
+    for (const krok of kroky) {
+      const cary = krok.hrany.map((id) => hrany.get(id));
+      cary.forEach(({ cara, popisky }) => {
+        cara.classList.remove('dg-ceka');
+        popisky.forEach((p) => { p.classList.remove('dg-ceka'); p.classList.add('dg-ted'); });
+      });
+      krok.doplnky?.forEach((id) => doplnky.get(id).forEach((el) => el.classList.remove('dg-ceka')));
+      if (cary.length) svg.dispatchEvent(new CustomEvent('dg-krok', { bubbles: true, detail: cary[0].cara }));
+      await Promise.all(cary.map(({ cara }) => rozsvitCaru(svg, cara, trvani * 0.4, plati)));
+      if (!plati()) break;
+      svg.querySelectorAll('.dg-ted').forEach((el) => el.classList.remove('dg-ted'));
+      krok.uzly.flatMap((id) => uzly.get(id)).forEach((el) => { el.classList.remove('dg-ceka'); el.classList.add('dg-ted'); });
+      await pauza(trvani * 0.6);
+      if (!plati()) break;
+      svg.querySelectorAll('.dg-svetlo').forEach((el) => el.remove());
+    }
+    const dohrano = plati();
+    if (prehravane.get(svg) === beh) zastavKroky(svg);
+    return dohrano;
+  }
 
-    sloupce.forEach((g, j) => {
-      const box = g.querySelector('g[id^="root-"]') || g.querySelector('rect.actor-top')?.parentNode;
-      const cara = g.querySelector('line.actor-line');
-      if (box && box !== g && !box.hasAttribute('transform')) tweens.push(objeveni(box, j * 110, 480, { y: -10, s: 0.92, zpruzne: true }));
-      else tweens.push(objeveni(g, j * 110, 480));
-      if (cara) tweens.push(kresba(cara, 220 + j * 110, 700, { tecka: false }));
-    });
-    spodni.forEach((g, j) => tweens.push(objeveni(g, 720 + j * 110, 420, { y: 8 })));
+  const maKroky = (svg) => jeVyvojovy(svg) || jeSekvencni(svg);
+  // Při omezeném pohybu jde přehrát jen diagram po krocích: přepínají se bez pohybu
+  const jdePrehrat = (svg) => !reduceMotion || maKroky(svg);
 
-    const yZpravy = (el) => { const r = el.getBoundingClientRect(); return r.top + r.height / 2; };
-    const serazene = zpravy.map((z) => ({ z, y: yZpravy(z) })).sort((a, b) => a.y - b.y);
-    const zaklad = 260 + Math.max(sloupce.length, 1) * 110 + 520;
-    const krok = clamp(4800 / Math.max(serazene.length, 1), 420, 760);
-    serazene.forEach((m, k) => {
-      m.at = zaklad + k * krok;
-      tweens.push(kresba(m.z, m.at, krok * 0.72));
-    });
+  function popisPrehravani(btn, hraje) {
+    const nazev = hraje ? 'Zastavit' : 'Přehrát';
+    btn.innerHTML = `${ik(hraje ? 'square' : 'play')}${btn.dataset.akce ? `<span>${nazev}</span>` : ''}`;
+    btn.title = `${nazev} animaci`;
+    btn.setAttribute('aria-label', `${nazev} animaci`);
+  }
 
-    // Text zprávy patří k nejbližší následující čáře (Mermaid ho kreslí těsně před ni)
-    texty.forEach((t) => {
-      let dalsi = t.nextElementSibling;
-      while (dalsi && !zpravy.includes(dalsi)) dalsi = dalsi.nextElementSibling;
-      const m = serazene.find((s) => s.z === dalsi);
-      const at = m ? m.at - 60 : zaklad;
-      tweens.push(objeveni(t, Math.max(0, at), 380, { y: 6 }));
-    });
-
-    // Poznámky, smyčky, aktivace… se objeví těsně před první zprávou pod svým horním okrajem
-    const posledni = serazene.length ? serazene[serazene.length - 1].at + krok : zaklad;
-    ostatni.forEach((o) => {
-      const top = o.getBoundingClientRect().top;
-      const m = serazene.find((s) => s.y >= top - 2);
-      const at = m ? m.at - 140 : posledni;
-      const pohyb = !o.hasAttribute('transform');
-      tweens.push(objeveni(o, Math.max(0, at), 420, pohyb ? { s: 0.97 } : {}));
-    });
-
-    return tweens;
+  /** Tlačítko Přehrát, u diagramu po krocích během přehrávání Zastavit. `aktualni()` vrací diagram, který je zrovna vidět. */
+  async function prepniPrehravani(btn, aktualni) {
+    const svg = aktualni();
+    if (!svg) return; // diagram se zrovna překresluje (přepnutí tématu, otočení telefonu)
+    if (!maKroky(svg)) { prehraj(svg); return; }
+    if (prehravane.has(svg)) { zastavKroky(svg); popisPrehravani(btn, false); return; }
+    popisPrehravani(btn, true);
+    await prehraj(svg);
+    // Diagram se mezitím mohl překreslit nebo pustit znovu, rozhoduje ten, který je vidět
+    if (!prehravane.has(aktualni())) popisPrehravani(btn, false);
   }
 
   /** Ostatní typy diagramů: prvky se objeví postupně shora dolů. */
@@ -367,19 +387,9 @@
   function prehraj(svg) {
     if (!svg) return Promise.resolve(false);
     dokonci(svg);
+    if (maKroky(svg)) return prehrajKroky(svg);
     if (reduceMotion) { svg.classList.remove('dg-skryto'); return Promise.resolve(true); }
-    const typ = svg.dataset.typ || svg.getAttribute('aria-roledescription') || '';
-    let tweens;
-    try {
-      tweens = typ.startsWith('flowchart') ? osaFlowchart(svg)
-        : typ === 'sequence' ? osaSequence(svg)
-          : osaObecna(svg);
-    } catch (e) {
-      console.warn('Animace diagramu selhala, zobrazuji ho bez ní', e);
-      svg.classList.remove('dg-skryto');
-      return Promise.resolve(false);
-    }
-    return spust(svg, tweens);
+    return spust(svg, osaObecna(svg));
   }
 
   function nadpisDiagramu(fig) {
@@ -436,6 +446,8 @@
     const fig = pre.closest('.diagram');
     if (!svg || !fig) return;
     popisDiagramu(pre, svg, fig);
+    if (jeVyvojovy(svg)) oblekniKlavesy(svg);
+    if (jeSekvencni(svg)) oblekniSekvenci(svg);
 
     // Velikost: malé diagramy zvětšit (čitelnost), vysoké nenafukovat
     const vb = svg.viewBox && svg.viewBox.baseVal;
@@ -448,8 +460,11 @@
       // raději ho nechej v 80 % a dovol vodorovný posun uvnitř rámečku (zvětšení klepnutím zůstává).
       const cs = getComputedStyle(fig);
       const dostupna = fig.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
-      const nejmenSirka = Math.round(vb.width * 0.8);
-      pre.classList.toggle('dg-siroky', dostupna > 0 && dostupna < nejmenSirka);
+      const nejmenSirka = Math.round(vb.width * CITELNE);
+      // Na telefonu je místo toho v lekci celý jako náhled a čte se zvětšený naležato.
+      const nahled = jeNaLezato(vb.width) && innerWidth < innerHeight;
+      fig.classList.toggle('dg-nahled', nahled);
+      pre.classList.toggle('dg-siroky', !nahled && dostupna > 0 && dostupna < nejmenSirka);
       if (pre.classList.contains('dg-siroky')) {
         svg.style.maxWidth = 'none';
         svg.style.width = `${nejmenSirka}px`;
@@ -464,19 +479,20 @@
 
     if (!fig.querySelector('.dg-ovladani')) {
       fig.insertAdjacentHTML('beforeend', `<div class="dg-ovladani">
-        ${reduceMotion ? '' : `<button type="button" class="dg-btn" data-akce="prehrat" title="Přehrát animaci" aria-label="Přehrát animaci">${ik('play')}<span>Přehrát</span></button>`}
-        <button type="button" class="dg-btn" data-akce="zvetsit" title="Zvětšit diagram" aria-label="Zvětšit diagram">${ik('maximize-2')}<span>Zvětšit</span></button>
+        ${jdePrehrat(svg) ? '<button type="button" class="dg-btn" data-akce="prehrat"></button>' : ''}
+        <button type="button" class="dg-btn" data-akce="zvetsit" title="Zvětšit diagram" aria-label="Zvětšit diagram">${ik('maximize-2')}<span>Zvětšit</span><span class="dg-cely">Na celou obrazovku</span></button>
       </div>`);
       fig.addEventListener('click', (e) => {
         const btn = e.target.closest('.dg-btn');
-        const aktualni = fig.querySelector('pre.mermaid svg');
-        if (btn && btn.dataset.akce === 'prehrat') { prehraj(aktualni); return; }
+        if (btn && btn.dataset.akce === 'prehrat') { prepniPrehravani(btn, () => fig.querySelector('pre.mermaid svg')); return; }
         if (btn && btn.dataset.akce === 'zvetsit') { otevri(fig); return; }
         if (!e.target.closest('pre.mermaid svg')) return;
         if (String(getSelection && getSelection()).trim()) return;
         otevri(fig);
       });
     }
+    const tlacitko = fig.querySelector('.dg-btn[data-akce="prehrat"]');
+    if (tlacitko) popisPrehravani(tlacitko, false);
   }
 
   // ---------------------------------------------------------------
@@ -496,7 +512,7 @@
           <span class="dg-lb-zoom" aria-live="polite">100 %</span>
           <button type="button" class="dg-btn" data-a="priblizit" title="Přiblížit (+)" aria-label="Přiblížit">${ik('zoom-in')}</button>
           <button type="button" class="dg-btn" data-a="prizpusobit" title="Přizpůsobit oknu (0)" aria-label="Přizpůsobit oknu">${ik('scan')}</button>
-          ${reduceMotion ? '' : `<button type="button" class="dg-btn" data-a="prehrat" title="Přehrát animaci" aria-label="Přehrát animaci">${ik('play')}</button>`}
+          <button type="button" class="dg-btn" data-a="prehrat"></button>
           <button type="button" class="dg-btn dg-zavrit" data-a="zavrit" title="Zavřít (Esc)" aria-label="Zavřít">${ik('x')}<span>Zavřít</span></button>
         </div>
       </div>
@@ -507,18 +523,31 @@
     const platno = d.querySelector('.dg-lb-platno');
     const vrstva = d.querySelector('.dg-lb-vrstva');
     const zoomText = d.querySelector('.dg-lb-zoom');
-    const st = { s: 1, x: 0, y: 0, w: 0, h: 0, fit: 1, fig: null, svg: null, zaviraSe: false };
+    const st = { s: 1, x: 0, y: 0, w: 0, h: 0, fit: 1, fig: null, svg: null, otviraSe: false, zaviraSe: false, sledoval: false };
 
     const pouzij = () => {
       vrstva.style.transform = `translate(${st.x}px, ${st.y}px) scale(${st.s})`;
       zoomText.textContent = `${Math.round(st.s * 100)} %`;
     };
     const prizpusob = () => {
+      // Diagram, který by se na telefonu na výšku nedal přečíst, se otočí naležato
+      const naVysku = innerWidth < innerHeight;
+      const lezato = naVysku && jeNaLezato(st.w);
+      d.classList.toggle('dg-lezato', lezato);
+      d.classList.toggle('dg-sirka', lezato || (telefon.matches && !naVysku));
       const pw = platno.clientWidth, ph = platno.clientHeight;
-      st.fit = Math.min((pw - 56) / st.w, (ph - 56) / st.h, 2.6);
-      st.s = st.fit;
+      const okraj = telefon.matches ? OKRAJ_TELEFON : 56;
+      const naSirku = (pw - okraj) / st.w;
+      st.fit = Math.min(naSirku, (ph - okraj) / st.h, 2.6);
+      // Na telefonu má přednost čitelnost: vysoký diagram vyplní šířku a posouvá se svisle
+      st.s = telefon.matches ? Math.max(st.fit, Math.min(naSirku, CITELNE)) : st.fit;
       st.x = (pw - st.w * st.s) / 2;
-      st.y = (ph - st.h * st.s) / 2;
+      st.y = Math.max((ph - st.h * st.s) / 2, okraj / 2); // vysoký začíná nahoře
+    };
+    /** Bod na obrazovce v souřadnicích plochy, i když je zvětšení otočené naležato. */
+    const naPlose = (e) => {
+      const r = platno.getBoundingClientRect();
+      return d.classList.contains('dg-lezato') ? { x: e.clientY - r.top, y: r.right - e.clientX } : { x: e.clientX - r.left, y: e.clientY - r.top };
     };
     const zoomNa = (cx, cy, f) => {
       const ns = clamp(st.s * f, st.fit * 0.5, 8);
@@ -535,12 +564,13 @@
     };
 
     const zavri = () => {
+      st.otviraSe = false; // zavření dřív, než se celá obrazovka stihla otočit
       if (st.zaviraSe || !d.open) return;
       st.zaviraSe = true;
       dokonci(st.svg);
       const puvodni = st.fig && st.fig.querySelector('pre.mermaid svg');
-      const hotovo = () => { d.close(); d.classList.remove('zavira'); vrstva.replaceChildren(); st.zaviraSe = false; };
-      if (reduceMotion || !puvodni || !puvodni.isConnected) return hotovo();
+      const hotovo = () => { opustObrazovku(); d.close(); d.classList.remove('zavira'); vrstva.replaceChildren(); st.zaviraSe = false; };
+      if (reduceMotion || telefon.matches || !puvodni || !puvodni.isConnected) return hotovo();
       const r = puvodni.getBoundingClientRect(), pr = platno.getBoundingClientRect();
       d.classList.add('zavira');
       const a = vrstva.animate([
@@ -551,6 +581,13 @@
       a.oncancel = hotovo;
     };
 
+    async function prehrajZvetseny(btn) {
+      await prepniPrehravani(btn, () => st.svg);
+      if (!st.sledoval || !d.open || prehravane.has(st.svg)) return;
+      st.sledoval = false;
+      plynule(() => { prizpusob(); pouzij(); }); // po přehrání je zase vidět začátek
+    }
+
     d.addEventListener('cancel', (e) => { e.preventDefault(); zavri(); });
     d.addEventListener('click', (e) => {
       const btn = e.target.closest('[data-a]');
@@ -560,7 +597,7 @@
       else if (a === 'priblizit') plynule(() => zoomStred(1.35));
       else if (a === 'oddalit') plynule(() => zoomStred(1 / 1.35));
       else if (a === 'prizpusobit') plynule(() => { prizpusob(); pouzij(); });
-      else if (a === 'prehrat') prehraj(st.svg);
+      else if (a === 'prehrat') prehrajZvetseny(btn);
     });
     d.addEventListener('keydown', (e) => {
       if (e.target.closest('button') && (e.key === 'Enter' || e.key === ' ')) return;
@@ -571,42 +608,75 @@
 
     platno.addEventListener('wheel', (e) => {
       e.preventDefault();
-      const r = platno.getBoundingClientRect();
-      zoomNa(e.clientX - r.left, e.clientY - r.top, Math.exp(-e.deltaY * 0.0018));
+      const bod = naPlose(e);
+      zoomNa(bod.x, bod.y, Math.exp(-e.deltaY * 0.0018));
     }, { passive: false });
 
     let tah = null;
     platno.addEventListener('pointerdown', (e) => {
       if (e.button !== 0) return;
-      tah = { x: e.clientX, y: e.clientY, sx: st.x, sy: st.y };
+      tah = { ...naPlose(e), sx: st.x, sy: st.y };
       platno.setPointerCapture(e.pointerId);
       platno.classList.add('tahne');
     });
     platno.addEventListener('pointermove', (e) => {
       if (!tah) return;
-      st.x = tah.sx + (e.clientX - tah.x);
-      st.y = tah.sy + (e.clientY - tah.y);
+      const bod = naPlose(e);
+      st.x = tah.sx + (bod.x - tah.x);
+      st.y = tah.sy + (bod.y - tah.y);
       pouzij();
     });
     const konecTahu = () => { tah = null; platno.classList.remove('tahne'); };
     platno.addEventListener('pointerup', konecTahu);
     platno.addEventListener('pointercancel', konecTahu);
     platno.addEventListener('dblclick', (e) => {
-      const r = platno.getBoundingClientRect();
+      const bod = naPlose(e);
       plynule(() => {
-        if (st.s > st.fit * 1.7) { prizpusob(); pouzij(); } else zoomNa(e.clientX - r.left, e.clientY - r.top, 2);
+        if (st.s > st.fit * 1.7) { prizpusob(); pouzij(); } else zoomNa(bod.x, bod.y, 2);
       });
     });
+    // Vysoký diagram na telefonu: přehrávaný krok u okraje plochy se posune doprostřed
+    vrstva.addEventListener('dg-krok', (e) => {
+      const ph = platno.clientHeight, vyska = st.h * st.s;
+      if (tah || !telefon.matches || vyska <= ph) return;
+      const r = e.detail.getBoundingClientRect();
+      const bod = naPlose({ clientX: r.left + r.width / 2, clientY: r.top + r.height / 2 });
+      if (bod.y > ph * 0.2 && bod.y < ph * 0.8) return;
+      st.sledoval = true;
+      plynule(() => { st.y = clamp(st.y + ph / 2 - bod.y, ph - vyska - OKRAJ_TELEFON / 2, OKRAJ_TELEFON / 2); pouzij(); });
+    });
+    // Tlačítko Zpět na telefonu ukončí celou obrazovku, zvětšení se zavře s ní
+    document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement) zavri(); });
     addEventListener('resize', () => { if (d.open) { prizpusob(); pouzij(); } });
 
     return { d, platno, vrstva, st, pouzij, prizpusob };
   }
 
-  function otevri(fig) {
+  // Telefon na výšku i naležato. Úzké okno na počítači telefon není, tam se nic neotáčí.
+  const telefon = matchMedia('(pointer: coarse) and (max-width: 600px), (pointer: coarse) and (max-height: 600px)');
+  const CITELNE = 0.8; // písmo 15 px * 0,8 = 12 px
+  const OKRAJ_TELEFON = 16; // volné místo kolem zvětšeného diagramu, obě strany dohromady
+  const RAMECEK_LEKCE = 70; // o tolik je diagram v lekci užší než displej telefonu
+  /** Patří diagram na telefonu naležato? Stejně rozhoduje náhled v lekci i zvětšení, ať je telefon natočený jakkoli. */
+  const jeNaLezato = (sirkaDiagramu) => telefon.matches && Math.min(innerWidth, innerHeight) - RAMECEK_LEKCE < sirkaDiagramu * CITELNE;
+
+  /** Celá obrazovka naležato. iPhone ji stránce nedovolí, tam zvětšení otočí styl .dg-lezato. */
+  async function celaObrazovka() {
+    try {
+      await document.documentElement.requestFullscreen({ navigationUI: 'hide' });
+      await screen.orientation.lock('landscape');
+    } catch { /* prohlížeč to neumí nebo nedovolil: zvětšení stejně vyplní celé okno */ }
+  }
+  function opustObrazovku() {
+    if (document.fullscreenElement) document.exitFullscreen().catch(() => { /* celou obrazovku mezitím ukončil čtenář */ });
+  }
+
+  async function otevri(fig) {
     const svg = fig.querySelector('pre.mermaid svg');
     if (!svg) return;
     if (!lb) lb = vytvorLightbox();
     const { d, platno, vrstva, st, pouzij, prizpusob } = lb;
+    if (st.otviraSe) return;
 
     // Případnou rozběhnutou animaci dokončit, ať se klonuje hotový obrázek
     dokonci(svg);
@@ -623,16 +693,25 @@
     klon.style.height = `${st.h}px`;
     klon.style.maxWidth = 'none';
     st.svg = klon;
+    const tlacitko = d.querySelector('[data-a="prehrat"]');
+    tlacitko.hidden = !jdePrehrat(svg);
+    popisPrehravani(tlacitko, false);
     vrstva.replaceChildren(klon);
 
     const nadpis = nadpisDiagramu(fig);
     d.querySelector('.dg-lb-titulek').textContent = nadpis ? `Diagram – ${nadpis}` : 'Diagram';
+    // Před showModal(): prvek na celé obrazovce by jinak zvětšení překryl
+    st.sledoval = false;
+    st.otviraSe = true;
+    if (jeNaLezato(st.w)) await celaObrazovka();
+    if (!st.otviraSe) { opustObrazovku(); return; }
+    st.otviraSe = false;
     d.showModal();
     d.querySelector('.dg-zavrit').focus({ preventScroll: true });
     prizpusob();
     pouzij();
 
-    if (reduceMotion) return;
+    if (reduceMotion || telefon.matches) return;
     const r = svg.getBoundingClientRect(), pr = platno.getBoundingClientRect();
     vrstva.animate([
       { transform: `translate(${r.left - pr.left}px, ${r.top - pr.top}px) scale(${r.width / st.w})` },

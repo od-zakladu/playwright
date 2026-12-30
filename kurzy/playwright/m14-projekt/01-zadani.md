@@ -243,9 +243,9 @@ zachytí regrese a nebude padat kvůli změnám, které uživatel nevidí.
 **Scope:** domovská stránka, přihlášení a odhlášení včetně negativních scénářů, produkty
 (vyhledávání, filtry, řazení), detail produktu, košík (počítadlo, cena s dopravou, změna
 množství, odebrání), pokladna až po potvrzení objednávky, kontakt, registrace a API
-(produkty, přihlášení, košík). **Mimo scope:** vizuální a mobilní testy, admin, neexistující
-stránky, výkon a bezpečnostní testy nad rámec negativních scénářů přihlášení. Jiné prohlížeče
-než Chromium jsou dobrovolný bonus.
+(produkty, přihlášení, košík). **Mimo scope:** vizuální a mobilní testy, admin, stránky
+Moje objednávky a Obchodní podmínky, výkon a bezpečnostní testy nad rámec negativních
+scénářů přihlášení. Jiné prohlížeče než Chromium jsou dobrovolný bonus.
 
 | AC | Kritérium | Čím se ověří |
 |---|---|---|

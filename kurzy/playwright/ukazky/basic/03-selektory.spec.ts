@@ -83,7 +83,7 @@ test.describe('Doporučené lokátory', () => {
     await page.goto('http://localhost:3000');
     
     // Najde element obsahující daný text
-    const welcomeText = page.getByText('Testovací aplikace pro kurz Playwright automatizace');
+    const welcomeText = page.getByText('Vybavení pro lidi, kteří testují software. Na stůl, do tašky i na tělo.');
     await expect(welcomeText).toBeVisible();
     
     // Použití regex pro částečnou shodu
@@ -215,6 +215,9 @@ test.describe('Řetězení lokátorů', () => {
     // Filtrujeme pouze ty, které obsahují "Notebook"
     const notebooks = allProducts.filter({ hasText: 'Notebook' });
     
+    // count() nečeká, proto nejdřív počkáme na první nalezenou kartu
+    await expect(notebooks.first()).toBeVisible();
+    
     // Ověříme, že jsme našli alespoň jeden
     expect(await notebooks.count()).toBeGreaterThan(0);
   });
@@ -257,6 +260,9 @@ test.describe('Práce s více elementy', () => {
     await page.goto('http://localhost:3000/products.html');
     
     const products = page.locator('.product-card');
+    
+    // count() nečeká, bez téhle řádky by cyklus mohl proběhnout nulakrát
+    await expect(products.first()).toBeVisible();
     const count = await products.count();
     
     // Projdeme všechny produkty

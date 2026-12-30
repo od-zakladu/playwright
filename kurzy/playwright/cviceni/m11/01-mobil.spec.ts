@@ -7,7 +7,7 @@
  * SITUACE
  *   Product owner chce mít jistotu, že e-shop jde používat na telefonu.
  *   Vývojáři tvrdí, že web je „responzivní“. Co to konkrétně znamená, popisuje
- *   lekce podle CSS (styles.css, @media (max-width: 768px)):
+ *   lekce podle CSS (styles.css, @media (max-width: …)):
  *     - navigace se zalomí: seznam odkazů spadne na vlastní řádek pod logo,
  *       ale zůstane celý vidět (žádné „hamburger“ menu),
  *     - produkty na /products.html jsou v jednom sloupci pod sebou,
