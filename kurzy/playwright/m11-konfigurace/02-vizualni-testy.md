@@ -77,7 +77,7 @@ kviz:
     moznosti:
       - text: Nechat návrh být, pět set pixelů je na snímku celé stránky zanedbatelné množství.
         proc: |
-          Změna ceny z 299 na 289 Kč na kartě produktu je 18 pixelů. Pět set pixelů schová
+          Změna ceny z 299 na 289 Kč na kartě produktu je 37 pixelů. Pět set pixelů schová
           mnohem víc.
       - text: Zamaskovat číslo objednávky a zbytek snímku porovnávat dál bez tolerance.
         spravne: true
@@ -258,7 +258,7 @@ Takhle vypadá selhání, když ve formuláři přibude vyplněné jméno (zkrá
 Error: expect(locator).toHaveScreenshot(expected) failed
 
 Locator: locator('#login-form')
-  2285 pixels (ratio 0.02 of all image pixels) are different.
+  450 pixels (ratio 0.01 of all image pixels) are different.
 
   Snapshot: prihlasovaci-formular.png
 ```
@@ -325,7 +325,7 @@ await expect(page.getByRole('main')).toHaveScreenshot('potvrzeni.png', {
 ```
 
 S jiným třináctimístným číslem test projde. Bez masky (v baseline i v testu) selže na desítkách
-až stovkách pixelů, u osmi zkoušených čísel na 27 až 280. Takový rozdíl by `maxDiffPixels: 500`
+až stovkách pixelů, u osmi zkoušených čísel na 30 až 324. Takový rozdíl by `maxDiffPixels: 500`
 schoval, jenže by schoval i skutečnou chybu kdekoli na snímku, proto sem patří maska, ne
 tolerance. S delším číslem selže test i s maskou, protože obdélník je širší: maska schová
 **hodnotu**, ne posun **rozložení**. A pozor, maska na lokátor, který nic nenajde, neohlásí nic.
@@ -335,9 +335,9 @@ tolerance. S delším číslem selže test i s maskou, protože obdélník je š
 Volby `maxDiffPixels` (počet) a `maxDiffPixelRatio` (podíl) povolí odlišné pixely kdekoli na
 snímku:
 
-- Cena na kartě Bug Mug změněná z 299 na 289 Kč dělá 18 pixelů. S `maxDiffPixels: 500` test
-  projde, a prošel by i s dvaceti.
-- Přihlašovací tlačítko přebarvené z `rgb(99, 102, 241)` na tmavší `rgb(79, 70, 229)` projde
+- Cena na kartě Bug Mug změněná z 299 na 289 Kč dělá 37 pixelů. S `maxDiffPixels: 500` test
+  projde, a prošel by i se čtyřiceti.
+- Přihlašovací tlačítko přebarvené z `rgb(31, 55, 136)` na světlejší `rgb(79, 70, 229)` projde
   i **bez jakékoli tolerance**: rozdíl každého pixelu zůstal pod výchozím `threshold`.
   S `threshold: 0.1` už test selže.
 
@@ -345,7 +345,7 @@ Vizuální test tedy nezaručí přesnou barvu. Tu ověří cílená aserce:
 
 ```ts
 await expect(page.getByRole('button', { name: 'Přihlásit se' }))
-  .toHaveCSS('background-color', 'rgb(99, 102, 241)');
+  .toHaveCSS('background-color', 'rgb(31, 55, 136)');
 ```
 
 Když už toleranci potřebuješ, nastav ji co nejmenší, u konkrétní aserce a s komentářem proč.

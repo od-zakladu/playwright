@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moje objednávky | QA E-Shop</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- NAVIGACE -->
+    <nav class="navbar" role="navigation" aria-label="Hlavní navigace">
+        <div class="nav-brand">
+            <a href="/">
+                <span class="logo">QA</span>
+                <span class="brand-name">QA E-Shop</span>
+            </a>
+        </div>
+        
+        <ul class="nav-menu">
+            <li><a href="/" class="nav-link">Domů</a></li>
+            <li><a href="/products.html" class="nav-link">Produkty</a></li>
+            <li><a href="/contact.html" class="nav-link">Kontakt</a></li>
+            <li><a href="/about.html" class="nav-link">O nás</a></li>
+        </ul>
+        
+        <div class="nav-actions">
+            <a href="/cart.html" class="cart-link" aria-label="Košík">
+                <svg class="cart-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6"/></svg> <span id="cart-count" class="cart-badge" data-testid="cart-count">0</span>
+            </a>
+            <div id="auth-section"></div>
+        </div>
+    </nav>
+
+    <!-- HLAVNÍ OBSAH -->
+    <main class="main-content" role="main">
+        <h1>Moje objednávky</h1>
+
+        <div id="orders-content">
+            <div class="loading-spinner" role="status">
+                <div class="spinner"></div>
+                <p>Načítání objednávek...</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- PATIČKA -->
+    <footer class="footer" role="contentinfo">
+        <div class="footer-bottom">
+            <p>&copy; QA E-Shop. Cvičný obchod, nic se neodesílá.</p>
+            <p>V pátek odpoledne nenasazujeme.</p>
+        </div>
+    </footer>
+
+    <!-- Toast container -->
+    <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+    <script src="js/app.js"></script>
+    <script>
+        // Stavy objednávky, jak je nastavuje administrace (PUT /api/admin/orders/:id/status)
+        const ORDER_STATUSES = {
+            pending: { label: 'Čeká na zpracování', badge: 'badge-warning' },
+            processing: { label: 'Zpracovává se', badge: 'badge-info' },
+            shipped: { label: 'Odesláno', badge: 'badge-info' },
+            delivered: { label: 'Doručeno', badge: 'badge-success' },
+            cancelled: { label: 'Zrušeno', badge: 'badge-danger' }
+        };
+
+        const content = document.getElementById('orders-content');
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            const user = await requireAuth();
+            if (!user) return;
+            updateAuthSection();
+            updateCartCount();
+            await loadOrders();
+        });
+
+        async function loadOrders() {
+            try {
+                const response = await fetch('/api/orders');
+                if (response.status === 401) {
+                    await requireAuth();
+                    return;
+                }
+                const data = await response.json();
+                if (!data.success) throw new Error(data.message);
+
+                if (data.orders.length === 0) {
+                    showEmpty();
+                } else {
+                    // API vrací objednávky od nejstarší, zákazník hledá tu poslední
+                    content.replaceChildren(...data.orders.toReversed().map(renderOrder));
+                }
+            } catch (error) {
+                showError();
+            }
+        }
+
+        // Údaje z API se vkládají jako text, ne jako HTML
+        function createElement(tag, className, text = '') {
+            const element = document.createElement(tag);
+            element.className = className;
+            element.textContent = text;
+            return element;
+        }
+
+        function renderOrder(order) {
+            const status = ORDER_STATUSES[order.status] || { label: order.status, badge: 'badge-info' };
+            const date = new Date(order.createdAt);
+
+            const card = createElement('article', 'order-card');
+            const heading = createElement('h2', '', `Objednávka ${order.id}`);
+            heading.id = `order-${order.id}`;
+            card.setAttribute('aria-labelledby', heading.id);
+
+            const time = createElement('time', '', date.toLocaleString('cs-CZ', { dateStyle: 'long', timeStyle: 'short' }));
+            time.dateTime = order.createdAt;
+            const meta = createElement('p', 'order-meta');
+            meta.append(time, createElement('span', `badge ${status.badge}`, status.label));
+
+            const items = createElement('ul', 'order-items');
+            items.append(...order.items.map(renderItem));
+
+            const total = createElement('p', 'cart-total');
+            total.append(createElement('span', '', 'Zboží celkem'), createElement('span', '', formatPrice(order.total)));
+
+            card.append(heading, meta, items, total, createElement('p', 'order-note', 'Částka je bez dopravy a dobírky.'));
+            return card;
+        }
+
+        function renderItem(item) {
+            const row = createElement('li', 'order-line');
+
+            const photo = createElement('div', 'order-line-photo');
+            const image = document.createElement('img');
+            image.src = item.image;
+            image.alt = '';
+            image.width = 120;
+            image.height = 90;
+            photo.append(image);
+
+            const info = createElement('div', 'order-line-info');
+            info.append(
+                createElement('p', '', item.name),
+                createElement('p', 'order-note', `${item.quantity} ks po ${formatPrice(item.price)}`)
+            );
+
+            row.append(photo, info, createElement('p', 'order-line-price', formatPrice(item.price * item.quantity)));
+            return row;
+        }
+
+        function showEmpty() {
+            content.innerHTML = `
+                <div class="cart-container">
+                    <div class="cart-empty">
+                        <h2>Zatím tu není žádná objednávka</h2>
+                        <p>Optimista vidí poloprázdný seznam, pesimista prázdný. Tester se ptá, jestli se vůbec načetl.</p>
+                        <a href="/products.html" class="btn btn-primary" style="margin-top: 1rem;">Prohlédnout produkty</a>
+                    </div>
+                </div>
+            `;
+        }
+
+        function showError() {
+            content.innerHTML = `
+                <div class="alert alert-error" role="alert">
+                    <p>Objednávky se nepodařilo načíst.</p>
+                </div>
+                <button type="button" id="retry-btn" class="btn btn-secondary">Zkusit znovu</button>
+            `;
+            document.getElementById('retry-btn').addEventListener('click', loadOrders);
+        }
+    </script>
+</body>
+</html>

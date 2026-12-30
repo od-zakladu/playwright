@@ -57,13 +57,6 @@ export class CartPage {
   // ============================================
   
   /**
-   * Vrátí počet položek v košíku
-   */
-  async getItemCount(): Promise<number> {
-    return await this.cartItems.count();
-  }
-  
-  /**
    * Najde položku v košíku podle názvu produktu
    */
   getItemByName(productName: string): Locator {

@@ -45,8 +45,8 @@ Sada testů ve složce `kurzy/playwright/projekt/` (dál jen `projekt/`), která
 
 **Mimo scope:**
 - vizuální testy a testy rozložení na mobilu (jsou v M11, sem nepatří kvůli CI na Linuxu),
-- admin API (`/api/admin/*`) a stránky, které neexistují (`/orders.html`, `/admin.html`,
-  `/terms.html`),
+- admin API (`/api/admin/*`) a stránka `/admin.html`, která neexistuje,
+- stránky Moje objednávky (`/orders.html`) a Obchodní podmínky (`/terms.html`),
 - výkonnostní a bezpečnostní testy nad rámec negativních scénářů přihlášení,
 - cross-browser (sada běží v Chromiu, Firefox a WebKit jsou volitelný bonus).
 
@@ -80,9 +80,9 @@ Sada testů ve složce `kurzy/playwright/projekt/` (dál jen `projekt/`), která
 - Rozložení košíku a pokladny na mobilu je rozbité (mobilní emulaci ukázala M11). Mimo scope.
 - Část nadpisů a voleb v pokladně a na stránce kontaktu je bez diakritiky („Dodaci adresa“,
   „Zpusob platby“, „Dobirka“, „Kontaktni udaje“).
-- Odkazy „Moje objednávky“ na stránce potvrzení a „obchodními podmínkami“ ve formulářích
-  vedou na stránky, které neexistují.
-- `total` objednávky vrácené z API je jen hodnota zboží, bez dopravy a dobírky.
+- Odkaz „Admin“, který v hlavičce uvidí přihlášený `admin`, vede na stránku, která neexistuje.
+- `total` objednávky vrácené z API je jen hodnota zboží, bez dopravy a dobírky. Stejnou částku
+  ukazují Moje objednávky.
 - Pokud při práci narazíš na chybu aplikace, která není v bug módu, nahlas ji (bug report do
   poznámek nebo do README) a test, který na ní stojí, dej do karantény
   (`test.fixme('QA-…: …', …)`) s odkazem na ticket. Nemazat, nezměkčovat.

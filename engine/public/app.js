@@ -233,10 +233,7 @@
     try { localStorage.setItem('tema', t); } catch { /* úložiště nedostupné, téma platí jen do zavření stránky */ }
     aktualizujPopisTematu();
     initMermaid();
-    $$('pre.mermaid[data-zdroj]').forEach((el) => {
-      el.removeAttribute('data-processed');
-    });
-    renderDiagramy();
+    renderDiagramy(true);
   }
   $('#tema-btn').addEventListener('click', () => {
     nastavTema(document.documentElement.dataset.tema === 'svetle' ? 'tmave' : 'svetle');
@@ -270,18 +267,28 @@
   const proUzky = (zdroj) => (uzkyDisplej.matches
     ? zdroj.replace(/^(\s*(?:flowchart|graph)\s+)(?:LR|RL)\b/m, '$1TB').replace(/\bdirection\s+(?:LR|RL)\b/g, 'direction TB')
     : zdroj);
+  // Mermaid měří text před vykreslením: písma musí být načtená, jinak se popisky oříznou.
+  const pismaDiagramu = () => Promise.all(['500 15px "Onest Variable"', '13px "Martian Mono Variable"', '700 15px "Bricolage Grotesque Variable"']
+    .map((pismo) => document.fonts.load(pismo, 'ažř')))
+    .catch((e) => console.warn('Písma diagramů se nenačetla, měří se náhradním písmem', e));
   // Přechod přes hranici úzkého displeje (otočení telefonu, změna okna): diagramy se vykreslí znovu
-  uzkyDisplej.addEventListener('change', () => {
-    $$('pre.mermaid[data-zdroj]').forEach((el) => el.removeAttribute('data-processed'));
-    renderDiagramy();
-  });
+  uzkyDisplej.addEventListener('change', () => renderDiagramy(true));
 
-  async function renderDiagramy() {
-    if (!window.mermaid) return;
+  // Vykreslení jdou po sobě: souběžné by četlo hotové SVG předchozího jako zdroj diagramu
+  let vykreslovani = Promise.resolve();
+  function renderDiagramy(znovu = false) {
+    const dalsi = () => vykresliDiagramy(znovu);
+    return (vykreslovani = vykreslovani.then(dalsi, dalsi));
+  }
+
+  async function vykresliDiagramy(znovu) {
+    if (znovu) $$('pre.mermaid[data-zdroj]').forEach((el) => el.removeAttribute('data-processed'));
+    if (!window.mermaid || !$('pre.mermaid:not([data-processed])')) return;
+    await pismaDiagramu();
     const nodes = $$('pre.mermaid:not([data-processed])');
     nodes.forEach((n) => {
       if (!n.dataset.zdroj) n.dataset.zdroj = n.innerHTML;
-      n.innerHTML = proUzky(n.dataset.zdroj);
+      n.innerHTML = window.DiagramKroky.oznacPrikazy(proUzky(n.dataset.zdroj));
     });
     if (!nodes.length) return;
     try {
@@ -289,7 +296,7 @@
     } catch (e) {
       console.warn('Diagram se nepodařilo vykreslit', e);
     }
-    // animace při zobrazení + zvětšení kliknutím (diagramy.js)
+    // vzhled kláves, přehrávání a zvětšení (diagramy.js)
     if (window.Diagramy) nodes.forEach((n) => window.Diagramy.priprav(n));
   }
 
@@ -805,6 +812,7 @@
         <textarea id="poznamka" placeholder="Sem si piš…">${esc(stav.postup.poznamky[id] || '')}</textarea>
         <div class="poznamky-stav" id="poznamka-stav"></div>
       </section>
+      <div class="lekce-telo lekce-zdroje"></div>
       <nav class="lekce-lista" aria-label="Navigace mezi lekcemi">
         ${prev ? `<a class="lista-odkaz" href="#/lekce/${prev.id}" title="${esc(prev.nazev)}" aria-label="Předchozí ${esc(prev.nazev)}">${ik('arrow-left')}<span><small>Předchozí</small>${esc(prev.nazev)}</span></a>` : '<span></span>'}
         <div class="lista-prubeh" id="lista-prubeh" hidden><span class="bar"><span id="lista-bar"></span></span><span id="lista-text"></span></div>
@@ -814,6 +822,8 @@
         ${next ? `<a class="lista-odkaz dalsi" href="#/lekce/${next.id}" title="${esc(next.nazev)}" aria-label="Další ${esc(next.nazev)}"><span><small>Další</small>${esc(next.nazev)}</span>${ik('arrow-right')}</a>` : '<span></span>'}
       </nav>
     </article>`;
+    // Zdroje patří až na konec lekce, za kvíz; v markdownu zůstávají posledním blokem
+    $('.lekce-zdroje', main).append(...$$('.lekce-telo .blok-zdroje', main));
 
     hydratujKod(main);
     oznacTabulky(main);

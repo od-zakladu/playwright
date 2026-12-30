@@ -217,7 +217,7 @@ na které může její skript reagovat:
 Počítadlo znaků pod polem Zpráva poslouchá událost `input`, takže mu `fill` stačí. Po
 `fill('Dobrý den')` ukáže „9 / 10 min. znaků“.
 
-Rozdíl jde v e-shopu vidět na vyhledávání v katalogu. To používá *debounce* 300 ms:
+Rozdíl je v e-shopu vidět na vyhledávání v katalogu. To používá *debounce* 300 ms:
 požadavek pošle, až 300 ms nepřijde další událost `input`.
 
 Porovnej dva pokusy, každý na čerstvě otevřené stránce. Buď se text vloží najednou:
@@ -291,9 +291,9 @@ viditelné, takže `click()` na volbu skončí na `element is not visible`.
 ### hover, focus a soubory
 
 `hover()` najede myší nad prvek. Používá se u nabídek a nápověd, které se ukazují až po najetí.
-E-shop žádnou takovou nemá, karta produktu se při najetí jen nadzvedne. `focus()` a `blur()` se
-hodí u aplikací, které pole kontrolují při opuštění. `setInputFiles()` nahrává soubory, v našem
-e-shopu ji nevyzkoušíš.
+E-shop žádnou takovou nemá, na kartě produktu se při najetí jen prolne druhá fotka. `focus()` a
+`blur()` se hodí u aplikací, které pole kontrolují při opuštění. `setInputFiles()` nahrává
+soubory, v našem e-shopu ji nevyzkoušíš.
 
 ## Actionability: co proběhne před akcí
 

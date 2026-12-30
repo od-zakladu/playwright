@@ -54,7 +54,7 @@ kviz:
           Playwright mu posílá příkazy. Ten program potřebuje Node.js, ať testuje cokoli.
   - otazka: |
       V `package.json` je `"@playwright/test": "^1.65.0"`, v `package-lock.json` verze `1.65.2`
-      a mezitím vyšla `1.66.1`. Na jiném počítači se do čerstvé kopie projektu spustí
+      a mezitím vyšla `1.66.1`. Na jiném počítači se v čerstvé kopii projektu spustí
       `npm install`. Která verze se nainstaluje?
     moznosti:
       - text: Verze 1.66.1, protože stříška vybírá nejnovější vydání se stejným prvním číslem.

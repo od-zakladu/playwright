@@ -86,7 +86,7 @@ kviz:
           Ano. Předpoklad se v automatizovaném testu musí aktivně připravit a společná
           příprava patří do `beforeEach`.
   - otazka: |
-      Na stránce Kontakt má titulek `Kontakt | QA E-Shop`. Řádek
+      Stránka Kontakt má titulek `Kontakt | QA E-Shop`. Řádek
       `await expect(page).toHaveTitle('QA E-Shop');` po 5 sekundách selže. Proč?
     moznosti:
       - text: Titulek se načítá pomalu a pět sekund na něj při prvním otevření nestačí.
@@ -478,8 +478,9 @@ pak se změnou `refaktor-css`, která přejmenuje CSS třídy. Oba běhy musí p
   Na „obsahuje“ patří `/QA E-Shop/`.
 - **`element(s) not found` u nadpisu nebo pole.** Jméno nesedí. Pole se na stránce jmenuje
   „Email *“: `name: 'Email'` ho najde, protože stačí část, `name: 'E-mail'` už ne.
-- **Všechny aserce selhávají najednou.** Zkontroluj adresu. Překlep jako `/kontakt.html`
-  projde přes `goto` bez chyby a server vrátí jen `Cannot GET /kontakt.html`.
+- **Nadpis ani pole se nenajdou, ale titulek projde.** Zkontroluj adresu. Překlep jako
+  `/kontakt.html` projde přes `goto` bez chyby a server vrátí stránku 404 „Tady nic není“.
+  Ta má v titulku taky „QA E-Shop“.
 - **Výpis hlásí `skipped` a učebnice cvičení neuzná.** U některého testu zůstalo `.fixme`.
   Když zůstalo u všech, hlásí „není žádný spustitelný test“, když jen u některých, neprojde
   krok „Žádný test není přeskočený“.

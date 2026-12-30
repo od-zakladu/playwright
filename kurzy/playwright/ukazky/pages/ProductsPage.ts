@@ -93,25 +93,14 @@ export class ProductsPage {
   // ============================================
   
   /**
-   * Vrátí počet zobrazených produktů
-   */
-  async getProductCount(): Promise<number> {
-    return await this.productCards.count();
-  }
-  
-  /**
    * Vrátí seznam názvů produktů
    */
   async getProductNames(): Promise<string[]> {
-    const names: string[] = [];
-    const count = await this.productNames.count();
+    // allTextContents() nečeká, proto nejdřív počkáme na první produkt
+    await expect(this.productNames.first()).toBeVisible();
+    const names = await this.productNames.allTextContents();
     
-    for (let i = 0; i < count; i++) {
-      const name = await this.productNames.nth(i).textContent();
-      if (name) names.push(name.trim());
-    }
-    
-    return names;
+    return names.map(name => name.trim());
   }
   
   /**
@@ -156,6 +145,7 @@ export class ProductsPage {
   // Ověřování
   // ============================================
   
+  // toHaveCount() na správný počet čeká, count() vrátí jen okamžitý stav
   async expectProductCount(count: number) {
     await expect(this.productCards).toHaveCount(count);
   }
@@ -170,11 +160,10 @@ export class ProductsPage {
   }
   
   async expectProductsContainText(text: string) {
-    const products = this.productCards;
-    const count = await products.count();
-    
-    for (let i = 0; i < count; i++) {
-      await expect(products.nth(i)).toContainText(text);
-    }
+    // Kontrolu opakujeme, dokud se produkty nenačtou. Prázdný seznam neprojde.
+    await expect.poll(async () => {
+      const cards = await this.productCards.allTextContents();
+      return cards.length > 0 && cards.every(card => card.includes(text));
+    }, { message: `Všechny zobrazené produkty obsahují „${text}“` }).toBe(true);
   }
 }

@@ -32,116 +32,76 @@
     </nav>
 
     <!-- HERO -->
-    <header class="hero" style="padding: 3rem 2rem;">
+    <header class="hero hero-small">
         <div class="hero-content">
             <h1>O nás</h1>
             <p class="hero-subtitle">
-                Testovací aplikace pro kurz automatizovaného testování s Playwright
+                Vybavujeme lidi, kteří chybu najdou dřív než zákazník.
             </p>
         </div>
     </header>
 
     <!-- HLAVNÍ OBSAH -->
     <main class="main-content" role="main">
-        <!-- O projektu -->
-        <section>
-            <h2>O tomto projektu</h2>
-            <div class="form-container" style="max-width: none;">
-                <p style="font-size: 1.125rem; line-height: 1.8; margin-bottom: 1rem;">
-                    <strong>QA E-Shop</strong> je speciálně navržená testovací aplikace pro kurz 
-                    <strong>Playwright automatizace</strong>. Aplikace simuluje reálný e-shop 
-                    s různými funkcionalitami, které jsou ideální pro procvičení automatizovaného testování.
-                </p>
-                
-                <p style="line-height: 1.8;">
-                    Projekt je součástí vzdělávacího programu pro přechod z role 
-                    <strong>Test Analytika</strong> na <strong>Automation Engineera</strong>.
-                </p>
-            </div>
+        <!-- Obchod -->
+        <section class="about-text">
+            <h2>Kdo jsme</h2>
+            <p>
+                QA E-Shop prodává knihy, elektroniku, oblečení a doplňky testerům, vývojářům
+                a všem, kdo už někdy slyšeli větu „to je vlastnost“.
+            </p>
+            <p>
+                Obchod je cvičný. Košík, pokladna i objednávky fungují, ale nic se neplatí
+                a žádný balík nedorazí. Chyby, které tu najdete, si můžete nechat.
+            </p>
         </section>
 
-        <!-- Co se naučíte -->
+        <!-- Sortiment -->
         <section>
-            <h2>Co se naucite</h2>
+            <h2>Co prodáváme</h2>
             <div class="banner-grid">
                 <div class="info-banner">
-                    <span class="banner-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg></span>
-                    <h3>Lokátory</h3>
-                    <p>getByRole, getByLabel, getByText, getByTestId</p>
+                    <span class="banner-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 016.5 17H20V2H6.5A2.5 2.5 0 004 4.5v15A2.5 2.5 0 006.5 22H20v-5"/></svg></span>
+                    <h3>Knihy</h3>
+                    <p>Automatizace a TypeScript</p>
                 </div>
                 <div class="info-banner">
-                    <span class="banner-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></span>
-                    <h3>Formuláře</h3>
-                    <p>Validace, odeslání, chybové zprávy</p>
+                    <span class="banner-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="16" height="12" rx="2"/><path d="M2 20h20"/></svg></span>
+                    <h3>Elektronika</h3>
+                    <p>Notebook, klávesnice a rozbočovač</p>
                 </div>
                 <div class="info-banner">
-                    <span class="banner-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg></span>
-                    <h3>Autentizace</h3>
-                    <p>Login, logout, session management</p>
+                    <span class="banner-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 3l-6 4 2 4 3-1v11h10V10l3 1 2-4-6-4a4 4 0 01-8 0z"/></svg></span>
+                    <h3>Oblečení</h3>
+                    <p>Tričko pro ty, kdo rozbíjejí věci</p>
                 </div>
                 <div class="info-banner">
-                    <span class="banner-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6"/></svg></span>
-                    <h3>E-commerce</h3>
-                    <p>Košík, checkout, objednávky</p>
-                </div>
-                <div class="info-banner">
-                    <span class="banner-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v6m-3-3h6m-8 5H5a2 2 0 00-2 2v2c0 5.523 4.477 10 10 10s10-4.477 10-10v-2a2 2 0 00-2-2h-2"/></svg></span>
-                    <h3>API Testing</h3>
-                    <p>REST API, HTTP metody, responses</p>
-                </div>
-                <div class="info-banner">
-                    <span class="banner-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span>
-                    <h3>Async operace</h3>
-                    <p>Čekání, loading stavy, timeouty</p>
-                </div>
-                <div class="info-banner">
-                    <span class="banner-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg></span>
-                    <h3>Visual Testing</h3>
-                    <p>Screenshot comparison</p>
-                </div>
-                <div class="info-banner">
-                    <span class="banner-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg></span>
-                    <h3>Accessibility</h3>
-                    <p>ARIA atributy, sémantické HTML</p>
+                    <span class="banner-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 8h13v8a4 4 0 01-4 4H8a4 4 0 01-4-4V8z"/><path d="M17 9h1a3 3 0 010 6h-1"/><path d="M8 2v2M13 2v2"/></svg></span>
+                    <h3>Doplňky</h3>
+                    <p>Hrnek na stůl a plakát na zeď</p>
                 </div>
             </div>
         </section>
 
-        <!-- Funkcionality -->
+        <!-- Služby -->
         <section>
-            <h2>Dostupne funkcionality</h2>
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem;">
-                <div class="form-container" style="max-width: none;">
-                    <h3>Uzivatelske funkce</h3>
-                    <ul style="margin-top: 1rem; padding-left: 1.5rem;">
-                        <li>Registrace nového uživatele</li>
-                        <li>Přihlášení a odhlášení</li>
-                        <li>Prohlížení produktů</li>
-                        <li>Filtrování a vyhledávání</li>
-                        <li>Přidání do košíku</li>
-                        <li>Dokončení objednávky</li>
-                        <li>Historie objednávek</li>
+            <h2>Co obchod umí</h2>
+            <div class="about-lists">
+                <div>
+                    <h3>Pro zákazníky</h3>
+                    <ul>
+                        <li>Registrace, přihlášení a odhlášení</li>
+                        <li>Vyhledávání a filtrování zboží</li>
+                        <li>Košík s dopravou podle ceny nákupu</li>
+                        <li>Dokončení objednávky a její historie</li>
                     </ul>
                 </div>
-                
-                <div class="form-container" style="max-width: none;">
-                    <h3>Admin funkce</h3>
-                    <ul style="margin-top: 1rem; padding-left: 1.5rem;">
-                        <li>Dashboard se statistikami</li>
-                        <li>Správa objednávek</li>
-                        <li>Změna stavů objednávek</li>
+                <div>
+                    <h3>Pro správce obchodu</h3>
+                    <ul>
+                        <li>Přehled se statistikami</li>
+                        <li>Správa objednávek a změna jejich stavu</li>
                         <li>Přehled uživatelů</li>
-                    </ul>
-                </div>
-                
-                <div class="form-container" style="max-width: none;">
-                    <h3>API Endpointy</h3>
-                    <ul style="margin-top: 1rem; padding-left: 1.5rem;">
-                        <li>POST /api/login</li>
-                        <li>GET /api/products</li>
-                        <li>POST /api/cart/add</li>
-                        <li>POST /api/orders</li>
-                        <li>GET /api/slow-data (testování čekání)</li>
                     </ul>
                 </div>
             </div>
@@ -149,8 +109,8 @@
 
         <!-- Testovací data -->
         <section>
-            <h2>Testovaci ucty</h2>
-            <div class="form-container" style="max-width: 500px;">
+            <h2>Testovací účty</h2>
+            <div class="form-container form-left">
                 <table style="width: 100%;">
                     <thead>
                         <tr>
@@ -182,15 +142,15 @@
 
         <!-- Dynamické prvky pro testování -->
         <section>
-            <h2>Dynamicke prvky pro testovani</h2>
+            <h2>Dynamické prvky</h2>
             <div class="form-container" style="max-width: none;">
                 <p style="margin-bottom: 1rem;">
-                    Tato sekce obsahuje dynamické prvky pro procvičení čekání a async operací.
+                    Čtyři karty, které mění svůj stav. Na rozdíl od nestabilního testu pokaždé stejně.
                 </p>
                 
                 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; margin-top: 1.5rem;">
                     <!-- Lazy loading -->
-                    <div style="padding: 1rem; background: var(--color-bg); border-radius: var(--border-radius);">
+                    <div class="demo-card">
                         <h4>Pomalá data</h4>
                         <p style="font-size: 0.875rem; color: var(--color-text-light); margin-bottom: 0.5rem;">
                             Načtení dat s 2s zpožděním
@@ -202,10 +162,10 @@
                     </div>
                     
                     <!-- Counter -->
-                    <div style="padding: 1rem; background: var(--color-bg); border-radius: var(--border-radius);">
+                    <div class="demo-card">
                         <h4>Počítadlo</h4>
                         <p style="font-size: 0.875rem; color: var(--color-text-light); margin-bottom: 0.5rem;">
-                            Pro testování klikání a stavů
+                            Přičítá a odečítá po jedné
                         </p>
                         <div style="display: flex; align-items: center; gap: 1rem;">
                             <button id="counter-decrease" class="btn btn-secondary btn-small" data-testid="decrement-btn">−</button>
@@ -215,7 +175,7 @@
                     </div>
                     
                     <!-- Toggle -->
-                    <div style="padding: 1rem; background: var(--color-bg); border-radius: var(--border-radius);">
+                    <div class="demo-card">
                         <h4>Přepínač</h4>
                         <p style="font-size: 0.875rem; color: var(--color-text-light); margin-bottom: 0.5rem;">
                             Zobrazit/skrýt obsah
@@ -223,13 +183,13 @@
                         <button id="toggle-btn" class="btn btn-secondary btn-small" data-testid="toggle-btn" aria-expanded="false">
                             Zobrazit
                         </button>
-                        <div id="toggle-content" data-testid="toggle-content" style="display: none; margin-top: 0.5rem; padding: 0.5rem; background: white; border-radius: 4px;">
+                        <div id="toggle-content" data-testid="toggle-content" style="display: none; margin-top: 0.5rem; padding: 0.5rem; background: var(--color-white); border-radius: var(--border-radius);">
                             Skryty obsah je nyni viditelny!
                         </div>
                     </div>
                     
                     <!-- Disabled button -->
-                    <div style="padding: 1rem; background: var(--color-bg); border-radius: var(--border-radius);">
+                    <div class="demo-card">
                         <h4>Zpožděné tlačítko</h4>
                         <p style="font-size: 0.875rem; color: var(--color-text-light); margin-bottom: 0.5rem;">
                             Aktivuje se po 3 sekundách
@@ -246,7 +206,8 @@
     <!-- PATIČKA -->
     <footer class="footer" role="contentinfo">
         <div class="footer-bottom">
-            <p>&copy; 2024 QA E-Shop | Vytvořeno pro Playwright kurz</p>
+            <p>&copy; QA E-Shop. Cvičný obchod, nic se neodesílá.</p>
+            <p>V pátek odpoledne nenasazujeme.</p>
         </div>
     </footer>
 

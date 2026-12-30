@@ -193,7 +193,6 @@ th { background: var(--surface-2); font-family: var(--f-display); font-weight: 7
 .diagram pre.mermaid.dg-siroky { overflow-x: auto; }
 .diagram pre.mermaid.dg-siroky svg { margin: 0; }
 .diagram svg.dg-skryto { opacity: 0; }
-.dg-tecka { fill: var(--ink-strong); pointer-events: none; filter: drop-shadow(0 0 5px color-mix(in srgb, var(--ink-strong) 75%, transparent)); }
 .diagram:has(> .dg-ovladani) { padding-top: 60px; } /* místo pro tlačítka, ať nezakryjí kresbu */
 .dg-ovladani { position: absolute; top: 10px; right: 10px; display: flex; gap: 6px; }
 .dg-ovladani .dg-btn { opacity: .85; transition: opacity .25s, border-color .2s, background .2s; }
@@ -203,9 +202,50 @@ th { background: var(--surface-2); font-family: var(--f-display); font-weight: 7
 .dg-btn:hover { border-color: var(--accent); background: var(--surface); }
 .dg-btn .i { width: 15px; height: 15px; }
 .dg-btn span { padding-right: 2px; }
+.dg-ovladani .dg-cely { display: none; }
+
+/* Vývojový diagram jako klávesy. Písmo popisků platí i mimo .dg-klavesy: Mermaid podle něj měří text ještě před
+   vykreslením (stejná písma předem načítá pismaDiagramu v app.js). !important přebíjí styl, který Mermaid vkládá do SVG se selektorem podle id. */
+.nodeLabel { font-weight: 500; }
+.cluster-label .nodeLabel { font: 700 15px/1.5 var(--f-display); }
+.dg-prikaz { font-family: var(--f-mono); font-size: 13px; }
+.dg-stitek { display: inline-block; padding: var(--s-1) var(--s-2); line-height: 20px; white-space: nowrap; border: 1px solid var(--na-tmave-ovladani); }
+.dg-klavesy :is(.dg-plocha, .dg-bok) { stroke: var(--klavesa-obrys) !important; stroke-width: 2px !important; stroke-linejoin: round; rx: var(--r-s); ry: var(--r-s); transition: fill .2s; }
+.dg-klavesy :is(.node, .cluster, .dg-plocha, .dg-bok, .dg-skupina) { filter: none !important; }
+.dg-klavesy .dg-plocha { fill: var(--kresba-ledova) !important; }
+.dg-klavesy .dg-bok { fill: var(--kresba-ledova-bok) !important; }
+.dg-klavesy .dg-hrana-viko { fill: none !important; stroke: var(--klavesa-obrys) !important; stroke-width: 2px !important; }
+.dg-klavesy .dg-blok-prikaz .dg-plocha { fill: var(--kresba-broskev) !important; }
+.dg-klavesy .dg-blok-prikaz .dg-bok { fill: var(--kresba-broskev-bok) !important; }
+.dg-klavesy .node :is(.nodeLabel, .dg-prikaz) { color: var(--klavesa-pismo) !important; }
+.dg-klavesy .dg-skupina { fill: none !important; stroke: var(--line-ovladani) !important; stroke-width: 1.5px !important; stroke-dasharray: 2 6; stroke-linecap: round; rx: var(--r-m); ry: var(--r-m); }
+.dg-klavesy .cluster-label :is(.nodeLabel, p) { color: var(--muted) !important; background-color: var(--surface-2) !important; }
+.dg-klavesy .dg-cara { stroke: var(--muted) !important; stroke-width: 1.75px !important; fill: none !important; }
+.dg-klavesy .dg-svetlo { stroke: var(--accent); stroke-width: 3px; fill: none; stroke-linecap: round; }
+.dg-klavesy .dg-hrot { fill: var(--muted); }
+.dg-klavesy .dg-hrot-ted { fill: var(--accent); }
+.dg-klavesy .edgeLabel, .dg-klavesy .edgeLabel p { color: var(--text) !important; background-color: var(--surface-2) !important; }
+.dg-klavesy .edgeLabel .dg-stitek { color: var(--na-tmave-silny) !important; background-color: var(--tmava) !important; border-radius: var(--r-s); transition: border-color .2s; }
+.dg-klavesy .edgeLabel.dg-ted .dg-stitek { border-color: var(--klavesa); }
+/* Sekvenční diagram: obrys písma v barvě plochy, aby text nepřeškrtla čára účastníka */
+.dg-sekvence text { fill: var(--text) !important; stroke: none !important; }
+.dg-sekvence text > tspan { fill: inherit !important; stroke: inherit !important; }
+.dg-sekvence text.actor { fill: var(--klavesa-pismo) !important; }
+.dg-sekvence :is(.messageText, .loopText, .sectionTitle, .labelText) { stroke: var(--surface-2) !important; stroke-width: 6px !important; stroke-linejoin: round; paint-order: stroke; }
+.dg-sekvence :is(.loopText, .sectionTitle, .labelText) { fill: var(--muted) !important; }
+.dg-sekvence .actor-line { stroke: var(--line-ovladani) !important; stroke-width: 1.5px !important; }
+.dg-sekvence .messageLine1 { stroke-dasharray: 5 4; }
+.dg-sekvence .loopLine { stroke: var(--line-ovladani) !important; stroke-width: 1.5px !important; stroke-dasharray: 2 6 !important; stroke-linecap: round; }
+.dg-sekvence .note { fill: var(--surface) !important; stroke: var(--line-ovladani) !important; stroke-width: 1.5px !important; filter: none !important; rx: var(--r-s); ry: var(--r-s); }
+.dg-klavesy :is(.node, .dg-cara, .edgeLabel, .messageText, .dg-skupina, .loopLine, .loopText, .labelText, .sectionTitle, g:has(> .note)) { transition: opacity .25s; }
+.dg-klavesy .dg-stisk { transition: transform .12s var(--ease); }
+.dg-klavesy .dg-ceka { opacity: .32; }
+.dg-klavesy .dg-ted .dg-stisk { transform: translateY(5px); }
+.dg-klavesy .dg-ted .dg-plocha { fill: var(--klavesa) !important; }
+.dg-klavesy .dg-ted .dg-bok { fill: var(--klavesa-bok) !important; }
 
 /* Lightbox se zvětšeným diagramem */
-.dg-lightbox { position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: transparent; color: var(--ink); display: grid; grid-template-rows: auto 1fr auto; overflow: hidden; }
+.dg-lightbox { position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: transparent; color: var(--ink); display: grid; grid-template: auto 1fr auto / minmax(0, 1fr); overflow: hidden; }
 .dg-lightbox:not([open]) { display: none; }
 .dg-lightbox::backdrop { background: var(--bg); backdrop-filter: blur(8px); }
 .dg-lightbox[open]::backdrop { animation: dgZatmit .38s var(--ease); }
@@ -224,6 +264,14 @@ th { background: var(--surface-2); font-family: var(--f-display); font-weight: 7
 .dg-lb-vrstva { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform; }
 .dg-lb-vrstva svg { display: block; max-width: none; }
 .dg-lb-napoveda { margin: 0; padding: 10px 22px 16px; font-size: 12.5px; color: var(--muted); text-align: center; }
+/* Telefon naležato: ovládání je sloupec vpravo, ať diagramu zbude celá výška */
+.dg-sirka { grid-template: 1fr / 1fr auto; }
+.dg-sirka .dg-lb-platno { grid-area: 1 / 1; margin: var(--s-2) 0 var(--s-2) var(--s-2); }
+.dg-sirka .dg-lb-lista { grid-area: 1 / 2; padding: var(--s-2); }
+.dg-sirka .dg-lb-ovl { flex-direction: column-reverse; justify-content: flex-end; height: 100%; }
+.dg-sirka :is(.dg-lb-titulek, .dg-lb-zoom, .dg-lb-napoveda, .dg-zavrit span) { display: none; }
+/* Stránka zůstala na výšku (iPhone, zamčené otáčení): otočí se celé zvětšení */
+.dg-lezato { width: 100vh; width: 100dvh; height: 100vw; right: auto; bottom: auto; transform-origin: 0 0; transform: translateX(100vw) rotate(90deg); }
 
 /* ---------- Bloky (jednotný rámeček, typ = podbarvení + ikona) ---------- */
 .blok { margin: 1.5em 0; border-radius: var(--radius); border: 1px solid var(--line); background: transparent; }
@@ -720,7 +768,16 @@ a.tooltip-odkaz { color: var(--tip-ink); }
   .diagram { padding: 30px 14px 18px; }
   .dg-ovladani .dg-btn[data-akce="zvetsit"] span, .dg-lb-napoveda { display: none; }
   .dg-lb-lista { padding: 10px 12px; }
+  /* Široký diagram je v lekci jen náhled: čte se na celé obrazovce naležato */
+  .dg-nahled .dg-btn[data-akce="prehrat"] { display: none; }
+  .dg-nahled .dg-btn[data-akce="zvetsit"] .dg-cely { display: inline; }
   .dg-lb-platno { margin: 0 10px 10px; }
+}
+/* Zvětšený diagram na telefonu: název má vlastní řádek a zkrátí se, pod ním se všechna tlačítka vejdou i na 320 px */
+@media (max-width: 600px) {
+  .dg-lightbox:not(.dg-sirka) .dg-lb-lista { flex-direction: column; align-items: stretch; gap: var(--s-2); }
+  .dg-lightbox:not(.dg-sirka) .dg-zavrit { margin-left: auto; }
+  .dg-lightbox :is(.dg-lb-zoom, .dg-zavrit span) { display: none; }
 }
 /* Úzký displej: tabulka s hlavičkou se skládá do karet (řádek = karta, buňka = popisek sloupce a hodnota),
    místo aby se text lámal do sloupců po jednom dvou slovech. Popisky doplňuje oznacTabulky() v app.js. */
@@ -765,6 +822,7 @@ a.tooltip-odkaz { color: var(--tip-ink); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
   .rv { opacity: 1; transform: none; }
+  .dg-klavesy .dg-ted .dg-stisk { transform: none; }
 }
 /* Nízké okno (zvětšení 200 %, telefon naležato): pás se nelepí, jinak na text zbude jen půlka výšky */
 @media (max-height: 500px) {

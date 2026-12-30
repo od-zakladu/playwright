@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <!-- Server tuhle stránku posílá i pro vnořené adresy, proto cesty začínají lomítkem. -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stránka nenalezena | QA E-Shop</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <!-- NAVIGACE -->
+    <nav class="navbar" role="navigation" aria-label="Hlavní navigace">
+        <div class="nav-brand">
+            <a href="/">
+                <span class="logo">QA</span>
+                <span class="brand-name">QA E-Shop</span>
+            </a>
+        </div>
+        
+        <ul class="nav-menu">
+            <li><a href="/" class="nav-link">Domů</a></li>
+            <li><a href="/products.html" class="nav-link">Produkty</a></li>
+            <li><a href="/contact.html" class="nav-link">Kontakt</a></li>
+            <li><a href="/about.html" class="nav-link">O nás</a></li>
+        </ul>
+        
+        <div class="nav-actions">
+            <a href="/cart.html" class="cart-link" aria-label="Košík">
+                <svg class="cart-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6"/></svg> <span id="cart-count" class="cart-badge" data-testid="cart-count">0</span>
+            </a>
+            <div id="auth-section"></div>
+        </div>
+    </nav>
+
+    <!-- HLAVNÍ OBSAH -->
+    <main class="main-content" role="main">
+        <h1>Tady nic není</h1>
+
+        <section class="about-text">
+            <p>Chyba 404: stránku s touhle adresou obchod nemá.</p>
+            <p>
+                Tester přijde do baru. Objedná pivo, nula piv, minus jedno pivo a ještěrku.
+                První zákazník se zeptá na záchod a bar shoří. Tohle byl ten záchod.
+            </p>
+            <div class="hero-buttons not-found-actions">
+                <a href="/products.html" class="btn btn-primary">Prohlédnout produkty</a>
+                <a href="/" class="btn btn-secondary">Zpět na úvod</a>
+            </div>
+        </section>
+    </main>
+
+    <!-- PATIČKA -->
+    <footer class="footer" role="contentinfo">
+        <div class="footer-bottom">
+            <p>&copy; QA E-Shop. Cvičný obchod, nic se neodesílá.</p>
+            <p>V pátek odpoledne nenasazujeme.</p>
+        </div>
+    </footer>
+
+    <!-- Toast container -->
+    <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+    <script src="/js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            await updateAuthSection();
+            await updateCartCount();
+        });
+    </script>
+</body>
+</html>

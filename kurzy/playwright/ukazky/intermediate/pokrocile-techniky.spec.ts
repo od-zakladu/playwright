@@ -83,8 +83,9 @@ test.describe('Testy s přihlášeným uživatelem', () => {
     const productsPage = new ProductsPage(page);
     
     await productsPage.goto();
-    const count = await productsPage.getProductCount();
-    expect(count).toBe(8);
+    
+    // Produkty se načítají přes API, proto na jejich počet čekáme
+    await productsPage.expectProductCount(8);
   });
 
   test('uživatel může vyhledávat', async ({ page }) => {
@@ -94,8 +95,8 @@ test.describe('Testy s přihlášeným uživatelem', () => {
     await productsPage.search('Playwright');
     
     // Ověříme, že se zobrazily relevantní výsledky
-    const count = await productsPage.getProductCount();
-    expect(count).toBeGreaterThan(0);
+    await productsPage.expectProductCount(2);
+    await productsPage.expectProductsContainText('Playwright');
   });
   
   test('uživatel může přidat do košíku', async ({ page }) => {

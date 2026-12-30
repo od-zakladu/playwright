@@ -440,7 +440,7 @@ test('druhý, s chybou nemá nic společného', async ({ page }) => {
 });
 ```
 
-Spuštěné s `--workers=1` první test **projde** a druhý spadne s
+Při spuštění s `--workers=1` první test **projde** a druhý spadne s
 `locator.click: Target page, context or browser has been closed`: klik z prvního testu přišel,
 když jeho stránka už byla zavřená. Pod tím druhý test vypíše ještě
 `page.waitForTimeout: Test ended.`; rozhoduje první chyba ve výpisu. Se dvěma workery prošly oba.

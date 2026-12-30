@@ -298,7 +298,7 @@ samotné HTML neřekne. V e-shopu potkáš:
 | `aria-expanded` | říká, jestli je něco rozbalené | tlačítko „Zobrazit“ |
 | `aria-required` | označí povinné pole | přihlášení |
 | `aria-live` | oblast, jejíž změny má čtečka ohlásit | kontejner oznámení |
-| `aria-hidden` | `true` vyřadí prvek ze stromu | dekorace (v e-shopu není) |
+| `aria-hidden` | `true` vyřadí prvek ze stromu | ozdobné ikony na stránce O nás |
 
 Atributy `aria-label` nebo `role` nic nepřekreslí. Stránka může vypadat v pořádku a přitom mít
 pole pojmenované úplně jinak, než ukazuje popisek.

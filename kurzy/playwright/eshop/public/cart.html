@@ -20,6 +20,7 @@
             <li><a href="/" class="nav-link">Domů</a></li>
             <li><a href="/products.html" class="nav-link">Produkty</a></li>
             <li><a href="/contact.html" class="nav-link">Kontakt</a></li>
+            <li><a href="/about.html" class="nav-link">O nás</a></li>
         </ul>
         
         <div class="nav-actions">
@@ -45,7 +46,8 @@
     <!-- PATIČKA -->
     <footer class="footer" role="contentinfo">
         <div class="footer-bottom">
-            <p>&copy; 2024 QA E-Shop | Vytvořeno pro Playwright kurz</p>
+            <p>&copy; QA E-Shop. Cvičný obchod, nic se neodesílá.</p>
+            <p>V pátek odpoledne nenasazujeme.</p>
         </div>
     </footer>
 
@@ -82,6 +84,7 @@
                                 <div class="cart-empty-icon"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6"/></svg></div>
                                 <h2>Váš košík je prázdný</h2>
                                 <p>Přidejte nějaké produkty z naší nabídky.</p>
+                                <p>Nula kusů: hraniční hodnotu máte otestovanou.</p>
                                 <a href="/products.html" class="btn btn-primary" style="margin-top: 1rem;">
                                     Prohlédnout produkty
                                 </a>
@@ -93,12 +96,12 @@
                 }
 
                 content.innerHTML = `
-                    <div style="display: grid; grid-template-columns: 1fr 300px; gap: 2rem; align-items: start;">
+                    <div class="cart-layout">
                         <div class="cart-container">
                             <div id="cart-items">
                                 ${data.cart.map(item => `
                                     <div class="cart-item" data-product-id="${item.productId}">
-                                        <div class="cart-item-image"><img src="${item.image}" alt="${item.name}" width="60" height="45"></div>
+                                        <div class="cart-item-image"><img src="${item.image}" alt="${item.name}" width="120" height="90"></div>
                                         <div class="cart-item-info">
                                             <h3>${item.name}</h3>
                                             <p class="cart-item-price">${formatPrice(item.price)} / ks</p>
@@ -126,8 +129,8 @@
                                                 aria-label="Zvýšit množství"
                                             >+</button>
                                         </div>
-                                        <div>
-                                            <p style="font-weight: 700; font-size: 1.125rem;">
+                                        <div class="cart-item-total">
+                                            <p>
                                                 ${formatPrice(item.price * item.quantity)}
                                             </p>
                                             <button 
@@ -143,7 +146,7 @@
                             </div>
                         </div>
 
-                        <div class="cart-container">
+                        <div class="cart-container cart-side">
                             <h2 style="margin-bottom: 1rem;">Souhrn objednávky</h2>
                             
                             <div style="margin-bottom: 1rem;">

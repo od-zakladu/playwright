@@ -432,7 +432,7 @@ běžícího testu.
 
 :::kapota Když žádná hotová aserce nestačí
 Web-first aserce pokrývají stav prvků a stránky. Na jinou hodnotu, která se mění, má Playwright
-`expect.poll`: opakovaně volá tvou funkci a výsledek porovná obyčejnou aserci. Například počet
+`expect.poll`: opakovaně volá tvou funkci a výsledek porovná obyčejnou asercí. Například počet
 kusů, které o košíku hlásí server:
 
 ```ts

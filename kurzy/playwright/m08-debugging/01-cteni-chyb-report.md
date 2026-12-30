@@ -110,7 +110,7 @@ kviz:
           Každý test má vlastní kontext bez cookies (to ukázala [anatomie testu](#/lekce/m03-l03/page-cista-karta-prohlizece) v M3).
           Přihlášení se z jiného testu nepřenáší.
   - otazka: |
-      Po dvou kusech Playwright Handbook (599 Kč) spadne test ceny: `Expected: "1198 Kč"`,
+      Po dvou kusech Playwright Handbook (599 Kč) spadne test ceny: `Expected: "1 198 Kč"`,
       `Received: "698 Kč"`. Doprava 99 Kč je od 1 000 Kč zdarma. Co uděláš?
     moznosti:
       - text: Přepíšu očekávání na 698 Kč, protože tuhle cenu aplikace ukazuje při každém běhu.
