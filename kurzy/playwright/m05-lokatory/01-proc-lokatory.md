@@ -343,7 +343,7 @@ je opravdu přednost: mezi řádky se stupněm 2 nerozhoduje místo v tabulce, a
 | 2 | `getByLabel` | pole formuláře | „Heslo“, „Kategorie“, „Cena do“ |
 | 2 | `getByPlaceholder` | pole bez popisku | „Název produktu...“ (tady má i popisek) |
 | 2 | `getByAltText` | obrázek | obrázek „Bug Mug“ |
-| 2 | `getByTitle` | prvek s atributem `title` | e-shop žádný nemá |
+| 2 | `getByTitle` | prvek s atributem `title` | vložený výběr výdejního místa v pokladně |
 | 3 | `getByTestId` | role ani text nejdou, nebo na nich nezáleží | počítadlo košíku, ceny |
 | 4 | `locator()` s CSS nebo XPath | jen když nic z výše nejde | k volání patří komentář proč |
 

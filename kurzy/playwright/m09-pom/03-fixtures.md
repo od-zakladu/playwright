@@ -177,8 +177,8 @@ sdílený mezi testy) a `request` (HTTP klient, přijde v [M10](#/lekce/m10-l01/
 Test si o fixture říká jménem uvnitř destrukturalizace v parametrech
 (tu vysvětlila [M4 · Objekty a pole](#/lekce/m04-l02/destrukturalizace-proc-page)). Podle těch jmen Playwright pozná, co má chystat.
 Proto se parametr nedá pojmenovat jedním slovem a rozebrat až uvnitř: zápis
-`async (fixtures) => fixtures.page` skončí chybou
-`First argument must use the object destructuring pattern`.
+`async (fixtures) => { const { page } = fixtures; await page.goto('/'); }` skončí chybou, která
+začíná `First argument must use the object destructuring pattern`.
 
 ## Vlastní fixture: test.extend a use
 

@@ -47,7 +47,8 @@ async function spustEshopy() {
 }
 
 process.on('exit', zastavEshopy);
-for (const sig of ['SIGINT', 'SIGTERM']) process.on(sig, () => { zastavEshopy(); process.exit(0); });
+// SIGHUP je zavřené okno terminálu. Úklid doplňků (běžící ověření) visí na události exit, bez obsluhy signálu neproběhne.
+for (const sig of ['SIGINT', 'SIGTERM', 'SIGHUP']) process.on(sig, () => { zastavEshopy(); process.exit(0); });
 
 const server = app.listen(PORT, HOST, async () => {
   try {

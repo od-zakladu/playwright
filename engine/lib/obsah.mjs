@@ -36,7 +36,7 @@ export const BLOKY = {
   zdroje:   { ikona: 'library', titulek: 'Zdroje a kam dál' },
 };
 
-function escapeHtml(s) {
+export function escapeHtml(s) {
   return String(s)
     .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;');
@@ -143,13 +143,36 @@ function createMarked() {
 }
 const marked = createMarked();
 
+/**
+ * Řádkový průchod Markdownem: vrací funkci, která pro každý další řádek řekne, jestli patří do bloku
+ * kódu (včetně obou značek). Pravidlo CommonMark: značka má aspoň 3 znaky ` nebo ~ a odsazení nejvýš
+ * 3 mezery; blok končí jen stejným znakem, aspoň stejně dlouhou značkou a bez dalšího textu za ní.
+ * Odsazení se počítá od začátku řádku, ne od položky seznamu. `otevreny()` řekne, že blok neskončil.
+ */
+export function sledujKod() {
+  let znacka = null; // značka, kterou blok začal, nebo null mimo blok
+  const jeKod = (line) => {
+    const [, nova, zbytek] = line.match(/^ {0,3}(`{3,}|~{3,})(.*)$/) || [];
+    if (znacka) {
+      if (nova && nova[0] === znacka[0] && nova.length >= znacka.length && !zbytek.trim()) znacka = null;
+      return true;
+    }
+    // ```kód``` na jednom řádku je kód v textu, ne začátek bloku
+    if (!nova || (nova[0] === '`' && zbytek.includes('`'))) return false;
+    znacka = nova;
+    return true;
+  };
+  jeKod.otevreny = () => znacka !== null;
+  return jeKod;
+}
+
 /** Tělo lekce jako strom bloků :::typ ... ::: (podporuje vnoření); listy jsou kusy Markdownu. */
 function stromBloku(md) {
   const lines = md.replace(/\r\n/g, '\n').split('\n');
   const root = { typ: null, children: [] };
   const stack = [root];
   let buffer = [];
-  let inFence = false;
+  const jeKod = sledujKod();
 
   const flush = () => {
     if (buffer.length) {
@@ -159,8 +182,7 @@ function stromBloku(md) {
   };
 
   for (const line of lines) {
-    if (/^\s*(```|~~~)/.test(line)) inFence = !inFence;
-    if (!inFence) {
+    if (!jeKod(line)) {
       const open = line.match(/^:::\s*([a-zěščřžýáíéúů]+)\s*(.*)$/i);
       if (open && open[1]) {
         flush();
@@ -252,10 +274,9 @@ export function vyjmiBloky(md, typy) {
   const vyjmute = [];
   let hloubka = 0;
   let bere = false;
-  let inFence = false;
+  const jeKod = sledujKod();
   for (const line of md.replace(/\r\n/g, '\n').split('\n')) {
-    if (/^\s*(```|~~~)/.test(line)) inFence = !inFence;
-    if (!inFence) {
+    if (!jeKod(line)) {
       const open = line.match(OTEVRENI_BLOKU);
       if (open && open[1]) {
         if (hloubka === 0 && typy.includes(open[1].toLowerCase())) {
@@ -285,10 +306,9 @@ const MIMO_JADRO = ['proc', 'pribeh', 'vic', 'kapota', 'odpoved', 'zdroje'];
 export function slovaJadra(body) {
   let slova = 0;
   const zasobnik = [];
-  let inFence = false;
+  const jeKod = sledujKod();
   for (const line of String(body).replace(/\r\n/g, '\n').split('\n')) {
-    if (/^\s*(```|~~~)/.test(line)) { inFence = !inFence; continue; }
-    if (inFence) continue;
+    if (jeKod(line)) continue;
     const open = line.match(OTEVRENI_BLOKU);
     if (open && open[1]) { zasobnik.push(open[1].toLowerCase()); continue; }
     if (UZAVRENI_BLOKU.test(line) && zasobnik.length) { zasobnik.pop(); continue; }

@@ -351,9 +351,6 @@ aplikace.
 
 **Playwright v reálných aplikacích:**
 
-- **Soubory:** nahrání přes `setInputFiles()`
-  ([Upload files](https://playwright.dev/docs/input#upload-files)) a stažení přes událost
-  `download` ([Downloads](https://playwright.dev/docs/downloads)). E-shop kurzu ani jedno nemá.
 - **Nečekaná překryvná okna** (cookie lišta, nabídka newsletteru):
   [`page.addLocatorHandler()`](https://playwright.dev/docs/api/class-page#page-add-locator-handler).
   Okno, které se objevuje předvídatelně, obsluž běžným krokem testu.

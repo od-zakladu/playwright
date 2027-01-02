@@ -243,6 +243,11 @@ app.post('/api/cart/add', requireAuth, (req, res) => {
     return res.status(404).json({ success: false, message: 'Produkt nenalezen' });
   }
   
+  // Množství se vkládá do stránky, text ani jiný typ sem nesmí
+  if (!Number.isInteger(quantity) || quantity < 1) {
+    return res.status(400).json({ success: false, message: 'Neplatné množství' });
+  }
+  
   if (product.stock < quantity) {
     return res.status(400).json({ success: false, message: 'Nedostatečné množství na skladě' });
   }
@@ -296,6 +301,10 @@ app.put('/api/cart/:productId', requireAuth, (req, res) => {
     return res.status(404).json({ success: false, message: 'Položka není v košíku' });
   }
   
+  if (!Number.isInteger(quantity)) {
+    return res.status(400).json({ success: false, message: 'Neplatné množství' });
+  }
+  
   if (quantity <= 0) {
     // Odstranit položku
     const index = cart.indexOf(item);
@@ -314,9 +323,20 @@ app.put('/api/cart/:productId', requireAuth, (req, res) => {
 // OBJEDNAVKY API
 // ============================================
 
+const pickupPoints = [
+  { name: 'Praha, Testovací 123', hours: 'Po až Pá 9:00 až 17:00' },
+  { name: 'Brno, Regresní 8', hours: 'Po až So 8:00 až 20:00' },
+  { name: 'Ostrava, Hraniční 99', hours: 'Nonstop, samoobslužný box' }
+];
+
+// Výdejní místa
+app.get('/api/pickup-points', (req, res) => {
+  res.json({ success: true, pickupPoints });
+});
+
 // Vytvoření objednávky
 app.post('/api/orders', requireAuth, (req, res) => {
-  const { shippingAddress, paymentMethod } = req.body;
+  const { shippingAddress, paymentMethod, pickupPoint } = req.body;
   const cart = carts[req.sessionId];
   
   if (!cart || cart.length === 0) {
@@ -333,6 +353,10 @@ app.post('/api/orders', requireAuth, (req, res) => {
     return res.status(400).json({ success: false, message: 'Zvolte platební metodu' });
   }
   
+  if (pickupPoint !== undefined && !pickupPoints.some(p => p.name === pickupPoint)) {
+    return res.status(400).json({ success: false, message: 'Neznámé výdejní místo' });
+  }
+  
   const order = {
     id: 'ORD-' + Date.now(),
     userId: req.user.username,
@@ -340,6 +364,7 @@ app.post('/api/orders', requireAuth, (req, res) => {
     total: cart.reduce((sum, item) => sum + (item.price * item.quantity), 0),
     shippingAddress,
     paymentMethod,
+    pickupPoint, // bez výběru undefined, v JSON pak chybí
     status: 'pending',
     createdAt: new Date().toISOString()
   };
@@ -354,6 +379,28 @@ app.post('/api/orders', requireAuth, (req, res) => {
 app.get('/api/orders', requireAuth, (req, res) => {
   const userOrders = orders.filter(o => o.userId === req.user.username);
   res.json({ success: true, orders: userOrders });
+});
+
+// Doklad k objednávce jako soubor ke stažení
+app.get('/api/orders/:id/receipt', requireAuth, (req, res) => {
+  const order = orders.find(o => o.id === req.params.id && o.userId === req.user.username);
+  
+  if (!order) {
+    return res.status(404).json({ success: false, message: 'Objednávka nenalezena' });
+  }
+  
+  const lines = [
+    'QA E-Shop, doklad k objednávce',
+    `Číslo: ${order.id}`,
+    `Datum: ${new Date(order.createdAt).toLocaleString('cs-CZ')}`,
+    '',
+    ...order.items.map(item => `${item.quantity} ks  ${item.name}  ${item.price * item.quantity} Kč`),
+    '',
+    `Zboží celkem: ${order.total} Kč`
+  ];
+  if (order.pickupPoint) lines.push(`Výdejní místo: ${order.pickupPoint}`);
+  
+  res.attachment(`doklad-${order.id}.txt`).type('text/plain; charset=utf-8').send(lines.join('\r\n') + '\r\n');
 });
 
 // Detail objednávky

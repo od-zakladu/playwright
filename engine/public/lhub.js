@@ -268,6 +268,19 @@
     return vysledek;
   }
 
+  /**
+   * Má se po „Hotovo“ ukázat okno s nabídkou podpory? Jen když čtenář právě dokončil modul a má hotové
+   * aspoň tři povinné moduly s lekcemi bez M0. `pred` a `po` je postup před označením lekce a po něm.
+   * @param {{moduly: object[], pred: object, po: object, zobrazeno: boolean, podpora: boolean, kurz: {okno_podpory?: boolean}}} v
+   */
+  function ukazatOknoPodpory({ moduly, pred, po, zobrazeno, podpora, kurz }) {
+    if (!podpora || zobrazeno || kurz.okno_podpory === false) return false;
+    const [drive, ted] = [pred, po].map((p) => stavyObsahu(moduly, p).moduly);
+    const hotove = moduly.filter((m) => ted[m.id] === 'hotovo');
+    return hotove.some((m) => drive[m.id] !== 'hotovo')
+      && hotove.filter((m) => m.cislo !== 0 && !m.nepovinny).length >= 3;
+  }
+
   /** „14 min“, „1 h 5 min“, „2 h“. */
   function delka(min) {
     const h = Math.floor(min / 60);
@@ -383,5 +396,5 @@
     return krok ? (index + krok + pocet) % pocet : null;
   }
 
-  globalThis.Lhub = { trasaModulu, aktualniPolozka, stavyObsahu, delka, zCelku, postupModulu, textModulu, postupKurzu, oddelKresbu, ulozSebehodnoceni, neoznacovanePojmy, bezDiakritiky, anglickyNavic, napovedaSlovnicku, trasaLekce, kdePokracovat, stavKurzu, mistoVKurzu, adresaRozcestniku, poradiMoznosti, moznostPoSipce, jeTrasa, najdiTrasuDoplnku, najdiLokalniTrasu, trasyKurzu, stavDat, slugZCesty, klicPostupu, prazdnyPostup, nactiPostup, presmerovaniStareAdresy, prevedStaryPostup, postupKarty };
+  globalThis.Lhub = { trasaModulu, aktualniPolozka, stavyObsahu, ukazatOknoPodpory, delka, zCelku, postupModulu, textModulu, postupKurzu, oddelKresbu, ulozSebehodnoceni, neoznacovanePojmy, bezDiakritiky, anglickyNavic, napovedaSlovnicku, trasaLekce, kdePokracovat, stavKurzu, mistoVKurzu, adresaRozcestniku, poradiMoznosti, moznostPoSipce, jeTrasa, najdiTrasuDoplnku, najdiLokalniTrasu, trasyKurzu, stavDat, slugZCesty, klicPostupu, prazdnyPostup, nactiPostup, presmerovaniStareAdresy, prevedStaryPostup, postupKarty };
 })();

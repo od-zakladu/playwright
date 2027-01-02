@@ -243,8 +243,9 @@ origin  https://github.com/<uzivatel>/<repozitar>.git (push)
 Git for Windows obsahuje **Git Credential Manager**, správce přihlašovacích údajů. Jakmile
 operace přes HTTPS vyžaduje přihlášení (u privátního repozitáře už klonování, jinak první
 push), otevře se přihlášení v prohlížeči. Údaje se uloží do správce pověření Windows, takže
-příště už se Git neptá. Příkaz `gh auth login` z návodu je tam uložil předem, takže po něm
-se tohle okno neotevře.
+příště už se Git neptá. Po `gh auth login` z návodu se tohle okno neotevře,
+protože přihlášení ke GitHubu dodává Gitu `gh`. Starší verze `gh` ho uloží do Git
+Credential Manageru, výsledek je stejný.
 
 ## Jak Git přemýšlí: snímky a tři místa
 
@@ -540,7 +541,8 @@ do commitu spadl i rozdělaný soubor, který tam nepatří.
   [git-restore](https://git-scm.com/docs/git-restore) a
   [gitignore](https://git-scm.com/docs/gitignore) – commit zpráva, `-a`, upstream a slučování
   při pull, zahození změn, vzory a sledované soubory (stav k prosinci 2026).
-- GitHub Docs:
+- GitHub Docs a GitHub CLI: [gh auth setup-git](https://cli.github.com/manual/gh_auth_setup-git)
+  – `gh` jako správce přihlášení pro Git (stav k lednu 2027);
   [Creating an account on GitHub](https://docs.github.com/en/get-started/start-your-journey/creating-an-account-on-github),
   [Creating a repository from a template](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template),
   [About repositories](https://docs.github.com/en/repositories/creating-and-managing-repositories/about-repositories),

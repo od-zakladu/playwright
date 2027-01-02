@@ -380,7 +380,8 @@ která žádnou roli nemá. Na tlačítka a odkazy patří `getByRole`: `getByTe
 domovské stránce najde dva prvky, které role rozliší na `link` a `button`.
 
 **`getByAltText`** hledá obrázek podle atributu `alt`, například
-`getByAltText('Bug Mug')`. **`getByTitle`** hledá podle atributu `title`. E-shop ho nikde nemá.
+`getByAltText('Bug Mug')`. **`getByTitle`** hledá podle atributu `title`. V e-shopu ho má
+jen vložený výběr výdejního místa v pokladně.
 
 ## getByTestId
 

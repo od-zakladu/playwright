@@ -244,6 +244,18 @@ th { background: var(--surface-2); font-family: var(--f-display); font-weight: 7
 .dg-klavesy .dg-ted .dg-plocha { fill: var(--klavesa) !important; }
 .dg-klavesy .dg-ted .dg-bok { fill: var(--klavesa-bok) !important; }
 
+/* Okno s nabídkou podpory (podpora/okno.js) */
+.okno { width: min(520px, calc(100vw - 32px)); margin: auto; padding: var(--s-6); background: var(--surface); color: var(--body); border: 1px solid var(--line); border-radius: var(--r-m); }
+.okno::backdrop { background: var(--zavoj); backdrop-filter: blur(8px); }
+.okno h2 { margin: 0; padding-right: var(--s-7); font-size: var(--t-6); }
+.okno h2:focus { outline: none; }
+.okno p { margin: var(--s-4) 0 0; }
+.okno__poznamka { font-size: var(--t-2); color: var(--muted); }
+.okno__akce { display: grid; gap: var(--s-3); margin-top: var(--s-5); }
+.okno__akce .btn { min-height: 52px; }
+.okno__zavrit { position: absolute; top: var(--s-4); right: var(--s-4); }
+@media (min-width: 480px) { .okno__akce { grid-template-columns: 1fr 1fr; } }
+
 /* Lightbox se zvětšeným diagramem */
 .dg-lightbox { position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: transparent; color: var(--ink); display: grid; grid-template: auto 1fr auto / minmax(0, 1fr); overflow: hidden; }
 .dg-lightbox:not([open]) { display: none; }
@@ -332,7 +344,7 @@ figure.grafika .grafika-platno { display: block; }
 figure.grafika { max-width: 520px; margin-left: auto; margin-right: auto; }
 figure.grafika svg { display: block; width: 100%; height: auto; color: var(--ink); }
 figure.grafika figcaption { margin-top: 10px; font-size: 14.5px; color: var(--muted); line-height: 1.5; }
-/* Kresba lekce v hlavičce: vpravo vedle cíle nebo otázky, bez rámečku; v užším sloupci pod textem. Rozhoduje šířka sloupce, ne okna. */
+/* Kresba lekce v úzkém okně: v boxu s cílem nebo u otázky, bez rámečku; vedle textu, nebo pod ním podle šířky sloupce */
 .cil-box, .uvod-lekce { container-type: inline-size; }
 .s-kresbou { padding-bottom: 12px; }
 .s-kresbou-text { min-width: 0; }
@@ -346,6 +358,20 @@ figure.grafika figcaption { margin-top: 10px; font-size: 14.5px; color: var(--mu
   .s-kresbou { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 28px; align-items: start; }
   .s-kresbou > figure.grafika { display: block; margin: 0; }
   .s-kresbou > figure.grafika figcaption { margin-top: 10px; }
+}
+/* Obal hlavičky nesmí mít v úzkém okně vlastní box, přilepený pás by se uvolnil už na jeho konci */
+.lekce-hlava { display: contents; }
+/* Široké okno: kresba vpravo nahoře vedle nadpisu, zbytek hlavičky vlevo pod sebou. Obaly kresby se rozpustí do mřížky,
+   rám cíle převezme jeho text. Řádky počítají se čtyřmi prvky vlevo: drobečky, nadpis, pás, cíl nebo otázka. */
+@media screen and (min-width: 981px) {
+  .lekce-hlava { display: grid; grid-template-columns: minmax(0, 1fr) 260px; grid-template-rows: repeat(3, auto) 1fr; column-gap: 32px; align-items: start; margin-bottom: 1.2em; }
+  .lekce-hlava > * { grid-column: 1; }
+  .lekce-hlava > :is(.cil-box, .uvod-lekce), .lekce-hlava .s-kresbou { display: contents; }
+  .lekce-hlava .s-kresbou-text { grid-column: 1; }
+  .lekce-hlava .cil-box .s-kresbou-text { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 20px 0; box-shadow: var(--shadow); }
+  .lekce-hlava .s-kresbou > figure.grafika { grid-column: 2; grid-row: 1 / 5; max-width: none; margin: 0; }
+  .lekce-hlava .filmstrip { grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); margin-bottom: 16px; }
+  .lekce-hlava .frame-txt { -webkit-line-clamp: 3; line-clamp: 3; hyphens: auto; hyphenate-limit-chars: 11 4 4; overflow-wrap: anywhere; }
 }
 .grafika-chybi { margin: 1.5em 0; padding: 12px 16px; border: 1px solid var(--line); border-radius: var(--radius); color: var(--muted); }
 .grafika-ovladani { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; padding: 4px 12px; font: inherit; font-size: 14px; color: var(--ink); background: var(--surface-2); border: 1px solid var(--line-ovladani); border-radius: var(--r-l); cursor: pointer; }
@@ -405,7 +431,7 @@ figure.grafika figcaption { margin-top: 10px; font-size: 14.5px; color: var(--mu
 .btn { display: inline-flex; align-items: center; gap: 8px; font: inherit; font-size: 15px; font-weight: 700; border-radius: var(--r-s); padding: 9px 16px; border: 1px solid var(--line-ovladani); background: transparent; color: var(--ink); cursor: pointer; text-decoration: none; transition: transform .15s, box-shadow .2s, background .2s, border-color .2s, filter .2s; }
 .btn:hover { background: var(--hover); border-color: var(--muted); }
 .btn:active { transform: scale(.97); }
-.btn:disabled { opacity: .6; cursor: progress; }
+.btn:disabled, .btn[aria-disabled="true"] { opacity: .6; cursor: progress; }
 .btn .i { width: 16px; height: 16px; }
 .btn-primary { background: var(--cta-bg); border-color: var(--cta-bg); color: var(--cta-text); box-shadow: 0 8px 22px -12px var(--cta-bg); }
 .btn-primary:hover { background: var(--cta-bg-hover); border-color: var(--cta-bg-hover); transform: translateY(-1px); box-shadow: 0 12px 26px -12px var(--cta-bg); }
@@ -790,6 +816,7 @@ a.tooltip-odkaz { color: var(--tip-ink); }
   table.tab-skladaci td { display: block; border-bottom: 0; padding: 8px 14px; }
   table.tab-skladaci td:first-child { background: var(--surface-2); font-family: var(--f-display); font-weight: 700; }
   table.tab-skladaci td[data-label]::before { content: attr(data-label); display: block; font-family: var(--f-mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+  table.tab-skladaci td.popisek-kod[data-label]::before { letter-spacing: 0; text-transform: none; }
 }
 /* Přehled a modul jdou na velkém okně přes celou šířku, úzký sloupec má jen lekce (DESIGN.md) */
 @media (min-width: 1400px) {

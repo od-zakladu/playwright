@@ -154,6 +154,8 @@
       return stav.postup;
     },
     staticky: STATICKY,
+    maStranku: (nazev) => stav.kurz.odkazy.some((o) => o.stranka === nazev),
+    maLekci: (id) => stav.poradi.some((l) => l.id === id),
     ikona: ik,
     toast,
     hydratujKod,
@@ -163,12 +165,12 @@
   const extraTrasy = () => Lhub.trasyKurzu({
     odkazy: stav.kurz.odkazy, trasyDoplnku: Object.keys(doplnek.trasy), lokalniTrasy: stav.lokalniTrasy, staticky: postupVProhlizeci,
   });
-  function nactiKlientaDoplnku(url) {
+  function nactiSkript(url) {
     return new Promise((resolve) => {
       const el = document.createElement('script');
       el.src = url;
       el.onload = () => resolve(true);
-      el.onerror = () => { console.error('Klienta doplňku se nepodařilo načíst: ' + url); resolve(false); };
+      el.onerror = () => { console.error('Skript se nepodařilo načíst: ' + url); resolve(false); };
       document.head.appendChild(el);
     });
   }
@@ -418,6 +420,7 @@
     stav.kurz.odkazy = Array.isArray(stav.kurz.odkazy) ? stav.kurz.odkazy : [];
     stav.moduly = data.moduly;
     stav.doplnekKlient = data.doplnekKlient || null;
+    stav.oknoPodpory = data.oknoPodpory || null; // jen sestavený web se zapnutou podporou
     // Statický web: trasy doplňku, které existují jen v lokální verzi (kurz.yaml: doplnky.trasy)
     stav.lokalniTrasy = Array.isArray(data.lokalniTrasy) ? data.lokalniTrasy.filter((t) => typeof t === 'string') : [];
     stav.postup = Object.assign(Lhub.prazdnyPostup(), data.postup);
@@ -523,9 +526,12 @@
     const sloupec = main.firstElementChild;
     if (!sloupec) return;
     const kandidati = [];
+    // obal bez vlastního boxu se animovat nedá, místo něj jeho děti
+    const sBoxem = (el) => (getComputedStyle(el).display === 'contents' ? [...el.children].flatMap(sBoxem) : [el]);
     for (const el of sloupec.children) {
       // tělo lekce je jeden velký blok – animujeme až jeho jednotlivé odstavce/boxy
       if (el.classList.contains('lekce-telo')) kandidati.push(...el.children);
+      else if (el.classList.contains('lekce-hlava')) kandidati.push(...[...el.children].flatMap(sBoxem));
       else kandidati.push(el);
     }
     let i = 0;
@@ -604,6 +610,7 @@
     if (kotva && lekceId === zobrazenaLekce()) {
       main.classList.remove('odchazi'); // mohla zbýt po přerušeném přechodu
       doskrolujNaOddil(kotva, false);
+      nabidniPodporu(); // „Hotovo“ v poslední lekci otevřené s kotvou zůstává na místě
       return;
     }
     const dataLekce = lekceId ? api('/api/lekce/' + encodeURIComponent(lekceId)) : null;
@@ -656,6 +663,25 @@
     odhalujPriScrollu(main);
     main.focus({ preventScroll: true });
     if (kotva) doskrolujNaOddil(kotva, true);
+    nabidniPodporu();
+  }
+
+  const OKNO_PODPORY_KLIC = 'okno-podpory'; // společný pro všechny kurzy
+  let postupPredHotovo = null; // postup před posledním „Hotovo“, dokud se nerozhodne o okně podpory
+
+  /** Nad lekcí, na kterou se přešlo po „Hotovo“, případně jednou ukáže okno s nabídkou podpory. */
+  async function nabidniPodporu() {
+    if (!postupPredHotovo || !zobrazenaLekce()) return;
+    const pred = postupPredHotovo;
+    const moje = routeId;
+    postupPredHotovo = null;
+    let zobrazeno = true; // bez úložiště by se okno ukazovalo pořád dokola
+    try { zobrazeno = localStorage.getItem(OKNO_PODPORY_KLIC) !== null; } catch { /* úložiště nedostupné */ }
+    if (!Lhub.ukazatOknoPodpory({ moduly: stav.moduly, pred, po: stav.postup, zobrazeno, podpora: !!stav.oknoPodpory, kurz: stav.kurz })) return;
+    if (!await nactiSkript(stav.oknoPodpory) || !window.OknoPodpory) return;
+    if (moje !== routeId) { postupPredHotovo ||= pred; return; } // čtenář mezitím odešel, okno počká na další lekci
+    try { localStorage.setItem(OKNO_PODPORY_KLIC, new Date().toISOString()); } catch { return; /* úložiště nedostupné */ }
+    window.OknoPodpory.ukaz(SLUG);
   }
   // Rozcestník a „Kurz nenalezen“ nemají trasy; v kurzu se kotvy mimo trasy (#obsah) nechají na prohlížeči.
   window.addEventListener('hashchange', () => {
@@ -791,6 +817,7 @@
     const sKresbou = (obsah) => (kresba ? `<div class="s-kresbou"><div class="s-kresbou-text">${obsah}</div>${kresba}</div>` : obsah);
 
     main.innerHTML = `<article class="obsah-sloupec lekce" data-lekce="${esc(id)}">
+      ${kresba ? '<div class="lekce-hlava">' : ''}
       <div class="drobky">
         <span>Modul ${data.modul.cislo} · ${esc(data.modul.nazev)}</span>
         <span class="stitek">${checkpoint ? ik('diamond') + 'Checkpoint' : 'Lekce ' + poradiVModulu}</span>
@@ -801,6 +828,7 @@
       <nav class="filmstrip" id="filmstrip" aria-label="Průběh čtení lekce"></nav>
       ${hlavickaVizualni && `<div class="uvod-lekce">${sKresbou(hlavickaVizualni)}</div>`}
       ${!hlavickaVizualni && m.cil ? `<div class="cil-box">${sKresbou(`<h2>${checkpoint ? 'K čemu checkpoint je' : 'Cíl lekce'}</h2>${m.cil}`)}</div>` : ''}
+      ${kresba ? '</div>' : ''}
       <div class="lekce-telo">${telo}</div>
       ${checkpoint && m.otazky.length ? `<h2 id="sekce-otazky">Otázky na vysvětlení vlastními slovy</h2>
         <p>Odpověz si nahlas nebo písemně do poznámek níže. Pokud kurz procházíš s lektorem, proberete je spolu. Nejde o přesné definice, ale o to, jestli rozumíš <em>souvislostem</em>.</p>
@@ -840,9 +868,11 @@
 
     const tlacitkoHotovo = $('#btn-hotovo');
     const uloz = async (hotovo) => {
+      const pred = stav.postup;
       stav.postup = await api('/api/postup/lekce/' + id, { method: 'POST', body: { hotovo } });
       renderOsnova();
       if (hotovo) {
+        postupPredHotovo ||= pred; // druhý klik před přechodem nesmí přepsat stav před prvním
         toast(next ? 'Lekce je hotová. Pokračuješ další.' : 'Lekce je hotová.');
         if (next) { location.hash = '#/lekce/' + next.id; return; }
       } else {
@@ -989,12 +1019,18 @@
         t.before(obal);
         obal.append(t);
       }
-      const hlavicky = $$('thead th', t).map((th) => th.textContent.trim());
+      const bunky = $$('thead th', t);
+      const hlavicky = bunky.map((th) => th.textContent.trim());
       if (!hlavicky.length) return;
       t.classList.add('tab-skladaci');
       t.parentElement.classList.add('skladaci');
       $$('tbody tr', t).forEach((tr) => {
-        $$(':scope > td', tr).forEach((td, i) => { if (i > 0 && hlavicky[i]) td.dataset.label = hlavicky[i]; });
+        $$(':scope > td', tr).forEach((td, i) => {
+          if (i === 0 || !hlavicky[i]) return;
+          td.dataset.label = hlavicky[i];
+          // Kód rozlišuje velikost písmen, popisek s ním se proto nepřevádí na verzálky (styles.css).
+          if (bunky[i].querySelector('code')) td.classList.add('popisek-kod');
+        });
       });
     });
   }
@@ -1699,7 +1735,7 @@
       main.innerHTML = `<div class="obsah-sloupec"><h1>Učebnici se nepodařilo načíst</h1><p>${esc(e.message)}</p></div>`;
       return;
     }
-    if (stav.doplnekKlient) await nactiKlientaDoplnku(stav.doplnekKlient);
+    if (stav.doplnekKlient) await nactiSkript(stav.doplnekKlient);
     document.title = stav.kurz.nazev;
     $('#drobek-kurz').textContent = stav.kurz.nazev;
     renderOdkazyKurzu();

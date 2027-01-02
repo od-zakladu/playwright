@@ -103,7 +103,7 @@ kviz:
         proc: |
           Pravidlo o lokátorech se týká toho, odkud se berou selektory. Tady jde o aserci.
   - otazka: |
-      V [lekci o ověření testu](#/lekce/m13-l02/bug-mod-jako-rucni-mutacni-testovani) jsi zapnul bug a sledoval, jestli test zčervená.
+      V [lekci o ověření testu](#/lekce/m13-l02/bug-mod-jako-rucni-mutacni-testovani) se zapíná bug a sleduje, jestli test zčervená.
       Jak tuhle zkušenost využiješ jako review pravidlo týmu?
     moznosti:
       - text: U každého nového testu si v review vyžádáš odpověď na otázku, který bug by ho shodil, a u kritických testů to ověříš bug módem.
@@ -163,10 +163,10 @@ K ní patří několik signálů, které stojí za pozornost v diffu (rozdílu m
   Takové ověření platí i pro špatný výsledek.
 - **Navýšený timeout nebo počet retry bez příčiny.** Příznak, že se léčí důsledek.
 
-Seznam je pomůcka, ne úplný výčet. Kritické testy dál ověřuj tím, co jsi dělal v
+Seznam je pomůcka, ne úplný výčet. Kritické testy dál ověřuj postupem z lekce
 [Ověř, že test hlídá](#/lekce/m13-l02/bug-mod-jako-rucni-mutacni-testovani): zapni bug, který má test chytit, a podívej se, jestli zčervená.
 
-Komentář k takovému nálezu ať vede ke změně. Napiš, co jsi našel, čím to ohrožuje ochranu
+Komentář k takovému nálezu ať vede ke změně. Napiš, co je špatně, čím to ohrožuje ochranu
 a co navrhuješ: „Test ověřuje jen stav 200, takže neříká nic o obsahu odpovědi. Navrhuju
 ověřit obsah podle požadavku.“
 

@@ -11,7 +11,7 @@ export const HUB_FILE = path.join(ROOT, 'hub.yaml');
 export const SLUG_RE = /^[a-z0-9-]+$/;
 
 /** Slugy, které zabírá server (kolize s adresou kurzu). */
-export const REZERVOVANE_SLUGY = ['api', 'kurzy', 'uvod'];
+export const REZERVOVANE_SLUGY = ['api', 'kurzy', 'uvod', 'podporit', 'o-mne'];
 
 export function nactiHubYaml(hubFile) {
   return fs.existsSync(hubFile) ? yaml.load(fs.readFileSync(hubFile, 'utf8')) || {} : {};

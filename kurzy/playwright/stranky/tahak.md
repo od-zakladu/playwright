@@ -125,7 +125,7 @@ page.getByLabel('Heslo')                 // pole s popiskem
 page.getByPlaceholder('Název produktu')  // nápověda v prázdném poli; pro pole bez popisku (v e-shopu ho mají všechna)
 page.getByText('Přihlášení úspěšné!')    // text, na který se neklikne
 page.getByAltText('Bug Mug')             // obrázek
-// getByTitle: prvek s atributem title (v e-shopu žádný není)
+// getByTitle: prvek s atributem title (v e-shopu jen výběr výdejního místa v pokladně)
 
 // 3. Testovací id (smlouva s vývojáři)
 page.getByTestId('cart-total')
@@ -148,4 +148,24 @@ await expect(lokator).toBeChecked();
 await expect(lokator).toBeEnabled();
 await expect(lokator).toBeFocused();             // kurzor je v tomto poli (ukázala M7)
 await expect(lokator).not.toBeVisible();
+```
+
+## Dialog, karta, iframe a soubory · [M10](#/lekce/m10-l05)
+
+```ts
+// dialog: handler před kliknutím; bez něj Playwright dialog zruší
+page.once('dialog', (dialog) => dialog.accept());          // nebo dialog.dismiss()
+await page.getByRole('button', { name: 'Vyprázdnit košík' }).click();
+
+// nová karta: čekání před kliknutím, await až po něm (stažení stejně, událost 'download')
+const cekani = page.waitForEvent('popup');
+await page.getByRole('link', { name: 'obchodními podmínkami' }).click();
+const podminky = await cekani;
+
+// iframe
+const vyber = page.frameLocator('iframe[title="Výběr výdejního místa"]');
+await vyber.getByRole('button', { name: 'Vybrat Brno, Regresní 8' }).click();
+
+// nahrání souboru
+await page.getByLabel('Příloha').setInputFiles('cesta/k/souboru.png');
 ```

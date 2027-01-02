@@ -24,7 +24,8 @@ pojmy:
     tvary: ["pressSequentially"]
     vysvetleni: |
       `fill('text')` nahradí obsah pole celým textem najednou a vyvolá událost `input`.
-      `pressSequentially('text')` píše po znacích a ke každému vyvolá i události klávesnice.
+      `pressSequentially('text')` píše po znacích a vyvolá i události klávesnice
+      (u znaků mimo americkou klávesnici, třeba `ž`, jen `beforeinput` a `input`).
       Výchozí volba je `fill`.
 kviz:
   - otazka: |
@@ -84,8 +85,8 @@ kviz:
           Po opuštění pole se vyvolává událost `change`. Počítadlo poslouchá `input`, ten
           přijde hned.
   - otazka: |
-      Na `/login.html` je checkbox „Zapamatovat přihlášení“ už zaškrtnutý. Test v jednom
-      běhu použije `check()`, ve druhém `click()`. Jaký bude stav?
+      Checkbox „Zapamatovat přihlášení“ na `/login.html` už je z předchozího kroku
+      zaškrtnutý. Test v jednom běhu použije `check()`, ve druhém `click()`. Jaký bude stav?
     moznosti:
       - text: Po `check()` zůstane zaškrtnutý, po `click()` bude odškrtnutý.
         spravne: true
@@ -181,7 +182,7 @@ udělá. Tohle jsou akce, které budeš potřebovat nejčastěji:
 | `selectOption(volba)` | vybere volbu v seznamu `<select>` | „Řadit podle“ na `/products.html` |
 | `hover()` | najede myší nad prvek | karta produktu |
 | `focus()`, `blur()` | dá prvku fokus nebo ho zruší | libovolné pole formuláře |
-| `setInputFiles(cesta)` | vybere soubor v `<input type="file">` | e-shop nahrávání souborů nemá |
+| `setInputFiles(cesta)` | vybere soubor v `<input type="file">` | „Příloha“ na `/contact.html` |
 
 ### click a dblclick
 
@@ -211,8 +212,11 @@ na které může její skript reagovat:
 | | `fill` | `pressSequentially` |
 |---|---|---|
 | Původní obsah pole | nahradí | nechá a vkládá tam, kde stojí kurzor |
-| Události | `focus`, `beforeinput`, `input` jednou za celý text | `keydown`, `keypress`, `beforeinput`, `input`, `keyup` pro **každý** znak |
+| Události | `focus`, `beforeinput`, `input` jednou za celý text | `keydown`, `keypress`, `beforeinput`, `input`, `keyup` pro **každý** znak (výjimka je pod tabulkou) |
 | Kdy | vyplnění pole, tedy skoro vždy | stránka obsluhuje klávesnici: našeptávač, maska data |
+
+Výjimkou jsou znaky mimo americkou klávesnici, třeba `ě` nebo `ž`. U nich
+`pressSequentially()` vyvolá jen `beforeinput` a `input`, události kláves nepřijdou.
 
 Počítadlo znaků pod polem Zpráva poslouchá událost `input`, takže mu `fill` stačí. Po
 `fill('Dobrý den')` ukáže „9 / 10 min. znaků“.
@@ -292,8 +296,9 @@ viditelné, takže `click()` na volbu skončí na `element is not visible`.
 
 `hover()` najede myší nad prvek. Používá se u nabídek a nápověd, které se ukazují až po najetí.
 E-shop žádnou takovou nemá, na kartě produktu se při najetí jen prolne druhá fotka. `focus()` a
-`blur()` se hodí u aplikací, které pole kontrolují při opuštění. `setInputFiles()` nahrává
-soubory, v našem e-shopu ji nevyzkoušíš.
+`blur()` se hodí u aplikací, které pole kontrolují při opuštění. `setInputFiles()` vybere
+soubor k nahrání, v e-shopu třeba přílohu zprávy na stránce Kontakt. Vyzkoušíš si to v M10
+v lekci o [dialozích, kartách a souborech](#/lekce/m10-l05/nahrani-setinputfiles).
 
 ## Actionability: co proběhne před akcí
 
@@ -514,7 +519,9 @@ Jak začít:
 - [Playwright: Actions](https://playwright.dev/docs/input) – vyplňování, klávesy, kliknutí,
   vynucené a skriptové kliknutí (stav k prosinci 2026).
 - [Playwright: Locator API](https://playwright.dev/docs/api/class-locator) – `fill`,
-  `pressSequentially`, `check`, `selectOption`, `type` a limity akcí (stav k prosinci 2026).
+  `pressSequentially`, `check`, `selectOption`, `type` a limity akcí (stav k prosinci 2026);
+  [Keyboard API](https://playwright.dev/docs/api/class-keyboard) – znaky mimo americkou
+  klávesnici (stav k lednu 2027).
 - [Playwright: Release notes](https://playwright.dev/docs/release-notes) – kontrola *inert* od
   verze 1.65 (stav k prosinci 2026).
 - [MDN: Event.isTrusted](https://developer.mozilla.org/en-US/docs/Web/API/Event/isTrusted) –

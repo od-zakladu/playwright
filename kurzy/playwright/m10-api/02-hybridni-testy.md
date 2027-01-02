@@ -311,8 +311,8 @@ formulář teď ale v těchto testech nikdo neprochází, takže mu nech vlastn�
 negativní scénáře z [M7](#/lekce/m07-l03/negativni-test).
 
 Každý test se tu pořád přihlašuje sám, jen rychleji. Jde to i jinak: přihlásit se jednou a stav
-rozdat více testům. Má to svá pravidla a věnuje se tomu poslední lekce modulu,
-[Sdílené přihlášení](#/lekce/m10-l04).
+rozdat více testům. Má to svá pravidla a věnuje se tomu lekce
+[Sdílené přihlášení](#/lekce/m10-l04) později v tomhle modulu.
 
 ## Cvičení: hybridní test košíku
 
@@ -335,13 +335,13 @@ počítadlo počítá druhy místo kusů. Na jednom kusu od každého druhu by s
 :::omyly
 - **Přidání do košíku vrací 404 a `Produkt nenalezen`, přestože produkt existuje.** Zkontroluj název
   klíče v `data`. Server čte `productId`, na `id` nereaguje.
-- **Počítadlo ukazuje `02` místo `2`.** Množství odešlo jako text: `quantity: '2'`. V záložce Payload
+- **Přidání vrací 400 a `Neplatné množství`.** Množství odešlo jako text: `quantity: '2'`. V záložce Payload
   je číslo bez uvozovek, stejně ho napiš i do testu.
 - **Přidání vrací 400 a `Nedostatečné množství na skladě`.** Test chce víc kusů, než e-shop má.
   Sklad každého produktu vypíše `GET /api/products`.
 - **`Fixture { request } from beforeAll cannot be reused in a test.`** Klient z `beforeAll`
   se do testu nepřenáší. Přípravu, kterou potřebuje každý test, dej do `beforeEach`. Jak přihlášení
-  připravit jednou pro víc testů, ukáže [sdílené přihlášení](#/lekce/m10-l04) na konci modulu.
+  připravit jednou pro víc testů, ukáže [sdílené přihlášení](#/lekce/m10-l04) později v tomhle modulu.
 :::
 
 :::shrnuti

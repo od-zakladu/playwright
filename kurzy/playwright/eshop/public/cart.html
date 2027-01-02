@@ -144,6 +144,9 @@
                                     </div>
                                 `).join('')}
                             </div>
+                            <div class="cart-tools">
+                                <button type="button" id="clear-cart" class="btn btn-danger btn-small">Vyprázdnit košík</button>
+                            </div>
                         </div>
 
                         <div class="cart-container cart-side">
@@ -228,6 +231,21 @@
                         await removeFromCart(productId);
                         loadCart();
                     });
+                });
+
+                document.getElementById('clear-cart').addEventListener('click', async (e) => {
+                    if (!confirm('Opravdu chcete vyprázdnit košík?')) return;
+                    e.target.disabled = true; // druhé kliknutí by mazalo už smazané položky
+                    try {
+                        for (const item of data.cart) {
+                            const response = await fetch(`/api/cart/${item.productId}`, { method: 'DELETE' });
+                            if (!response.ok) throw new Error(`Stav ${response.status}`);
+                        }
+                        showToast('Košík je prázdný', 'success');
+                    } catch (error) {
+                        showToast('Košík se nepodařilo vyprázdnit', 'error');
+                    }
+                    loadCart();
                 });
 
                 updateCartCount();

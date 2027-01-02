@@ -101,6 +101,17 @@
         const alert = document.getElementById('login-alert');
         const errorMessage = document.getElementById('login-error-message');
 
+        // Parametr redirect může podstrčit kdokoli, proto pustíme jen adresu tohoto e-shopu.
+        // Vracíme celou adresu: samotná cesta //cizi-web by vedla na cizí web.
+        function adresaPoPrihlaseni() {
+            try {
+                const url = new URL(getUrlParam('redirect') || '/', window.location.href);
+                return url.href.startsWith(window.location.origin + '/') ? url.href : '/';
+            } catch {
+                return '/'; // neplatná adresa
+            }
+        }
+
         form.addEventListener('submit', async (e) => {
             e.preventDefault();
             
@@ -148,7 +159,7 @@
                     showToast('Přihlášení úspěšné!', 'success');
                     
                     // Přesměrování
-                    const redirect = getUrlParam('redirect') || '/';
+                    const redirect = adresaPoPrihlaseni();
                     setTimeout(() => {
                         window.location.href = redirect;
                     }, 1000);

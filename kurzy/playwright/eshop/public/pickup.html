@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Výběr výdejního místa | QA E-Shop</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="pickup-page">
+    <main>
+        <ul class="pickup-list"></ul>
+        <p id="pickup-error" role="alert"></p>
+    </main>
+    <script>
+        // Stránka se vkládá do pokladny v iframe a výběr jí pošle zprávou
+        const list = document.querySelector('.pickup-list');
+
+        function setSelected(button, name, selected) {
+            button.classList.toggle('is-selected', selected);
+            button.textContent = selected ? 'Vybráno' : 'Vybrat';
+            button.setAttribute('aria-label', `${button.textContent} ${name}`);
+        }
+
+        function addPoint({ name, hours }) {
+            const row = document.createElement('li');
+            const info = document.createElement('div');
+            const title = document.createElement('strong');
+            title.textContent = name;
+            const note = document.createElement('p');
+            note.className = 'order-note';
+            note.textContent = hours;
+            info.append(title, note);
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.className = 'btn btn-small pickup-button';
+            button.dataset.name = name;
+            setSelected(button, name, false);
+            button.addEventListener('click', () => {
+                list.querySelectorAll('button').forEach(b => setSelected(b, b.dataset.name, b === button));
+                parent.postMessage({ pickupPoint: name }, location.origin);
+            });
+            row.append(info, button);
+            list.append(row);
+        }
+
+        fetch('/api/pickup-points')
+            .then(response => response.json())
+            .then(data => data.pickupPoints.forEach(addPoint))
+            .catch(() => { document.getElementById('pickup-error').textContent = 'Výdejní místa se nepodařilo načíst.'; });
+    </script>
+</body>
+</html>

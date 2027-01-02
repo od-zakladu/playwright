@@ -54,7 +54,7 @@
   cislo: 10
   nazev: API a hybridní testy
   slozka: m10-api
-  popis: Testování API, přihlášení bez klikání, sdílený stav a mockování odpovědí.
+  popis: Testování API, přihlášení bez klikání, sdílený stav, mockování odpovědí, dialogy a soubory.
 - id: m11
   cislo: 11
   nazev: Konfigurace a vizuální testy

@@ -94,11 +94,11 @@ kviz:
       - text: Ano, bugy z bug módu pokrývají všechny možné chyby.
         proc: |
           Seznam bugů je konečný a vybrali jsme ho my. Skutečná chyba může být jiná.
-      - text: Ne. Říká to jen to, že test zachytí chyby, které jsi vyzkoušel. Proto test navíc ověřuje všechny důsledky požadavku, ne jen ty, na které bugy z kurzu míří.
+      - text: Ne. Říká to jen to, že test zachytí chyby, na kterých proběhla zkouška. Proto test navíc ověřuje všechny důsledky požadavku, ne jen ty, na které bugy z kurzu míří.
         spravne: true
         proc: |
-          Přesně. Bug mód je kontrola, ne záruka. Proto cvičení u této lekce nechce, aby
-          sis hledal chybu: chce test požadavku, který bude hlídat všechny důsledky.
+          Přesně. Bug mód je kontrola, ne záruka. Proto cvičení u této lekce nežádá
+          hledání chyby, ale test požadavku, který bude hlídat všechny důsledky.
       - text: Ano, pokud test dostane zelenou i na zdravém e-shopu.
         proc: |
           Zelená na zdravém e-shopu neříká nic o chybách. K ověření hlídání potřebuješ
@@ -162,7 +162,7 @@ Postup má čtyři kroky:
 2. **Vyber bug, který patří k tomu, co test hlídá.** Test ceny v košíku rozbíjí
    `kosik-soucet`, test počítadla `kosik-pocitadlo`. Seznam bugů najdeš na stránce Bug mód.
 3. **Spusť test s tímto bugem.** Má zčervenat.
-4. **Zčervenal? Hlídá.** Nezčervenal? Právě jsi našel falešně zelený test. Oprav ho a
+4. **Zčervenal? Hlídá.** Nezčervenal? Test je falešně zelený. Oprav ho a
    ověř znovu.
 
 ### Příklad: test, který bug nepozná

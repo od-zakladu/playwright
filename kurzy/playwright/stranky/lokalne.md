@@ -54,7 +54,12 @@ Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
 gh auth login --web --git-protocol https
 ```
 
-Na dotaz `Authenticate Git with your GitHub credentials?` odpověz `Y`. Příkaz ukáže jednorázový kód:
+Na dotaz `How would you like to proceed?` nech vybranou první možnost `Set up gh as your Git credential
+helper (recommended)` a stiskni <kbd>Enter</kbd>. Starší verze se místo toho ptá
+`Authenticate Git with your GitHub credentials?`, tam odpověz `Y`. Když se příkaz nezeptá, je `gh` pro
+Git už nastavené.
+
+Příkaz pak ukáže jednorázový kód:
 zkopíruj ho, stiskni <kbd>Enter</kbd> a vlož ho na stránce, která se otevře v prohlížeči.
 
 ## 3. Stáhni projekt a nainstaluj ho

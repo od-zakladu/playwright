@@ -154,3 +154,56 @@ export function idUloh(kurzDir) {
   if (!fs.statSync(dir, { throwIfNoEntry: false })?.isDirectory()) return [];
   return fs.readdirSync(dir).filter((f) => f.endsWith('.yaml')).sort().map((f) => f.slice(0, -'.yaml'.length));
 }
+
+/** Složky se cvičeními: v první čtenář píše testy, ve druhé kód. Id je pro obě společné. */
+const SLOZKY_OVERENI = ['overeni', 'overeni-kodu'];
+/** Cvičení, ve kterém čtenář pracuje s celou složkou. Výchozí stav je v podsložce `start/`, řešení ve `vzor/`. */
+const SLOZKA_SLOZEK = 'overeni-slozky';
+const maCviceni = (kurzDir, slozka, id) => fs.existsSync(path.join(kurzDir, slozka, id, 'cviceni.json'));
+
+function idVeSlozce(kurzDir, slozka) {
+  const dir = path.join(kurzDir, slozka);
+  if (!fs.statSync(dir, { throwIfNoEntry: false })?.isDirectory()) return [];
+  return fs.readdirSync(dir).filter((id) => maCviceni(kurzDir, slozka, id));
+}
+
+/** Id cvičení se souborem: složky `overeni/<id>/` a `overeni-kodu/<id>/` s `cviceni.json`. */
+export const idOvereni = (kurzDir) => SLOZKY_OVERENI.flatMap((slozka) => idVeSlozce(kurzDir, slozka)).sort();
+
+/** Id cvičení se složkou: `overeni-slozky/<id>/` s `cviceni.json`. */
+export const idSlozek = (kurzDir) => idVeSlozce(kurzDir, SLOZKA_SLOZEK).sort();
+
+/** Složka s daty cvičení relativně ke kurzu, třeba `overeni-kodu/typy-evidence`. */
+export const slozkaOvereni = (kurzDir, id) => `${[...SLOZKY_OVERENI, SLOZKA_SLOZEK].find((slozka) => maCviceni(kurzDir, slozka, id)) ?? SLOZKY_OVERENI[0]}/${id}`;
+
+/**
+ * Soubory, se kterými čtenář ve cvičení pracuje, relativně ke složce kurzu, hlavní první: u testů testy, u kódu kód.
+ * U opravy (`overeni-kodu/` bez `nastroj`) píše čtenář i testy. U cvičení se složkou je to jen složka s lomítkem na konci.
+ * Vadný cviceni.json vyhodí chybu.
+ */
+export function souboryOvereni(kurzDir, id) {
+  const slozka = slozkaOvereni(kurzDir, id);
+  const data = JSON.parse(fs.readFileSync(path.join(kurzDir, slozka, 'cviceni.json'), 'utf8')) ?? {};
+  const jeSlozka = slozka.startsWith(`${SLOZKA_SLOZEK}/`);
+  const klice = jeSlozka ? ['vstup'] : !slozka.startsWith('overeni-kodu/') ? ['testy'] : data.nastroj ? ['kod'] : ['kod', 'testy'];
+  for (const klic of ['slozka', ...klice]) {
+    if (typeof data[klic] !== 'string' || !data[klic].trim()) throw new Error(`chybí ${klic}`);
+  }
+  const koren = path.resolve(kurzDir);
+  const uvnitr = (...cesta) => path.resolve(koren, data.slozka, ...cesta).startsWith(koren + path.sep);
+  if (jeSlozka && !uvnitr()) throw new Error('složka leží mimo složku kurzu');
+  const soubory = klice.map((klic) => {
+    if (!uvnitr(data[klic])) throw new Error('soubor leží mimo složku kurzu');
+    return `${data.slozka}/${data[klic]}`;
+  });
+  if (data.min_testu !== undefined && !(Number.isInteger(data.min_testu) && data.min_testu > 0 && data.testy)) throw new Error('min_testu musí být kladné celé číslo a patří k němu testy');
+  return jeSlozka ? [`${data.slozka}/`] : soubory;
+}
+
+/** Soubory cvičení se složkou z podsložky `start` nebo `vzor` podle jména u čtenáře: { 'pult.py': obsah }. V datech mají na konci `.txt`. */
+export function souborySlozky(kurzDir, id, podslozka) {
+  const dir = path.join(kurzDir, SLOZKA_SLOZEK, id, podslozka);
+  if (!fs.existsSync(dir)) return {};
+  return Object.fromEntries(fs.readdirSync(dir).filter((s) => s.endsWith('.txt')).sort()
+    .map((s) => [s.slice(0, -'.txt'.length), fs.readFileSync(path.join(dir, s), 'utf8')]));
+}
