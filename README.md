@@ -55,7 +55,12 @@ Potřebuješ účet na [GitHubu](https://github.com/signup). Pak spusť:
 gh auth login --web --git-protocol https
 ```
 
-Na dotaz `Authenticate Git with your GitHub credentials?` odpověz `Y`. Příkaz ukáže jednorázový kód:
+Na dotaz `How would you like to proceed?` nech vybranou první možnost `Set up gh as your Git credential
+helper (recommended)` a stiskni Enter. Starší verze se místo toho ptá
+`Authenticate Git with your GitHub credentials?`, tam odpověz `Y`. Když se příkaz nezeptá, je `gh` pro
+Git už nastavené.
+
+Příkaz pak ukáže jednorázový kód:
 zkopíruj ho, stiskni Enter a vlož ho na stránce, která se otevře v prohlížeči.
 
 ## 3. Vytvoř si vlastní repozitář a stáhni ho

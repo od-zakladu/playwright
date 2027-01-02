@@ -579,7 +579,7 @@ otázka, na kterou odpovídá [M12 · Testy v týmu](#/lekce/m12-l02/flaky-testy
 ## Cvičení
 
 **Část A: test, ověřuje ho učebnice.** V `cviceni/m11/01-mobil.spec.ts` zapni pro celý soubor
-emulaci Pixel 7, doplň čtyři testy a smaž v nich řádky s `throw`: menu je vidět a leží pod logem, produkty jsou v jednom
+emulaci Pixel 7, doplň čtyři testy a smaž v nich řádky s `throw`. Testy hlídají, že menu je vidět a leží pod logem, produkty jsou v jednom
 sloupci, na detailu je obrázek nad názvem a menu jde ovládat klepnutím. První test je hotový
 a hlídá, že soubor opravdu běží jako mobil. Učebnice spustí soubor i s bugem `refaktor-css`,
 který přejmenuje CSS třídy, takže lokátory stav na rolích, textech a `data-testid`. Nakonec

@@ -448,7 +448,8 @@ data, jaká v katalogu nejsou.
 - Když adrese odpovídá víc rout, rozhoduje ta **zaregistrovaná naposled**. Přes
   `route.fallback()` může požadavek předat starší.
 - `page.route` nezachytí první požadavek nově otevřeného okna (popupu). Na to je
-  `context.route`, které platí pro všechny stránky kontextu.
+  `context.route`, které platí pro všechny stránky kontextu. Jak test s novou kartou pracuje,
+  ukáže [poslední lekce modulu](#/lekce/m10-l05/nova-karta-udalost-popup).
 - Požadavky, které obslouží service worker, route neuvidí. Náš e-shop žádný nemá. Jinde pomůže
   volba `serviceWorkers: 'block'`.
 - Zapnuté zachytávání vypíná HTTP cache prohlížeče.

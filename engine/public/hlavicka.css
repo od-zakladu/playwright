@@ -48,6 +48,9 @@ html { scroll-padding-top: var(--hlavicka-h); }
 .paticka { border-top: 1px solid var(--line); background: var(--bg); color: var(--muted); font: 400 var(--t-2)/1.5 var(--f-body); }
 .paticka__obal { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-2) var(--s-5); padding: var(--s-4) var(--hlavicka-okraj); }
 .paticka p { margin: 0; }
+.paticka a { display: inline-flex; align-items: center; gap: var(--s-2); min-height: 44px; color: var(--body); text-underline-offset: 3px; }
+.paticka a:hover { color: var(--text); }
+.paticka svg { width: 1em; height: 1em; flex: none; }
 
 @media (max-width: 639px) {
   /* Portfolio a katalog: odkazy se otevřou pod hlavičkou. V kurzu je má menu s obsahem kurzu (styles.css). */

@@ -1,0 +1,38 @@
+<svg viewBox="0 0 480 366" fill="none" role="img" aria-label="Před oknem obchodu visí menší okno s otazníkem a tlačítky OK a Zrušit. Kurzor míří na tlačítko OK.">
+  <defs>
+    <pattern id="playwright-m10-l05-body" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.7" fill="var(--kresba-tecky)"/></pattern>
+    <pattern id="playwright-m10-l05-rastr" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.45" fill="var(--kresba-stin)"/></pattern>
+  </defs>
+  <path d="M22 129H78V63H201V23H376V67H442V173H464V306H398V343H245V320H67V284H22Z" fill="url(#playwright-m10-l05-body)"/>
+  <g transform="translate(46 100) rotate(-11)" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M12 226H300Q322 226 334 244L350 268H58Q40 268 32 256Z" fill="url(#playwright-m10-l05-rastr)"/>
+    <g stroke="var(--klavesa-obrys)" stroke-width="4.5">
+      <path fill="var(--klavesa-obrys)" transform="translate(3 6)" d="M16 0H278Q294 0 294 16V212Q294 228 278 228H16Q0 228 0 212V16Q0 0 16 0Z"/>
+      <path fill="var(--kresba-papir)" d="M16 0H278Q294 0 294 16V212Q294 228 278 228H16Q0 228 0 212V16Q0 0 16 0Z"/>
+      <path fill="var(--kresba-ledova)" d="M16 0H278Q294 0 294 16V40H0V16Q0 0 16 0Z"/>
+      <path fill="var(--kresba-broskev)" d="M24 62H84Q90 62 90 68V122Q90 128 84 128H24Q18 128 18 122V68Q18 62 24 62Z"/>
+      <path fill="var(--kresba-broskev)" d="M24 148H84Q90 148 90 154V202Q90 208 84 208H24Q18 208 18 202V154Q18 148 24 148Z"/>
+    </g>
+    <g fill="var(--klavesa-obrys)"><circle cx="22" cy="20" r="5"/><circle cx="40" cy="20" r="5"/><circle cx="58" cy="20" r="5"/></g>
+    <path d="M108 76H160M108 96H140M108 162H150M108 182H134" stroke="var(--kresba-ledova-bok)" stroke-width="8"/>
+  </g>
+  <g transform="translate(170 118) rotate(-11)" stroke-linejoin="round" stroke-linecap="round">
+    <g stroke="var(--klavesa-obrys)" stroke-width="4.5">
+      <path fill="var(--klavesa-bok)" d="M18 0H232Q250 0 250 18V158Q250 176 232 176H18Q0 176 0 158V18Q0 0 18 0Z" transform="translate(9 15)"/>
+      <path fill="var(--klavesa)" d="M18 0H232Q250 0 250 18V158Q250 176 232 176H18Q0 176 0 158V18Q0 0 18 0Z"/>
+      <path fill="var(--klavesa-obrys)" transform="translate(2 5)" d="M26 116H110Q118 116 118 124V148Q118 156 110 156H26Q18 156 18 148V124Q18 116 26 116Z"/>
+      <path fill="var(--kresba-papir)" d="M26 116H110Q118 116 118 124V148Q118 156 110 156H26Q18 156 18 148V124Q18 116 26 116Z"/>
+      <path fill="var(--kresba-hrana)" d="M140 116H224Q232 116 232 124V148Q232 156 224 156H140Q132 156 132 148V124Q132 116 140 116Z"/>
+    </g>
+    <path d="M14 20Q16 12 26 12H224Q234 12 237 20" stroke="var(--kresba-lesk)" stroke-width="4"/>
+    <text x="125" y="93" text-anchor="middle" fill="var(--klavesa-pismo)" font-family="var(--f-display)" font-size="84" font-weight="800">?</text>
+    <g fill="var(--klavesa-obrys)" font-family="var(--f-display)" font-size="23" font-weight="800" text-anchor="middle"><text x="68" y="144">OK</text><text x="182" y="144">Zrušit</text></g>
+  </g>
+  <g transform="translate(262 262) rotate(4) scale(.8)" stroke="var(--klavesa-obrys)" stroke-width="5" stroke-linejoin="round">
+    <path fill="var(--klavesa-obrys)" transform="translate(3 6)" d="M0 0 99 53 60 62 82 109 57 121 35 73 7 102Z"/>
+    <path fill="var(--kresba-oranzova)" d="M0 0 99 53 60 62 82 109 57 121 35 73 7 102Z"/>
+  </g>
+  <path d="M428 102l15-12M436 124l19-2M414 84l6-17" stroke="var(--kresba-oranzova)" stroke-width="5.5" stroke-linecap="round"/>
+  <path transform="translate(38 214) scale(.86)" fill="var(--accent)" d="M0-23Q2-2 19 0Q2 3 0 23Q-3 3-19 0Q-3-3 0-23Z"/>
+  <path transform="translate(446 262) scale(.95)" fill="var(--kresba-oranzova)" d="M0-23Q2-2 19 0Q2 3 0 23Q-3 3-19 0Q-3-3 0-23Z"/>
+</svg>

@@ -555,9 +555,9 @@ místo v projektu, kde se dá změřit, jak sada chytá neznámé chyby.
   zboží se chyba v množství neprojeví.
 - **Bug `doprava-hranice` sada nechytí.** Testovaná částka je daleko od hranice. Potřebuješ
   nejbližší dosažitelnou hodnotu pod ní, hraniční hodnoty učila [M7](#/lekce/m07-l03/hodnoty-z-tabulky-do-kodu).
-- **`getByRole('heading', { name: 'Dodací adresa' })` nic nenajde.** Část nadpisů a voleb
-  v pokladně je bez diakritiky („Dodaci adresa“, „Dobirka“). Je to vada aplikace; piš
-  lokátory podle popisků polí a volbu dobírky hledej jako `/Dob[ií]rka/`.
+- **`getByText('Dobírka')` v pokladně nic nenajde.** Část textů v pokladně je bez diakritiky
+  („Dobirka“, „Bankovni prevod“). Je to vada aplikace; volbu dobírky hledej jako
+  `/Dob[ií]rka/`, aby test přežil i její opravu.
 - **Po kliknutí na text souhlasu zůstane checkbox prázdný.** Klik trefil odkaz a otevřel
   novou záložku. Použij `check()` na roli checkboxu.
 - **Registrace projde jen poprvé.** Pevné jméno už na serveru je („Uživatelské jméno již

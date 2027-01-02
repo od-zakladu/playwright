@@ -15,7 +15,7 @@ import { sestavSprite } from './lib/ikony.mjs';
 import { souboryPisem } from './lib/pisma.mjs';
 import { KURZY_DIR, HUB_FILE, adresarKurzu, nactiHub, nactiUvodniStranku, kolizeStranek, seznamKurzu } from './lib/kurzy.mjs';
 import { nactiPostup, ulozPostup, upravPostup, wrap } from './lib/postup.mjs';
-import { hlidacSite } from './lib/sit.mjs';
+import { hlidacPuvodu, hlidacSite } from './lib/sit.mjs';
 
 /**
  * Načte serverové doplňky kurzů (kurz.yaml -> doplnky.server). Vrací mapu slug -> { router, upravLekci }.
@@ -68,7 +68,8 @@ export async function vytvorApp({ kurzyDir = KURZY_DIR, hubFile = HUB_FILE, jeMi
   const kolize = uvod ? kolizeStranek(uvod, seznamKurzu(kurzyDir, hubFile)) : [];
   if (kolize.length) throw new Error(kolize[0]);
   const app = express();
-  // Klient ze sítě jen čte (engine/lib/sit.mjs); před parsováním těla, ať se jeho data ani nečtou
+  // Cizí stránka hub neovládá a klient ze sítě jen čte (engine/lib/sit.mjs); před parsováním těla, ať se data ani nečtou
+  app.use(hlidacPuvodu());
   app.use(hlidacSite(jeMistni));
   app.use(express.json({ limit: '1mb' }));
   // Učebnice se vyvíjí – API ani stránky učebnice si prohlížeč nemá ukládat do mezipaměti

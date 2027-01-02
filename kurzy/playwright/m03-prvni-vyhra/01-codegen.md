@@ -444,8 +444,8 @@ ho kontrola neuzná. Přesně to je rozdíl mezi nahranými kroky a testem. Aser
   vložil celý blok `test(…)` z Inspectoru. Testy se do sebe nevnořují, nech jen řádky s
   `await`.
 - **`SyntaxError: await is only valid in async functions and the top level bodies of
-  modules`**. Řádky s `await` stojí mimo test. Musí být mezi složenými závorkami `{ … }`
-  testu.
+  modules`** nebo **`ReferenceError: await is not defined`**. Řádky s `await`
+  stojí mimo test. Musí být mezi složenými závorkami `{ … }` testu.
 - **`strict mode violation: … resolved to 2 elements`** po ruční úpravě. Zkrácený lokátor
   odpovídá dvěma prvkům, typicky odkazu „Produkty“ v menu a v patičce.
 - **Ověření hlásí, že test s bugem pořád prošel.** Chybí aserce na nadpis domovské stránky,

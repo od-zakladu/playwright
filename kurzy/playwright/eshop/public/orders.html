@@ -124,7 +124,12 @@
             const total = createElement('p', 'cart-total');
             total.append(createElement('span', '', 'Zboží celkem'), createElement('span', '', formatPrice(order.total)));
 
-            card.append(heading, meta, items, total, createElement('p', 'order-note', 'Částka je bez dopravy a dobírky.'));
+            card.append(heading, meta);
+            if (order.pickupPoint) card.append(createElement('p', 'order-pickup', `Výdejní místo: ${order.pickupPoint}`));
+            const receipt = createElement('a', 'btn btn-secondary btn-small order-receipt', 'Stáhnout doklad');
+            receipt.href = `/api/orders/${order.id}/receipt`;
+            receipt.setAttribute('aria-label', `Stáhnout doklad k objednávce ${order.id}`);
+            card.append(items, total, createElement('p', 'order-note', 'Částka je bez dopravy a dobírky.'), receipt);
             return card;
         }
 

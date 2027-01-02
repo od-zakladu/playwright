@@ -95,8 +95,8 @@ kviz:
           zachytí.
       - text: Skončí jako přeskočený, protože po chybě se zbytek testu neprovede.
         proc: |
-          Ne. Po `catch` kód pokračuje dál. Přeskočený test vzniká jen přes `test.skip` nebo
-          `test.fixme`.
+          Ne. Po `catch` kód pokračuje dál. Chycená chyba test nepřeskočí, k tomu slouží
+          `test.skip` nebo `test.fixme`.
       - text: Projde a o nesplněné aserci zbude jen řádek ve výpisu běhu.
         spravne: true
         proc: |

@@ -97,9 +97,10 @@ export class CartPage {
   }
   
   /**
-   * Vyprázdní celý košík
+   * Vyprázdní celý košík. E-shop se ptá dialogem, který by Playwright sám zrušil.
    */
   async clearCart() {
+    this.page.once('dialog', (dialog) => dialog.accept());
     await this.clearCartButton.click();
   }
   

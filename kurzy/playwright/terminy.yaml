@@ -673,15 +673,16 @@
 
 - pojem: Chrome
   vysvetleni: |
-    Prohlížeč od Googlu postavený na jádru Chromium. Playwright nespouští tvůj nainstalovaný Chrome,
-    ale vlastní stažené Chromium.
+    Prohlížeč od Googlu postavený na jádru Chromium. Playwright ve výchozím nastavení
+    nespouští tvůj nainstalovaný Chrome, ale vlastní stažený prohlížeč.
   lekce: m11-l01
   tvary: ['Chrom(?:e|u|em)']
 
 - pojem: Chromium
   vysvetleni: |
-    Open source základ prohlížečů Chrome a Edge. Playwright si stahuje vlastní verzi a v kurzu na ní
-    testy běží ve výchozím nastavení.
+    Open source základ prohlížečů Chrome a Edge. Playwright si stahuje vlastní sestavení
+    pro testy (Chrome for Testing) a v kurzu na něm testy běží ve výchozím nastavení. Projekt
+    v konfiguraci se přesto jmenuje `chromium`.
   lekce: m11-l01
   tvary: ['Chromi(?:um|a|em|u)']
 

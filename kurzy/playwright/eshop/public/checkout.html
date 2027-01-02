@@ -46,6 +46,7 @@
     <script src="js/app.js"></script>
     <script>
         let cartData = null;
+        let pickupPoint; // bez výběru se do objednávky neposílá
 
         document.addEventListener('DOMContentLoaded', async () => {
             const user = await requireAuth();
@@ -78,7 +79,7 @@
                         <form id="checkout-form" novalidate>
                             <!-- Dodací adresa -->
                             <div class="form-container" style="max-width: none; margin-bottom: 1.5rem;">
-                                <h2 style="margin-bottom: 1rem;">Dodaci adresa</h2>
+                                <h2 style="margin-bottom: 1rem;">Dodací adresa</h2>
                                 
                                 <div class="form-group">
                                     <label for="name">Jméno a příjmení *</label>
@@ -108,9 +109,20 @@
                                 </div>
                             </div>
 
+                            <!-- Výdejní místo -->
+                            <div class="form-container" style="max-width: none; margin-bottom: 1.5rem;">
+                                <h2 style="margin-bottom: 0.5rem;">Výdejní místo (volitelné)</h2>
+                                <p class="order-note" style="margin-bottom: 1rem;">Bez výběru zboží doručíme na dodací adresu.</p>
+                                <iframe class="pickup-frame" src="/pickup.html" title="Výběr výdejního místa"></iframe>
+                                <div class="pickup-chosen">
+                                    <p id="pickup-status" role="status" tabindex="-1"></p>
+                                    <button type="button" id="pickup-clear" class="btn btn-secondary btn-small" hidden>Zrušit výběr</button>
+                                </div>
+                            </div>
+
                             <!-- Platební metoda -->
                             <div class="form-container" style="max-width: none; margin-bottom: 1.5rem;">
-                                <h2 style="margin-bottom: 1rem;">Zpusob platby</h2>
+                                <h2 style="margin-bottom: 1rem;">Způsob platby</h2>
                                 
                                 <div class="form-group">
                                     <div class="form-check payment-option">
@@ -230,6 +242,25 @@
                     });
                 });
 
+                const frame = document.querySelector('.pickup-frame');
+                const showPickup = () => {
+                    document.getElementById('pickup-status').textContent = pickupPoint
+                        ? `Vybráno: ${pickupPoint}` : 'Zatím nic nevybráno, doručíme na adresu.';
+                    document.getElementById('pickup-clear').hidden = !pickupPoint;
+                };
+                window.addEventListener('message', (e) => {
+                    if (e.origin !== location.origin || e.source !== frame.contentWindow) return;
+                    pickupPoint = e.data.pickupPoint;
+                    showPickup();
+                });
+                document.getElementById('pickup-clear').addEventListener('click', () => {
+                    pickupPoint = undefined;
+                    frame.contentWindow.location.reload();
+                    showPickup();
+                    document.getElementById('pickup-status').focus(); // tlačítko se právě skrylo
+                });
+                showPickup();
+
                 // Submit formuláře
                 document.getElementById('checkout-form').addEventListener('submit', async (e) => {
                     e.preventDefault();
@@ -274,7 +305,8 @@
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({
                         shippingAddress: { name, street, zip, city },
-                        paymentMethod
+                        paymentMethod,
+                        pickupPoint
                     })
                 });
 

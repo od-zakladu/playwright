@@ -489,7 +489,7 @@ e-shop běží jen lokálně přes HTTP.
 
 :::zdroje
 - [RFC 9110: HTTP Semantics](https://www.rfc-editor.org/rfc/rfc9110.html) a
-  [RFC 6265: HTTP State Management](https://www.rfc-editor.org/rfc/rfc6265.html)
+  [RFC 10025: Cookies](https://www.rfc-editor.org/rfc/rfc10025.html)
   – bezstavovost, metody, status kódy, `Set-Cookie`, `HttpOnly` a identifikátor session (stav
   k prosinci 2026).
 - [MDN: HTTP cookies](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies),

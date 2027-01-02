@@ -266,7 +266,8 @@ ale **co je správné chování**, rozhodujeme dál my.
 
 **Playwright MCP.** MCP server pracuje se snapshoty přístupnosti, ne se screenshoty. To je
 stejný strom rolí a jmen, který popsala [M2](#/lekce/m02-l02/od-dom-k-accessibility-tree), takže AI nemusí jména
-tlačítek tolik hádat.
+tlačítek tolik hádat. Programovacím agentům README radí zvážit místo MCP
+příkazový nástroj `playwright-cli`, protože modelu posílá méně textu.
 
 :::pozor Playwright MCP není bezpečnostní hranice
 README projektu to říká výslovně: „Playwright MCP is not a security boundary.“ Navíc u
@@ -322,7 +323,7 @@ je test, který chybu schvaluje. Zkontroluj, jestli oprava nezměkčila aserci.
 
 ## Přeskočený test od healeru
 
-Přeskočený test je zelený a nehlídá nic (to ukázala lekce [M13 · Kdy test lže](#/lekce/m13-l01/test-ktery-se-nespusti)). Když ho
+Běh s přeskočeným testem nezčervená, ale přeskočený test nehlídá nic (to ukázala lekce [M13 · Kdy test lže](#/lekce/m13-l01/test-ktery-se-nespusti)). Když ho
 přeskočil healer, potřebuješ rozhodnout, jestli je skutečně rozbitá funkce:
 
 1. **Ověř funkci ručně** v aplikaci (nebo na zdravém e-shopu). Funguje?
@@ -414,7 +415,7 @@ Otevři `cviceni/m13/04-preskoceny-healerem.spec.ts`. Postup:
 :::zdroje
 - [Playwright: Test agents](https://playwright.dev/docs/test-agents) – příkaz `init-agents` a výsledek healeru: procházející nebo přeskočený test (stav k prosinci 2026)
 - [Playwright: Release notes](https://playwright.dev/docs/release-notes) – definice test agentů, tlačítko Copy prompt a ladění přes `--debug=cli` (stav k prosinci 2026)
-- [Playwright MCP (GitHub)](https://github.com/microsoft/playwright-mcp) – snapshoty přístupnosti, upozornění „not a security boundary“ a `browser_run_code_unsafe` (stav k prosinci 2026)
+- [Playwright MCP (GitHub)](https://github.com/microsoft/playwright-mcp) – snapshoty přístupnosti, upozornění „not a security boundary“, `browser_run_code_unsafe` a doporučení `playwright-cli` pro programovací agenty (stav k lednu 2027)
 - [Playwright: Trace Viewer](https://playwright.dev/docs/trace-viewer-intro) – grafický nástroj pro procházení trace (stav k prosinci 2026)
 - [Playwright: Annotations](https://playwright.dev/docs/test-annotations) – `test.skip` a `test.fixme` test nespouštějí (stav k prosinci 2026)
 :::

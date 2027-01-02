@@ -391,24 +391,22 @@ prázdným košíkem**, takže si dva testy přihlášené jako `tester` košík
 testu vedle sebe. Když chceš cookies sdílet, použij `page.request`, o kterém je
 [další lekce](#/lekce/m10-l02/page-request-api-se-stejnymi-cookies-jako-stranka).
 
-:::kapota Co API test najde a UI ne
-Pošli serveru množství jako text místo čísla:
+:::kapota Co API test ověří a UI ne
+Pošli serveru množství, které formulář e-shopu nikdy nepošle:
 
 ```ts
 await request.post('/api/login', { data: { username: 'tester', password: 'test123' } });
-await request.post('/api/cart/add', { data: { productId: 6, quantity: 3 } });
-await request.post('/api/cart/add', { data: { productId: 6, quantity: '2' } });
-const telo = await (await request.get('/api/cart')).json();
-// telo.cart[0].quantity → "32"
-// telo.itemCount        → "032"
-// telo.total            → 9568  (299 × 32)
+for (const quantity of ['2', 1.5, -1]) {
+  const odpoved = await request.post('/api/cart/add', { data: { productId: 6, quantity } });
+  expect(odpoved.status()).toBe(400);   // zpráva: 'Neplatné množství'
+}
 ```
 
-Server typ nekontroluje a `3 + '2'` je v JavaScriptu spojení textů, ne součet. Přijme i
-`quantity: -1`: zboží se záporným množstvím celkovou cenu sníží. Z formuláře e-shopu na to
-nenarazíš, protože posílá čísla a záporné množství sám upraví na 1. Jiný klient (mobilní
-aplikace, integrace, útočník) ale může poslat cokoli. Z toho je bug report s přesnými kroky:
-„API nevaliduje množství“.
+Formulář posílá jen celá čísla od 1, takže UI test tuhle kontrolu na serveru nevyzkouší. Jiný
+klient (mobilní aplikace, integrace, útočník) ale může poslat cokoli. Kdyby server typ
+nekontroloval, měl by v košíku místo 3 + 2 = 5 kusů text `"32"`, protože `3 + '2'` je v JavaScriptu
+spojení textů, ne součet. Záporné množství by zase snížilo celkovou cenu. Když takovou kontrolu
+v API nenajdeš, je z toho bug report: „API nevaliduje množství“.
 :::
 
 :::zkus

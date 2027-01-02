@@ -78,8 +78,8 @@ Sada testů ve složce `kurzy/playwright/projekt/` (dál jen `projekt/`), která
 ## Známé problémy
 
 - Rozložení košíku a pokladny na mobilu je rozbité (mobilní emulaci ukázala M11). Mimo scope.
-- Část nadpisů a voleb v pokladně a na stránce kontaktu je bez diakritiky („Dodaci adresa“,
-  „Zpusob platby“, „Dobirka“, „Kontaktni udaje“).
+- Část textů v pokladně a na stránce kontaktu je bez diakritiky („Dobirka“, „Bankovni prevod“,
+  „Kontaktni udaje“).
 - Odkaz „Admin“, který v hlavičce uvidí přihlášený `admin`, vede na stránku, která neexistuje.
 - `total` objednávky vrácené z API je jen hodnota zboží, bez dopravy a dobírky. Stejnou částku
   ukazují Moje objednávky.

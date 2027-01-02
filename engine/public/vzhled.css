@@ -25,6 +25,9 @@
   --error: #a81e2b;
   --warning: #fde3e1;
   --focus: #1f5fbf;
+  /* QR kód: v obou tématech stejný, obrácené barvy část čteček nepřečte */
+  --qr-plocha: #ffffff;
+  --qr-body: #000000;
   --stin: rgb(80 74 66 / .25);
 
   /* Stupnice mezer a písma pro portfolio a společnou hlavičku */
